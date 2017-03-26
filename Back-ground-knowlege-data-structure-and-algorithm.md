@@ -8,7 +8,7 @@ It supports location, insertion, deletion, iteration and search operation.
 * O(1) time to locate any element,return A[i]
 * O(1) time to add or remove at the end
 * O(n) time to add and remove at any arbitrary location (begin, middle).
-    We shift all elements over one spot to create/remove a hole at the indicated index, 
+    We shift all elements over one spot to create/remove a hole at the indicated index,
     if the index is out of boundary, throw new IndexOutOfBoundsException("out of bounds with index: " +i)
 * O(n) time to search in unsorted array and O(logn)to search in sorted array
 * O(n) time to  iterate an array
@@ -39,71 +39,28 @@ Arrays.equals() and Arrays.deepEquals() check if each element and order is the s
 Collections.sort(): merge sort:iterative mergesort that requires far fewer than n lg(n) comparisons
 Arrays.sort(a) Dual-Pivot quick sort
 
-**Java library:**    
-**initialization:** int[] arr = new int[] {1,2,3}; int[][] arr = new int[3][];
-**length**: arr.length (arrayList: list.size(), string: s.length())
+### Java library
+- **initialization:** int[] arr = new int[] {1,2,3}; int[][] arr = new int[3][];
+- **length**: arr.length (arrayList: list.size(), string: s.length())
 static utility methods:
-**Arrays.asList()**
-- Returns a fixed-size list backed by the specified array
-- List<String> stooges = Arrays.asList("Larry", "Moe", "Curly”) (only element of array)
-**Arrays.binarySearch(A, 641)**
-- search the sorted array A for value x, returning the index found , else the index of wirer it could be inserted while maintaining the sorted order
-**Arrays.copyOf(Type[] A, int n)**
-
-- return an array of size n such that the first k elements of their array are copied from a, where k = min(n,A.length)
-- if n > A.length, then the last n - A.length element in this array will be padded with default values, 0 for an array of int and null for array of objects
-
-Arrays.copyOfRange(A,s,t)
-
-- returns an array of size t - s such that the elements of this array are copied in order from A[s] to A[t-1], where s < t, padded as with copy() if t > A.length
-
-Arrays.equals(A,B)
-
-- return true if A and B have the same number of elements and every corresponding pair of elements in the two arrays are equal. A and B have the same values in the same order
-
-Arrays.fill(A, 0)
-
-- store x in every cell of array A, provided the type of array A is defined so that it is allowed to store the value x
-
-Arrays.sort(A)
-- sort the array based on a natural ordering of its elements, which must be comparable
-- using …sort
-
-Arrays.sort(array, Collections.reverseOrder());
-Arrays.toString(A)
-
-- (System.out.print(Arrays.toString(arr)))
-- return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
+- **Arrays.asList()** returns a fixed-size list backed by the specified array
+     - List<String> stooges = Arrays.asList("Larry", "Moe", "Curly”) (only element of array)
+- **Arrays.binarySearch(A, 641)**
+     - search the sorted array A for value x, returning the index found , else the index of wirer it could be inserted while maintaining the sorted order
+- **Arrays.copyOf(Type[] A, int n)**
+     - return an array of size n such that the first k elements of their array are copied from a, where k = min(n,A.length)
+     - if n > A.length, then the last n - A.length element in this array will be padded with default values, 0 for an array of int and null for array of objects
+- **Arrays.copyOfRange(A,s,t)**
+     returns an array of size t - s such that the elements of this array are copied in order from A[s] to A[t-1], where s < t, padded as with copy() if t > A.length
+- Arrays.equals(A,B)
+     return true if A and B have the same number of elements and every corresponding pair of elements in the two arrays are equal. A and B have the same values in the same order
+- Arrays.fill(A, 0)
+     store x in every cell of array A, provided the type of array A is defined so that it is allowed to store the value x
+- Arrays.sort(A)
+     sort the array based on a natural ordering of its elements, which must be comparable
+- Arrays.sort(array, Collections.reverseOrder());
+- Arrays.toString(A)
+     (System.out.print(Arrays.toString(arr)))
+     return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
 - The string representation of element A[i] is obtained using String.valueOf(A[i]), which returns the string “null” for null reference and otherwise calls a[i].toString
-
-ArrayList A[Enum]
-
-D
-
-Enum
-public static enum Color{RED, WHITE, BLUE};
-java.lang.Enum.ordinal() method returns the ordinal of this enumeration constant (its position in its enum declaration, where the initial constant is assigned an ordinal of zero).
-List<Color> A, A.get(index1).ordinal() < A.get(index2).ordinal()
-
-RandomNumber Generation
-import java.util.Random()
-generate next from the current number, the place to start is seed, use setSeed() method
-next = (a * cur + b) % n
-nextBoolean(), nextDouble(0.0-1.0), nextInt(), nextInt(n) (0-n), setSeed(s) (long s)
-
-Conversion between Strings and Character Arrays
-string to char array: s.toCharArray()
-char array to string: new String(A)
-
-subtract wo characters get an integer (separation distance in the encoding)
-enum Color {RED, BLUE…}
-List<Color> A,
-A.get(i).ordial
-Collections.swap(A, i,j)
-List<Integer> result =  new ArrayList<>(Collections.nCopies(num1.size() + num2.size(), 0)
-result.set(0,result.get(0)*sign)
-result.add(0,1)
-result = result.subList(2, result.size())
-result.get(i-1).equals(A.get(i))
-for a list
-Collections.sort(list ,Collections.reverseOrder());
+- ArrayList A[Enum]
