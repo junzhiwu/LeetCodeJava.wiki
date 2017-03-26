@@ -71,6 +71,3 @@ method 2: use hashMap <number, index> O(n) time and O(n) space
 check if the number has appeared before and if the index is k numbers away    
 method 3: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
 if the index >= k, remove the latest one then add new      
-method4: use array to store the index of each number, O(2n) time and O(range) space     
-in the first pass find the min/max     
-in the second pass check repeat 
