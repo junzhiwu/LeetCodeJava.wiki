@@ -15,8 +15,8 @@ It supports location, insertion, deletion, iteration and search operation.
 
 ### copy: shallow copy vs deep copy
 (http://stackoverflow.com/questions/6182565/deep-copy-shallow- copy-clone)
-* shallow copy: copy reference (default) for objects (not the content), and the value for primitive numbers
-* deep copy: copy the content, not the reference. After modifying the copied value, the original array won't change
+* **shallow copy** : copy reference (default) for objects (not the content), and the value for primitive numbers
+* **deep copy** : copy the content, not the reference. After modifying the copied value, the original array won't change
 
 - **3 shallow copy method in java**
     - Arrays.copyOf(AnyType[] arr, int len)
