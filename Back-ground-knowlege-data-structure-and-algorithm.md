@@ -5,7 +5,7 @@ It supports location, insertion, deletion, iteration and search operation.
 ## Properties
 * no holes (no gap after removing an element)
 * fixed size (after initialization)
-* O(1) time to locate any element,return A[i]
+* O(1) time to retrieve or update any element A[i]
 * O(1) time to add or remove at the end
 * O(n) time to add and remove at any arbitrary location (begin, middle).
     We shift all elements over one spot to create/remove a hole at the indicated index,
@@ -13,6 +13,10 @@ It supports location, insertion, deletion, iteration and search operation.
 * O(n) time to search in unsorted array and O(logn)to search in sorted array
 * O(n) time to  iterate an array
 
+- **resizing handle the insertion an item to a full array**
+    - allocate a new array with additional memory and copy over the entries from the original array
+    - worst case runtime: O(n)
+    - average time for insertion is O(1) because the resizing is infrequent
 ### **copy: shallow copy vs deep copy**
 (http://stackoverflow.com/questions/6182565/deep-copy-shallow- copy-clone)
 * **shallow copy** : copy reference (default) for objects (not the content), and the value for primitive numbers
