@@ -46,3 +46,16 @@ after loop, return max
 O(n) time and O(1) space    
 swap arr[i] with arr[arr[i]-1] until arr[arr[i]-1] = arr[i]    
 if arr[i] = i + 1,  arr[arr[i]-1] = arr[i + 1 - 1] = arr[i] 
+
+### P80. Remove Duplicates from Sorted Array II   
+_input_: a sorted integer array  
+_output_: the length of array after removing duplciates (duplicates are allowed at most twice)
+_corner case_: the array is null (return 0) or the length <= 2 (return the length)
+
+**method 1**: use count to restrain the duplicate number O(n) time  and O(1) space    
+if met duplicate (use index pre to store the last number) and count < 2, write to the array, update nums[++pre]   
+if met distinct number write to the array and reset count = 1      
+after finishing loop, return pre + 1    
+**method 2**: use the iterate number and index pre to constrain the duplicate number  O(n) time and O(1) space    
+if the pre < 2 or number >(≠) nums[pre - 2], write to the array, nums[pre++] 
+after finishing loop, return pre    
