@@ -18,14 +18,13 @@ It supports location, insertion, deletion, iteration and search operation.
 * shallow copy: copy reference (default) for objects (not the content), and the value for primitive numbers
 * deep copy: copy the content, not the reference. After modifying the copied value, the original array won't change
 
-### 3 shallow copy method in java
+- ### 3 shallow copy method in java
     - Arrays.copyOf(AnyType[] arr, int len)
     - System.arraycopy(AnyType[] ore, int start, AnyType[] dest, int end, it len) //allocate new space
     - arr.clone()//allocate new space
-
 - **equal vs deepequal vs Arrays.deepEquals()**
     - equals && “==”: array1.equals(array2) or array1 == array2 indicate that the reference is the same
-- **Arrays.equals() and Arrays.deepEquals() **check if each element and order is the same (object
+- **Arrays.equals() and Arrays.deepEquals() ** check if each element and order is the same (object
     - identity)Arrays.equals(Arrays.equals(array1,array2) compares the same elements in the same order of the two arrays,
     - not useful for nested arrays, so we can only use deepEquals for nested array
 - **Arrays.deepEquals()**
