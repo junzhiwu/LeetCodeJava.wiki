@@ -13,7 +13,7 @@ It supports location, insertion, deletion, iteration and search operation.
 * O(n) time to search in unsorted array and O(logn)to search in sorted array
 * O(n) time to  iterate an array
 
-###- * **resizing handle the insertion an item to a full array**
+###- **resizing handle the insertion an item to a full array**
     - allocate a new array with additional memory and copy over the entries from the original array
     - worst case runtime: O(n)
     - average time for insertion is O(1) because the resizing is infrequent
