@@ -25,10 +25,10 @@ It supports location, insertion, deletion, iteration and search operation.
 
 - **equal vs deepequal vs Arrays.deepEquals()**
     - equals && “==”: array1.equals(array2) or array1 == array2 indicate that the reference is the same
-- Arrays.equals() and Arrays.deepEquals() check if each element and order is the same (object
+- **Arrays.equals() and Arrays.deepEquals() **check if each element and order is the same (object
     - identity)Arrays.equals(Arrays.equals(array1,array2) compares the same elements in the same order of the two arrays,
     - not useful for nested arrays, so we can only use deepEquals for nested array
-- Arrays.deepEquals()
+- **Arrays.deepEquals()**
     - Arrays.deepEquals(array1, array2) does the same job as Arrays.equals() but works with nested arrays.
     - the content values are all the same,
 **Sort:**
