@@ -16,7 +16,7 @@ note the index is 0 based, we need to +/- 1 to get the value/index (before mod o
 swap arr[i] with arr[arr[i]-1] until arr[arr[i]-1] = arr[i]    
 if arr[i] = i + 1,  arr[arr[i]-1] = arr[i + 1 - 1] = arr[i] 
 
-### P287. Find All Duplicates in an Array   
+### P287. Find the Duplicate Number      
 _input_: an integer array where each integer is between 1 and n (inclusive)  
 _output_: at least one duplicate number must exist  
 _assumption and constraints_: 
