@@ -12,10 +12,13 @@ Properties
 * O(n) time to search in unsorted array and O(logn)to search in sorted array
 * O(n) time to  iterate an array
 
-**copy: shallow copy vs deep copy **
+**copy: shallow copy vs deep copy **    
 (http://stackoverflow.com/questions/6182565/deep-copy-shallow- copy-clone)
-**shallow copy:** copy reference (default) for objects (not the content), and the value for primitive numbers
-**deep copy: **copy the content, not the reference. After modifying the copied value, the original array won't change
+**shallow copy:**     
+copy reference (default) for objects (not the content), and the value for primitive numbers
+**deep copy: **    
+copy the content, not the reference. After modifying the copied value, the original array won't change
+
 in java, 3 shallow copy method
     - Arrays.copyOf(AnyType[] arr, int len)
     - System.arraycopy(AnyType[] ore, int start, AnyType[] dest, int end, it len) //allocate new space
@@ -37,7 +40,7 @@ Arrays.equals() and Arrays.deepEquals() check if each element and order is the s
 Collections.sort(): merge sort:iterative mergesort that requires far fewer than n lg(n) comparisons
 Arrays.sort(a) Dual-Pivot quick sort
 
-**Java library:**
+**Java library:**    
 **initialization:** int[] arr = new int[] {1,2,3}; int[][] arr = new int[3][];
 **length**: arr.length (arrayList: list.size(), string: s.length())
 static utility methods:
