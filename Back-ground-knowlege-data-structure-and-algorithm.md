@@ -22,7 +22,7 @@ It supports location, insertion, deletion, iteration and search operation.
     - Arrays.copyOf(AnyType[] arr, int len)
     - System.arraycopy(AnyType[] ore, int start, AnyType[] dest, int end, it len) //allocate new space
     - arr.clone()//allocate new space
-### **equal vs deepequal vs Arrays.deepEquals()**
+### - **equal vs deepequal vs Arrays.deepEquals()**
     - equals && “==”: array1.equals(array2) or array1 == array2 indicate that the reference is the same
 - **Arrays.equals() and Arrays.deepEquals()** check if each element and order is the same (object
     - identity)Arrays.equals(Arrays.equals(array1,array2) compares the same elements in the same order of the two arrays,
