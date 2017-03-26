@@ -1,7 +1,8 @@
+## Array
 Array is a data structure for storage at continuous locations, each element is indexed by continuous int number.
 It supports location, insertion, deletion, iteration and search operation.
 
-Properties
+## Properties
 * no holes (no gap after removing an element)
 * fixed size (after initialization)
 * O(1) time to locate any element,return A[i]
@@ -12,14 +13,12 @@ Properties
 * O(n) time to search in unsorted array and O(logn)to search in sorted array
 * O(n) time to  iterate an array
 
-**copy: shallow copy vs deep copy **    
+### copy: shallow copy vs deep copy
 (http://stackoverflow.com/questions/6182565/deep-copy-shallow- copy-clone)
-**shallow copy:**     
-copy reference (default) for objects (not the content), and the value for primitive numbers
-**deep copy: **    
-copy the content, not the reference. After modifying the copied value, the original array won't change
+* shallow copy: copy reference (default) for objects (not the content), and the value for primitive numbers
+* deep copy: copy the content, not the reference. After modifying the copied value, the original array won't change
 
-in java, 3 shallow copy method
+### 3 shallow copy method in java
     - Arrays.copyOf(AnyType[] arr, int len)
     - System.arraycopy(AnyType[] ore, int start, AnyType[] dest, int end, it len) //allocate new space
     - arr.clone()//allocate new space
