@@ -59,3 +59,18 @@ after finishing loop, return pre + 1
 **method 2**: use the iterate number and index pre to constrain the duplicate number  O(n) time and O(1) space    
 if the pre < 2 or number >(≠) nums[pre - 2], write to the array, nums[pre++] 
 after finishing loop, return pre    
+
+### P219. Contains Duplicate II
+_input_: int array and k      
+_output_: boolean whether two number apart <= k and are equal     
+_assumption and constraints_: the difference between i and j is at most k (no need and cannot sort)     
+_corner case_:      
+1)the array is null (false); 2)len <= k: same as contains duplicate; 3)len > k: check each k-group in the array     
+method 1: brute force: compare every number of the array and the numbers k numbers away  O(kn) time and O(1) space    
+method 2: use hashMap <number, index> O(n) time and O(n) space
+check if the number has appeared before and if the index is k numbers away    
+method 3: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
+if the index >= k, remove the latest one then add new      
+method4: use array to store the index of each number, O(2n) time and O(range) space     
+in the first pass find the min/max     
+in the second pass check repeat 
