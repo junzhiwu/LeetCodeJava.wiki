@@ -1,7 +1,7 @@
 Array is a data structure for storage at continuous locations, each element is indexed by continuous int number.
 It supports location, insertion, deletion, iteration and search operation.
 
-Properties:
+Properties
 * no holes (no gap after removing an element)
 * fixed size (after initialization)
 * O(1) time to locate any element,return A[i]
@@ -12,16 +12,10 @@ Properties:
 * O(n) time to search in unsorted array and O(logn)to search in sorted array
 * O(n) time to  iterate an array
 
-Operations:
-- locate O(1), return arr[i]
-- equals: 
-- copying(cloning), worst space complexity: O(n)
-- in java,  Array类所存储的元素只能是primitive或实例的引用(reference),占用内存的地址大小是一个字节(byte)， 当数组需要保存实例时，它所保存的，只是指向那个实例的一个引用地址，而不是该实例本身。
-
-
-**copy: shallow copy vs deep copy **(http://stackoverflow.com/questions/6182565/deep-copy-shallow- copy-clone)
-shallow copy: copy reference (default) for objects (not the content), and the value for primitive numbers
-deep copy: copy the content, not the reference. After modifying the copied value, the original array won't change
+**copy: shallow copy vs deep copy **
+(http://stackoverflow.com/questions/6182565/deep-copy-shallow- copy-clone)
+**shallow copy:** copy reference (default) for objects (not the content), and the value for primitive numbers
+**deep copy: **copy the content, not the reference. After modifying the copied value, the original array won't change
 in java, 3 shallow copy method
     - Arrays.copyOf(AnyType[] arr, int len)
     - System.arraycopy(AnyType[] ore, int start, AnyType[] dest, int end, it len) //allocate new space
@@ -43,23 +37,16 @@ Arrays.equals() and Arrays.deepEquals() check if each element and order is the s
 Collections.sort(): merge sort:iterative mergesort that requires far fewer than n lg(n) comparisons
 Arrays.sort(a) Dual-Pivot quick sort
 
-Java library:
-initialization: int[] arr = new int[] {1,2,3}; int[][] arr = new int[3][];
-length: arr. length
-
-- arrayList, list.size(), string, s.length()
-
+**Java library:**
+**initialization:** int[] arr = new int[] {1,2,3}; int[][] arr = new int[3][];
+**length**: arr.length (arrayList: list.size(), string: s.length())
 static utility methods:
-Arrays.asList()
-
+**Arrays.asList()**
 - Returns a fixed-size list backed by the specified array
 - List<String> stooges = Arrays.asList("Larry", "Moe", "Curly”) (only element of array)
-
-Arrays.binarySearch(A, 641)
-
+**Arrays.binarySearch(A, 641)**
 - search the sorted array A for value x, returning the index found , else the index of wirer it could be inserted while maintaining the sorted order
-
-Arrays.copyOf(Type[] A, int n)
+**Arrays.copyOf(Type[] A, int n)**
 
 - return an array of size n such that the first k elements of their array are copied from a, where k = min(n,A.length)
 - if n > A.length, then the last n - A.length element in this array will be padded with default values, 0 for an array of int and null for array of objects
