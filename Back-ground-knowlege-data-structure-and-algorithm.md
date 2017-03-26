@@ -52,15 +52,16 @@ static utility methods:
      - if n > A.length, then the last n - A.length element in this array will be padded with default values, 0 for an array of int and null for array of objects
 - **Arrays.copyOfRange(A,s,t)**
      returns an array of size t - s such that the elements of this array are copied in order from A[s] to A[t-1], where s < t, padded as with copy() if t > A.length
-- Arrays.equals(A,B)
-     return true if A and B have the same number of elements and every corresponding pair of elements in the two arrays are equal. A and B have the same values in the same order
-- Arrays.fill(A, 0)
-     store x in every cell of array A, provided the type of array A is defined so that it is allowed to store the value x
-- Arrays.sort(A)
-     sort the array based on a natural ordering of its elements, which must be comparable
-- Arrays.sort(array, Collections.reverseOrder());
-- Arrays.toString(A)
-     (System.out.print(Arrays.toString(arr)))
-     return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
-- The string representation of element A[i] is obtained using String.valueOf(A[i]), which returns the string “null” for null reference and otherwise calls a[i].toString
-- ArrayList A[Enum]
+- **Arrays.equals(A,B)**
+    - return true if A and B have the same number of elements and every corresponding pair of elements in the two arrays are equal. A and B have the same values in the same order
+- **Arrays.fill(A, 0)**
+    - store x in every cell of array A, provided the type of array A is defined so that it is allowed to store the value x
+- **Arrays.sort(A)**
+    - sort the array based on a natural ordering of its elements, which must be comparable
+- **Arrays.sort(array, Collections.reverseOrder());**
+- **Arrays.toString(A)**
+    - (System.out.print(Arrays.toString(arr)))
+    -  return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
+- **String.valueOf(A[i])**: the string representation of element A[i]
+    - returns the string “null” for null reference and otherwise calls a[i].toString
+- **ArrayList A[Enum]**
