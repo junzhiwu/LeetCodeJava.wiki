@@ -70,4 +70,4 @@ method 1: brute force: compare every number of the array and the numbers k numbe
 method 2: use hashMap <number, index> O(n) time and O(n) space
 check if the number has appeared before and if the index is k numbers away    
 method 3: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
-if the index >= k, remove the latest one then add new      
+if the index > k, remove the latest one nums[i - k - 1] then add new to check whether it is duplicate 
