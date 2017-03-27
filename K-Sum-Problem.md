@@ -8,8 +8,8 @@ _input_: integer array
 _output_:  unique triplets in the array  
 _subproblems_: to remove duplicate (sort the array, then skip duplicate when iterating in one loop     
 _essence_: fix one number then solve the two sum problems           
-**method 1**: brute force, fix one number then use 2 Sum (select 3 from n) O(n^3) time and O(1) space    
-**method 2**: fix one number then use two pointers O(n^2) time and O(1) space     
+**method 1**: brute force, select 3 from n numbers, O(n^3) time and O(1) space    
+**method 2**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
 tricks: if nums[i] > 0  or i is the second to the last index break      
 if left pointer met new duplicate or sum < 0, move it one step right      
 if right pointer met new duplicate or sum > 0, move it one step left
@@ -22,10 +22,21 @@ _assumption and constraints_: You may assume that each input would have exactly 
 _essence_: maintain a current closest sum, each time update when met a closer sum           
 **method 1**: brute force O(n^3) time and O(1) space     
 use 3 loops, select 3 from n numbers, update the sum when it's closer to target    
-**method 2**: fix one number then use two pointers O(n^2) time and O(1) space     
+**method 2**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
 tricks: we cannot return cloestSum when nums[0] > target, since there may be a closer sum    
 if sum < 0, move left index one step right      
 if else, move right index one step left
 update the cloestSum when met a number with smaller difference
+
+### P259. 3Sum Smaller     
+_input_: integer array and a target value   
+_output_: the number of the index triplets with sum < target        
+**method 1**: brute force O(n^3) time and O(1) space     
+use 3 loops, select 3 from n numbers, increment the count when the sum is smaller than target    
+**method 2**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
+trick: if triple (i,left, right) is valid, all the triples (i,left, m) with left < m < right are also valid 
+if found left and right satisfying (i, left, right), count += right - left, increase left by 1    
+else right is large, decrease right by 1
+
 
 
