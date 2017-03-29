@@ -33,3 +33,7 @@ use two variable v1, v2 as majority candidate, and c1, c2 to track the count of 
 2 if the input is sorted, we can iterate in one pass O(n) or binary search k times for range O(k logn)    
 majority can be found at index of [n/k, 2n/k, 3n/k ...], use binary search to find the left/right most index      
 **method 3**: Divide and Conquer Algorithm O(n) time and O(1) space       
+use recursion and quick select, each time choose a pivot and make numbers into 3 parts, < pivot, = pivot, > pivot   
+if the array length <= num/3 no need to check (cannot be the majority)     
+if count of pivot > num/3, add to result     
+the problem size is then reduced and we just need to process samely on left and right partitions
