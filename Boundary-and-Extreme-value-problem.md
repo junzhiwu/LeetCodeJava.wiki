@@ -15,11 +15,11 @@ _output_: minimum substring of s that contains all the characters of t
 _subproblem_: find the substring that contains all the characters and get the smallest length     
 we can use a counter to track how many characters are contained, and which char is covered or not            
 **method 1**: use two pointers O(n^2) time and O(n) space     
-use two pointers as the begin and end, each time move one pointer to get (reduce) one char     
-use hashMap to track the count change of each char in String t (add count when increase (decrease) end (start)  
-use _totalCount_ to track whether all the characters in String t is covered in the substring 
+use two pointers as the begin and end of subString **_tmp_**, each time move one pointer to add (reduce) one char     
+use hashMap to track the count change of each char in **_tmp_**, when met matched char after moving start (end) right, decrease (increase) the count
+use _totalCount_ to track whether all the characters in String t is covered in the **_tmp_**          
 trick: to avoid overmatch, update totalCount only when count for a char in String t is a positive    
-**method 2**: use charMap instead of hashMap O(n) time and O(1) space     
+**method 2**: use int array **_charMap_** instead of hashMap O(n) time and O(1) space     
 
 
 
