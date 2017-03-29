@@ -1,3 +1,6 @@
+The extreme value is calculated within a range by two ends, use two pointers (when to move)   
+search and check duplicate: use HashTable (additional space) to improve time complexity       
+Useful method: HashMap, Two pointers and Union find
 ### P11. Container With Most Water    
 _input_:  non-negative integer array, each is a point (i, ai) with vertical lines intersect with x-axis  
 _output_: the max volume of container constrained by two end pointer and x-axis.     
@@ -7,19 +10,6 @@ use 2 loops, select 2 from n numbers, update the max area when it's larger than 
 **method 2**: two pointers O(n) time and O(1) space     
 tricks: from two ends, each time drops and update the shorter line and update the max area when needed    
 maxArea = max (maxArea, min(height[left], height[right]) * (right - left)
-
-
-### P76. Minimum Window SubString    
-_input_:  String s and String t
-_output_: minimum substring of s that contains all the characters of t    
-_subproblem_: find the substring that contains all the characters and get the smallest length     
-we can use a counter to track how many characters are contained, and which char is covered or not            
-**method 1**: use two pointers O(n^2) time and O(n) space     
-use two pointers as the begin and end of subString **_tmp_**, each time move one pointer to add (reduce) one char     
-use hashMap to track the count change of each char in **_tmp_**, when met matched char after moving start (end) right, decrease (increase) the count
-use _totalCount_ to track whether all the characters in String t is covered in the **_tmp_**          
-trick: to avoid overmatch, update totalCount only when count for a char in String t is a positive    
-**method 2**: use int array **_charMap_** instead of hashMap O(n) time and O(1) space     
 
 ### P209. Minimum Size Subarray Sum    
 _input_:  an array of n positive integers and a positive integer target
@@ -37,6 +27,39 @@ once the sum >= target, repeatedly move start right to decrease the length until
 **method 3**: binary search the length O(nlogn) time and O(1) space       
 if the subarray of midLen has sum >= target, endLen = midLen - 1, update minLen        
 else beginLen = midLen + 1
+
+### P3. longest substring without repeating characters 
+_input_:  string     
+_output_: the length of the longest substring without repeating characters.     
+_corner case_: string is null or empty return 0            
+**method 1**: brute force: O(n^2) time and O(1) space     
+for each number char as head, get the length of the longest non-repeating substring     
+update the max length if it is larger than the current length     
+each iteration, move only head or tail   
+**another bruteforce method:**
+for each number char as the tail (from right to left), get the length of the longest non-repeating substring        
+the start index is updated as the last duplicate index       
+case 1: all the chars before the tail is unique, the length is i + 1       
+case 2: there is a duplicate (at index i) char before the tail, the maximum length of unique character is tail - i          
+**method 2**: HashSet and sliding window O(n) time and O(k) space      
+HashSet is used to check duplicate, (can also use charMap, an integer array that stores the character count)
+sliding window:    
+1 use queue to store the current substring of unique characters O(n) space    
+2 use two pointers to represent the start and end index of the substring O(1) space      
+**method 3**: binary search the length O(nlogn) time and O(1) space   
+length is reduced by scale of 2, checking substring of length costs O(n) time      
+
+### P76. Minimum Window SubString    
+_input_:  String s and String t
+_output_: minimum substring of s that contains all the characters of t    
+_subproblem_: find the substring that contains all the characters and get the smallest length     
+we can use a counter to track how many characters are contained, and which char is covered or not            
+**method 1**: use two pointers O(n^2) time and O(n) space     
+use two pointers as the begin and end of subString **_tmp_**, each time move one pointer to add (reduce) one char     
+use hashMap to track the count change of each char in **_tmp_**, when met matched char after moving start (end) right, decrease (increase) the count
+use _totalCount_ to track whether all the characters in String t is covered in the **_tmp_**          
+trick: to avoid overmatch, update totalCount only when count for a char in String t is a positive    
+**method 2**: use int array **_charMap_** instead of hashMap O(n) time and O(1) space     
 
 ### P128. Longest Consecutive Sequence    
 _input_:  an unsorted array of integers  
@@ -59,6 +82,7 @@ trick: assign the max consecutive length to two end of the consecutive list and 
 1 get length of numbers contains num -1 (c1) and length of numbers contains num + 1(c2)   
 2 update the current consecutive length: c = c1 + c2 + 1    
 3 map the num, num - c1, num + c2 to c
+
 
 
 
