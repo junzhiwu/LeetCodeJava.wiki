@@ -35,7 +35,7 @@ use two pointers to represent the start and end index of the subarray,
 if the current sum < target, move end right to increase the length   
 once the sum >= target, repeatedly move start right to decrease the length until the sum < target, during which update the minLen if it is larger than the decreased length        
 **method 3**: binary search the length O(nlogn) time and O(1) space       
-if the subarray of midLength can contain sum >= target, endLen = midLen - 1, update minLen = midLen       
+if the subarray of midLen can contain sum >= target, endLen = midLen - 1, update minLen = midLen       
 else beginLen = midLen + 1
 
 
