@@ -38,7 +38,27 @@ once the sum >= target, repeatedly move start right to decrease the length until
 if the subarray of midLen has sum >= target, endLen = midLen - 1, update minLen        
 else beginLen = midLen + 1
 
-
+### P128. Longest Consecutive Sequence    
+_input_:  an unsorted array of integers  
+_output_: the length of the longest consecutive elements sequence.     
+_constraints_: and assumption: run in O(n) complexity, no need to remain the order          
+_corner case_:  null input or len <= 1 —> return (do nothing)             
+**method 1**: sort the array and find the length of longest consecutive integers O(nlogn) time       
+trick: duplicate      
+**method 2**: HashSet or HashMap<num, num + 1> O(n) time and O(n) space     
+in the first pass: add all the unique number into the HashTable        
+in the second pass: if number + 1 is in the array, we increase the length by 1     
+trick: avoid repeated work: record the path of visiting number (additional space)       
+improvement: check the start number, if number - 1 is not in the hashSet, number is the start point    
+then we count the consecutive number from start number, and update the maxLen      
+trick: use hashmap, iterate entry<K,V> and use mapped value(V) to get the next consecutive number, which is simplified using HashSet: just iterate the num array      
+**method 3**: Union Find O(n) time and O(n) space     
+union find set: deal with the merge and search for isolated sets, put the elements of same category into one set. 
+essence: put the consecutive number into one group, then get the maxLen from the groups
+trick: assign the max consecutive length to two end of the consecutive list and the current number
+1 get length of numbers contains num -1 (c1) and length of numbers contains num + 1(c2)   
+2 update the current consecutive length: c = c1 + c2 + 1    
+3 map the num, num - c1, num + c2 to c
 
 
 
