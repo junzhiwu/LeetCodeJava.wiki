@@ -19,3 +19,11 @@ method 1: O(n) time and O(n) space
 iterate the array, store the current maxSellPrice and minBuyPrice      
 if find a higher price, update the maxSellprice      
 if find the number right to a peak of price (or end of the array), accumulate the profit and update the next minBuyPrice
+
+### 406. Queue Reconstruction by Height   
+input: 2d array: pairs of integers (h, k), h is the height of the person and k is the number of people in front of this person who have a height greater than or equal to h     
+output: the 2-dimensional array after sorting
+method 1: O(n) time and O(n) space         
+sort the array, as height in decreasing order and k in increasing order     
+for each array in the array of array, add the array into list at index array[1]
+
