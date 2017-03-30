@@ -10,7 +10,7 @@ _assumption and constraints_: no duplicates
 _corner case_: null input -> empty list        
 _essence_: build and traverse the solution tree, return the list of the leaves nodes                
 **method 1**: based on the element for each position O(n!) time and O(n!) space     
-the next layer (with a newly added element) is based on the current layer, need additional space       
+the next layer is based on the current layer, additional space is used to save the immediate result      
 for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list. 
 **method 2**: based on the position for each element O(n!) time and O(n!) space    
 avoid saving all the tempt lists on each level           
