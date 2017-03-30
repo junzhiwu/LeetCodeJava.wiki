@@ -32,7 +32,7 @@ _corner case_: null input -> empty list
 _essence_: build and traverse the solution tree, return the list of the leaves nodes                
 **method 1**: based on the position for each element O(n*n!) time and O(n) space      
 ending condition: when the temp list has the same size as the input length, we add it into result list      
-for each number in the input, if it has not been added into the temp list and no duplicate, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
+for each number in the input, if it has not been added into the temp list and not a duplicate, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
 **check if added before**: use boolean array as flag O(n) space   
 **check duplicate value**: first sort the array, then use index to locate value in array        
 **method 2**: use set and swapping the element in place  O(n*n!) time and O(n^2) space     
