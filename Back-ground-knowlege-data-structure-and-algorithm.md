@@ -59,7 +59,14 @@ static utility methods:
     - store x in every cell of array A, provided the type of array A is defined so that it is allowed to store the value x
 - **Arrays.sort(A)**
     - sort the array based on a natural ordering of its elements, which must be comparable
-- **Arrays.sort(array, Collections.reverseOrder());**
+- **Arrays.sort(array, Collections.reverseOrder());**     \
+- **Arrays.sort(people, new Comparator<int[]>(){       
+            public int compare(int[] a1, int[] a2) {      
+                if (a1[0] == a2[0])      
+                    return a1[1] - a2[1]; //count increasing order     
+                return a2[0] - a1[0]; //height decreasing order      
+             }});**       
+
 - **Arrays.toString(A)**
     - (System.out.print(Arrays.toString(arr)))
     -  return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
