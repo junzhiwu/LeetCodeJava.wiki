@@ -9,24 +9,35 @@ _output_: permutation list
 _assumption and constraints_: no duplicates     
 _corner case_: null input -> empty list        
 _essence_: build and traverse the solution tree, return the list of the leaves nodes                
-**method 1**: based on the element for each position O(n!) time and O(n!) space     
-the next layer is based on the current layer, additional space is used to save the immediate result      
-for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list. 
-**method 2**: based on the position for each element O(n!) time and O(n!) space    
-avoid saving all the tempt lists on each level           
-**method 3**: improve method 2 by swapping the element in place O(n) time and O(n) space       
-avoid using additional tempt list to get the immediate result
+**method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
+for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
+adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)        
+**method 2**: based on the position for each element O(n*n!) time and O(n^2) space      
+ending condition: when the temp list has the same size as the input length, we add it into result list      
+for each number in the input, if it has not been added into the temp list, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
+**to improve**: check if added before in list costs O(n) time      
+**one improvement**: use boolean array as flag O(n) space
+**method 3**: improve method 2 by swapping the element in place  O(n*n!) time and O(n^2) space    
+parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
+avoid checking duplicate: after we add a new number, we swap **_pos_** with _**index**_ in the array      
+**method 4**: same as method 3  O(n*n!) time and O(n^2) space     
+only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
+no need to add and remove in the iteration
 
-
-### P80. Remove Duplicates from Sorted Array II   
-_input_: a sorted integer array  
-_output_: the length of array after removing duplciates (duplicates are allowed at most twice)
-_corner case_: the array is null (return 0) or the length <= 2 (return the length)
-
-**method 1**: use count to restrain the duplicate number O(n) time  and O(1) space    
-if met duplicate (use index pre to store the last number) and count < 2, write to the array, update nums[++pre]   
-if met distinct number write to the array and reset count = 1      
-after finishing loop, return pre + 1    
-**method 2**: use the iterate number and index pre to constrain the duplicate number  O(n) time and O(1) space    
-if the pre < 2 or number >(≠) nums[pre - 2], write to the array, nums[pre++] 
-after finishing loop, return pre    
+### P47. Permutation II
+_input_: int array num              
+_output_: permutation list     
+_assumption and constraints_: the array has duplicates     
+_corner case_: null input -> empty list        
+_essence_: build and traverse the solution tree, return the list of the leaves nodes                
+**method 1**: based on the position for each element O(n*n!) time and O(n^2) space      
+ending condition: when the temp list has the same size as the input length, we add it into result list      
+for each number in the input, if it has not been added into the temp list and no duplicate, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
+check if added before: use boolean array as flag O(n) space   
+check duplicate value: first sort the array, then use index to locate value in array        
+**method 2**: improve method 2 by swapping the element in place  O(n*n!) time and O(n^2) space    
+parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
+avoid checking duplicate: after we add a new number, we swap **_pos_** with _**index**_ in the array      
+**method 3**: same as method 3  O(n*n!) time and O(n^2) space     
+only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
+no need to add and remove in the iteration
