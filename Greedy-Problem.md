@@ -25,5 +25,7 @@ input: 2d array: pairs of integers (h, k), h is the height of the person and k i
 output: the 2-dimensional array after sorting
 method 1: O(n) time and O(n) space         
 sort the array, as height in decreasing order and k in increasing order     
-for each array in the array of array, add the array into list at index array[1]
+for each array in the array of array, add the array into list at index array[1]     
+list <-> array, Arrays.sort(), priorityQueue<>(comparator)     
+method 2: 
 
