@@ -81,7 +81,8 @@ ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
 
 
 ## String     
-String is an immutable data structure
+String is an immutable data structure.
+Each assignment and concatenation operation will result in allocation for new String 
 It supports location, substring, comparing operation.
 
 ## Properties     
