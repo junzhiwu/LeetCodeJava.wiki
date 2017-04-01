@@ -1,10 +1,13 @@
 ### BackTracking general idea     
-    ending condition: draw a tree to represent the solution space, check if we reach down to the leaf node
-    unified base case is needed sometimes (p254)
-    decision region: searching method and state definition      
-    parameters are used to indicate current position and solution set (list)       
-    pruning method: set, string, sort, map    
-    helper(input, pos, path, result)
+   【brute force】: draw a tree to represent the solution space, use dfs (bfs)iteration to track all the nodes     
+    ~ ending condition: check if we reach down to the leaf node     
+    ~ unifying the base case is needed at sometimes (p254)    
+    ~ decision region: searching method and state definition         
+    ~ parameters are used to indicate current position and solution set (list)       
+    ~ pruning method: set, string, sort, map    
+   【recursion】: helper(input, pos, path, result), find the relation between nth and n+1 th level     
+    ~ the primitive parameter state is not stored in recursion      
+    ~ while the state of a global variable or a reference variable is stored  
 
 ### P46. Permutation
 _input_: int array num              
@@ -32,13 +35,17 @@ _input_: int array num
 _output_: permutation list     
 _assumption and constraints_: the array has duplicates     
 _corner case_: null input -> empty list        
-_essence_: build and traverse the solution tree, return the list of the leaves nodes                
-**method 1**: based on the position for each element O(n*n!) time and O(n) space      
+_essence_: build and traverse the solution tree, return the list of the leaves nodes       
+**method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
+for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
+adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
+_trick_: use set to avoid duplicate     
+**method 2**: based on the position for each element O(n*n!) time and O(n) space      
 ending condition: when the temp list has the same size as the input length, we add it into result list      
 for each number in the input, if it has not been added into the temp list and not a duplicate, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
 **check if added before**: use boolean array as flag O(n) space   
 **check duplicate value**: first sort the array, then use index to locate value in array        
-**method 2**: use set and swapping the element in place  O(n*n!) time and O(n^2) space     
+**method 3**: use set and swapping the element in place  O(n*n!) time and O(n^2) space     
 parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
 avoid checking added before or not: after we add a new number, we swap **_pos_** with _**index**_ in the array    
 use set to check if we met a duplicate number    
@@ -46,7 +53,26 @@ use set to check if we met a duplicate number
 only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
 no need to add and remove in the iteration
 
-
+### P22. Generate Parentheses
+_input_: int n (n pairs of parentheses)             
+_output_: generate all combinations of well-formed parentheses     
+_assumption and constraints_: 1 number of ( >= number of ), 2 numbers <= 2* n, 3 the last parenthese is )      
+_corner case_: null input -> empty list        
+_essence_: build and traverse the solution tree, return the list of the leaves nodes       
+**method 1**: based on the () for each position O(n*n!) time and O(n^2) space          
+for each String on the current level, there are (String.len + 1) possible String on next level, each with a () added at the position of from 0 to (String.len)th position in the current list.     
+adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
+_trick_: use set to avoid duplicate     
+**method 2**: based on the position for each element O(n*n!) time and O(n) space      
+brute force: dfs(recursion)         
+initial case: there are n ( and n ) left, each time we add a "(" (or ")") at the current position     
+check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if not, return  
+check if the end condition (0 ( and 0)) is satisfied, add into the result     
+StringBuilder/StringBuffer need to be reset the length after recursive call (since state is stored)     
+**method 3**: dfs recursion with pruning, check constraints before next recursive call    
+check if the end condition (0 ( and 0)) is satisfied, add into the result     
+check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if so, make recursive call 
+ 
 ### P254. Factor Combinations
 _input_: int number       
 _output_: all possible combinations of its factors     
