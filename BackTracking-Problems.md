@@ -1,4 +1,4 @@
-### BackTracking general idea     
+### BackTracking general idea: solve the problem to find all possible valid cases       
    【brute force】: draw a tree to represent the solution space, use dfs (bfs)iteration to track all the nodes     
     ~ ending condition: check if we reach down to the leaf node     
     ~ unifying the base case is needed at sometimes (p254)    
