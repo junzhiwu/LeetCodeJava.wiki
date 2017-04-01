@@ -77,4 +77,20 @@ ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
     -  return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
 - **String.valueOf(A[i])**: the string representation of element A[i]
     - returns the string “null” for null reference and otherwise calls a[i].toString
-- **ArrayList A[Enum]**    
+- **ArrayList A[Enum]**     
+
+
+## String     
+String is an immutable data structure
+It supports location, substring, comparing operation.
+
+## Properties     
+
+### Java library   
+- **length**: String: s.length() (StringBuilder: s.length(), StringBuffer: s.length())     
+static utility methods:    
+   
+_**transform char array to String**_      
+String.valueOf(charArray)     
+_**transform String to charArray**_    
+char[] s = str.toCharArray()   
