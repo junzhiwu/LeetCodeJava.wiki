@@ -94,4 +94,5 @@ static utility methods:
 _**transform char array to String**_      
 String.valueOf(charArray)     
 _**transform String to charArray**_    
-char[] s = str.toCharArray()   
+char[] s = str.toCharArray()    
+_String.format("%d:%02d",h,m)
