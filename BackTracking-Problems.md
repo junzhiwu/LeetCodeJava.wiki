@@ -100,7 +100,8 @@ use two loops to get all possible time, calculate the bit number of (hour << 6 +
 if Integer.bitCount(time) = num, add to result
 
 ### 131 Palindrome Partitioning
-_input_: String s
-_output_: all possible palindrome substring List<List<String>> list
-**method 1:** backtracking 
+_input_: String s      
+_output_: all possible palindrome substring List<List<String>> list     
+**method 1:** backtracking      
+
 
