@@ -47,7 +47,8 @@ static utility methods:
    
 _**transform array to ArrayList**_      
 Arrays.asList() returns a fixed-size list backed by the specified array
-     List<String> stooges = Arrays.asList("Larry", "Moe", "Curly”) (only element of array)    
+     List<String> stooges = Arrays.asList("Larry", "Moe", "Curly”) (only element of array)     
+Arrays.asList()返回Arrays里面内嵌的private static类， 不是Java.uitl.ArrayList 
 _**transform ArrayList to arra**_    
 Element[] array = new Element[] {new Element(1), new Element(2), new Element(3)};
 List<Elment> list = Arrays.asList(array)     
