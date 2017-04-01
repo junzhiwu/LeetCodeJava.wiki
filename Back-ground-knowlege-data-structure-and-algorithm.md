@@ -43,11 +43,17 @@ Arrays.sort(a) Dual-Pivot quick sort
 ### Java library
 - **initialization:** int[] arr = new int[] {1,2,3}; int[][] arr = new int[3][];
 - **length**: arr.length (arrayList: list.size(), string: s.length())
-static utility methods:
-- **Arrays.asList()** returns a fixed-size list backed by the specified array
-     - List<String> stooges = Arrays.asList("Larry", "Moe", "Curly”) (only element of array)
+static utility methods:    
+   
+_**transform array to ArrayList**_      
+Arrays.asList() returns a fixed-size list backed by the specified array
+     List<String> stooges = Arrays.asList("Larry", "Moe", "Curly”) (only element of array)    
+_**transform ArrayList to arra**_    
+Element[] array = new Element[] {new Element(1), new Element(2), new Element(3)};
+List<Elment> list = Arrays.asList(array)     
+ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
 - **Arrays.binarySearch(A, 641)**
-     - search the sorted array A for value x, returning the index found , else the index of wirer it could be inserted while maintaining the sorted order
+     - search the sorted array A for value x, returning the index found, else the index where it could be inserted while maintaining the sorted order
 - **Arrays.copyOf(Type[] A, int n)**
      - return an array of size n such that the first k elements of their array are copied from a, where k = min(n,A.length)
      - if n > A.length, then the last n - A.length element in this array will be padded with default values, 0 for an array of int and null for array of objects
@@ -59,12 +65,10 @@ static utility methods:
     - store x in every cell of array A, provided the type of array A is defined so that it is allowed to store the value x
 - **Arrays.sort(A)**
     - sort the array based on a natural ordering of its elements, which must be comparable
-- **Arrays.sort(array, Collections.reverseOrder());**     \
+- **Arrays.sort(array, Collections.reverseOrder());**     
 - **Arrays.sort(people, new Comparator<int[]>(){       
             public int compare(int[] a1, int[] a2) {      
-                if (a1[0] == a2[0])      
-                    return a1[1] - a2[1]; //count increasing order     
-                return a2[0] - a1[0]; //height decreasing order      
+                Integer.compare(a1[0], a2[0])   
              }});**       
 
 - **Arrays.toString(A)**
@@ -72,4 +76,4 @@ static utility methods:
     -  return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
 - **String.valueOf(A[i])**: the string representation of element A[i]
     - returns the string “null” for null reference and otherwise calls a[i].toString
-- **ArrayList A[Enum]**
+- **ArrayList A[Enum]**    
