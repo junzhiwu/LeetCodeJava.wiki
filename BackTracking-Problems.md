@@ -7,7 +7,8 @@
     ~ pruning method: set, string, sort, map    
    【recursion】: helper(input, pos, path, result), find the relation between nth and n+1 th level     
     ~ the primitive parameter state is not stored in recursion      
-    ~ while the state of a global variable or a reference variable is stored  
+    ~ while the state of a global variable or a reference variable is stored    
+      ~~ if we need to add the current result List<> into result, we need to new ArrayList<>(list) to store the state    
 
 ### P46. Permutation
 _input_: int array num              
@@ -87,3 +88,19 @@ basecase: the number is 1, if the factor list is more than one number, add to re
 to avoid duplicate (pruning), we set the startFactor to increase when we recurse further    
 unified basecase: add number itself as a factor, but we constrain the list size > 1     
 we prune out the basecase when factor is larger than sqrt(num), which needs to be added back 
+
+
+### 401 binary watch: 用4digit表示hour, 6digit 表示minute
+_input_: int num    
+_output_: all possible time using the 10 digits      
+**method1**: enumerate all possible minutes and hours with bit of i and num - i (backTracking)          
+use two loops to generate the valid time (check if hour <12 and minute < 60) from the minites and hours list      
+**method2**: bitset get all possible hours and possible minutes and filter the result by bitcount = num
+use two loops to get all possible time, calculate the bit number of (hour << 6 + minute)   
+if Integer.bitCount(time) = num, add to result
+
+### 131 Palindrome Partitioning
+_input_: String s
+_output_: all possible palindrome substring List<List<String>> list
+**method 1:** backtracking 
+
