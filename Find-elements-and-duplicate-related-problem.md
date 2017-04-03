@@ -2,7 +2,9 @@
 Is the array sorted? 
 
 ## ideas:
-1. reorder the array, then count and write, swap, use two pointers at two ends to "shrink" the array 
+1. reorder the array, then count and write, swap, use two pointers at two ends to "shrink" the array     
+2. use hashTable or int[]count to record the count     
+3. sort the array and binary search
 
 ### P442. Find All Duplicates in an Array    
 _input_: array with 1 <= number <= size, all the elements appear once or twice    
@@ -66,8 +68,22 @@ _output_: boolean whether two number apart <= k and are equal
 _assumption and constraints_: the difference between i and j is at most k (no need and cannot sort)     
 _corner case_:      
 1)the array is null (false); 2)len <= k: same as contains duplicate; 3)len > k: check each k-group in the array     
-method 1: brute force: compare every number of the array and the numbers k numbers away  O(kn) time and O(1) space    
-method 2: use hashMap <number, index> O(n) time and O(n) space
+**method 1**: brute force: compare every number of the array and the numbers k numbers away  O(kn) time and O(1) space    
+**method 2**: use hashMap <number, index> O(n) time and O(n) space
 check if the number has appeared before and if the index is k numbers away    
-method 3: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
-if the index > k, remove the latest one nums[i - k - 1] then add new to check whether it is duplicate 
+**method 3**: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
+if the index > k, remove the latest one nums[i - k - 1] then add new to check whether it is duplicate      
+
+### P349. Intersection of Two Arrays
+_input_: two int arrays      
+_output_: the intersection (array) of these two arrays     
+_questions_: are the arrays sorted? do we know the length or which is smaller     
+_assumption and constraints_:1 Each element in the result must be unique. 2 The result can be in any order.  
+_corner case_: one array is null, return an empty array            
+**method 1**: sort two arrays, then use two pointers and hasheSets O(nlogn) time and O(n) space      
+**method 2**: sort one array, then binary search the unique value of another array in the sorted array O(nlogn) time and O(1) space       
+**method 3**: use two hashSets O(n) time and O(n) space      
+one is to get the unique number in one array, the other is to get the unique intersection          
+**method 4**: use one hashSet O(n) time and O(n) space      
+_Trick_: attention the duplicate in the longer array: met then remove
+ 
