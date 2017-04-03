@@ -27,7 +27,17 @@ It supports location, insertion, deletion, iteration and search operation.
     - System.arraycopy(AnyType[] ore, int start, AnyType[] dest, int end, it len) //allocate new space
     - arr.clone()//allocate new space
 
-### equal vs deepequal vs Arrays.deepEquals()
+### Equivalence Testing with Arrays: equal vs deepequal vs Arrays.deepEquals()     
+**a == b**: Test if a and b refer to the same underlying array instance    
+**a.equals(b)**: identical to a == b, Arrays are not a true class type and do not override the Object.equals method     
+**Arrays.equal(a,b)**:     
+return true if the arrays have the same length and all pairs of corresponding elements are equal to each other.     
+**if the array elements are primitives**, then it uses the standard == to compare values        
+**if the elements are a reference type**, then it makes pairwise comparisons a[k].equals(b[k]) in evaluating the    equivalence       
+mltidimensional array in Java: one-dimensional arrays nested inside a common one-dimensional array    
+**problem:** ~ compound objects are made up of other objects~ it brings up the question of where a compound object begins and ends     
+a call to java.tuil.Arrays.equals(a, b), where a and b are 2-dimensional array with same entries, will return false: it tests a[k].equals(b[k]), which invokes the Object class's definition of equals     
+**Arrays.deepEquals(array1, array2)** is identical to Arrays.equals() except when the elements of array1 and array2 are themselves arrays, in which case it calls Arrays.deepEquals(array1[k], array2[k]) for corresponding entries, rather than array1[k].equals(array2[k])
 - **equals && “==”:**
     - array1.equals(array2) or array1 == array2 indicate that the reference is the same
 - **Arrays.equals() and Arrays.deepEquals()** check if each element and order is the same (object
