@@ -53,7 +53,7 @@ _**transform ArrayList to arra**_
 Element[] array = new Element[] {new Element(1), new Element(2), new Element(3)};
 List<Elment> list = Arrays.asList(array)     
 ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
-- **Arrays.binarySearch(A, 641)**
+- **Arrays.binarySearch(A, x)**
      - search the sorted array A for value x, returning the index found, else the index where it could be inserted while maintaining the sorted order
 - **Arrays.copyOf(Type[] A, int n)**
      - return an array of size n such that the first k elements of their array are copied from a, where k = min(n,A.length)
@@ -67,7 +67,7 @@ ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
 - **Arrays.sort(A)**
     - sort the array based on a natural ordering of its elements, which must be comparable
 - **Arrays.sort(array, Collections.reverseOrder());**     
-- **Arrays.sort(people, new Comparator<int[]>(){       
+- **Arrays.sort(array, new Comparator<int[]>(){       
             public int compare(int[] a1, int[] a2) {      
                 Integer.compare(a1[0], a2[0])   
              }});**       
