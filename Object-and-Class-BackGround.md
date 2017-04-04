@@ -56,8 +56,15 @@ The dot operator provides the access to the member of the class for an instance 
 if the operator is used after a variable reference, then the vriable is first read and then the variable is incremented or decremented by 1.
 
 **Logical Operator**
-> The and and or operators short circuit, in that they do not evaluate the second operand if the result can be determined based on the value of the first operand
+> The and and or operators short circuit, in that they do not evaluate the second operand if the result can be determined based on the value of the first operand       
 
+**Casting** 
+> Casting is an operation that allows us to change the type of a value.    
+explicit casting: (type) exp, type is the type that we would like the expression exp to have.    
+The syntax may only be used to cast from primitve to primitve type, ofr from reference to reference type 
+implicit casting: based upon the context of expression     
+we can perform a widening cast between primitive types without explicit use of the casting operator.
+narrow casting will results in compiler error. 
 ### inversion between integer numbers
 
 ### inversion of numbers in different radix
