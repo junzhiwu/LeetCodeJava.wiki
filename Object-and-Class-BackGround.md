@@ -36,6 +36,10 @@ Java provides additional support for implicitly converting between base types an
    float        Float       obj = new Float(3.14F)       obj.floatValue()    
    double       Double      obj = new Double(3.14)       obj.doubleValue()     
 
+all of the wrapper types provide support for converting back and forth between string literals
+>Integer b = new Integer("-135");
+int n = Integer.parseInt("2013");
+
 ### Class Type     
 > **Classes** are known as **reference types** in Java, of that type is known as a **reference variable**.     
 A reference variable stores the location (i.e., memory address) of an object from the declared class, it can also store a special value, null, which means lack of an object.
