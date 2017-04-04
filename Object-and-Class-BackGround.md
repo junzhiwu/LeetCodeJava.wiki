@@ -22,18 +22,6 @@ double: 64-bit floating-point number (IEEE 754-1985)
 **float range**:     
 **double range**:   
 
-### Class Type     
-> **Classes** are known as **reference types** in Java, of that type is known as a **reference variable**.     
-A reference variable stores the location (i.e., memory address) of an object from the declared class, it can also store a special value, null, which means lack of an object.
-
-
-### Operators  
-**New Operator and Dot Operator**
-> A new object is created by using the **new** operator followed by a call to a constructor for the desired class. A constructor is a method that always shares the same name as its class. The **new** operator returns a reference to the newly created instance; the returned reference is typically assigned to a variable for further use.
-The dot operator provides the access to the member of the class for an instance of the class (object). 
-**Increment and Decrement Operator**
-**Logical Operator**
-> The and and or operators short circuit, in that they do not evaluate the second operand if the result can
 ### Wrapper Type:     
 Many data structure and algorithm in Java's libraries that are specifically designed so that they only work with object types (not primitives). To deal with this, Java defines a **wrapper class** for each base type.   
 
@@ -47,6 +35,28 @@ Java provides additional support for implicitly converting between base types an
    long         Long        obj = new Long(1024L)       obj.longValue()    
    float        Float       obj = new Float(3.14F)       obj.floatValue()    
    double       Double      obj = new Double(3.14)       obj.doubleValue()     
+
+### Class Type     
+> **Classes** are known as **reference types** in Java, of that type is known as a **reference variable**.     
+A reference variable stores the location (i.e., memory address) of an object from the declared class, it can also store a special value, null, which means lack of an object.
+
+### this keyword    
+**this** keyword is automatically defined a reference to the instance upon which the method was invoked.   
+3 common uses:    
+> To store the reference in a variable, or send it as a parameter to another method that expects an instance of that type as an argument    
+To differentiate between an instance variable and a local variable with the same name    
+To allow one constructor body to invoke another constructor body
+### Operators  
+**New Operator and Dot Operator**
+> A new object is created by using the **new** operator followed by a call to a constructor for the desired class. A constructor is a method that always shares the same name as its class. The **new** operator returns a reference to the newly created instance; the returned reference is typically assigned to a variable for further use.
+The dot operator provides the access to the member of the class for an instance of the class (object). 
+
+**Increment and Decrement Operator**     
+> if the operator is used in front of a variable reference, then the variable is first incremented or decremented by 1 before its value is read into the expression     
+if the operator is used after a variable reference, then the vriable is first read and then the variable is incremented or decremented by 1.
+
+**Logical Operator**
+> The and and or operators short circuit, in that they do not evaluate the second operand if the result can be determined based on the value of the first operand
 
 ### inversion between integer numbers
 
