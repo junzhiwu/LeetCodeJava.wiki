@@ -17,9 +17,12 @@ It supports location, insertion, deletion, iteration and search operation.
 - allocate a new array with additional memory and copy over the entries from the original array
 - worst case runtime: O(n)
 - average time for insertion is O(1) because the resizing is infrequent 
-### **copy: shallow copy vs deep copy**
-(http://stackoverflow.com/questions/6182565/deep-copy-shallow- copy-clone)
-* **shallow copy** : copy reference (default) for objects (not the content), and the value for primitive numbers
+### **copy: shallow copy vs deep copy**     
+A copy of an object has its own state and that, once made, the copy is independent of the original. However, when objects have fields that are reference variables pointing to auxiliary objects, it depends whether a copy has a corresponding field that refers to the same auxiliary object, or to a new copy of that auxiliary object.    
+Universal **Object** superclass defines a method **clone**, which can be used to produce what is known as a **shallow copy** of an object. This uses the standard assignment semantics to assign the value of each field of the new object equal to the corresponding field of the existing object that is being copied.  
+* **shallow copy** : copy reference (default) for objects (not the content), and the value for primitive numbers  
+  * If the field is a reference type, an initialization of duplicate.field = original.field causes the field of the new object to refer to the same underlying instance as the field of the original object.     
+  * Java intentionally disables use of the **clone**() method by declaring it as protected, and by having it throw a **CloneNotSupportException** when called. The author must explicitly declare support for cloning by formally declaring that the class implements the **Cloneable** interface   
 * **deep copy** : copy the content, not the reference. After modifying the copied value, the original array won't change
 
 - **3 shallow copy method in java**
