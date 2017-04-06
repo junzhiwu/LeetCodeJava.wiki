@@ -6,7 +6,8 @@
 * [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
 * [frequency, median & majority](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
-* [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)
+* [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)   
+* [Angrams and Palindrome](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)
 
 **LinkedList Problems**
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
