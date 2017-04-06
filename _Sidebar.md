@@ -6,10 +6,10 @@
 * [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
 * [frequency, median & majority](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
-* [Sorting Problems]()
+* [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)
 
 **LinkedList Problems**
-* [Sorting Problems]()
+* [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
 **Backtracking Problems**
 * [Backtracking Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems) 
