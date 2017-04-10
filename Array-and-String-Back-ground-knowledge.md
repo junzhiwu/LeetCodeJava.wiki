@@ -114,6 +114,7 @@ _String.format("%d:%02d",h,m)
 > convert StringBuilder into String: sb.toString()        
 clear or empty a current StringBuilder: sb.setLength(0) or sb.delete(0, sb.length())      
 Allocate a new one with new StringBuilder() instead of clearing the buffer: sb = new StringBuilder()     
+reverse a StringBuilder: sb.reverse()  
 
 String    
 str.split()    
@@ -121,4 +122,5 @@ str.split()
 String[] str = s.split("\\W");//regex "\W" matches any non-word character.     
 String[] words=s.split("\\s");//splits the string based on whitespace         
 
-str.strip()          
+str.strip()        
+str.substring(start, end) the substring of s.charAt(start) to s.charAt(end - 1)  
