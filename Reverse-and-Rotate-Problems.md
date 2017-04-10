@@ -91,5 +91,15 @@ every element at index i in the original array is placed at the index (i+k)
 firstly reverse all the elements of the array       
 reverse the first k elements and n - k elements       
 
-### 344 Reverse String
+### 557. Reverse Words in a String III   
+hello world -> olleh dlrow     
+_input_: string _output_: string, reverse the order of characters in each word within a sentence while still preserving whitespace and initial word order.              
+_constraint and assumption_: In the string, each word is separated by single space and there will not be any extra space in the string                  
+**method 1**: reverse all vowels, O(n) time and O(n) space        
+record the vowels in the first pass, in the second pass (reversely) overwrite the vowels in the string                
+**method 2**: reverse vowels using index at two ends, O(n) time and O(n) space       
+record the positions in index array, then swap the vowel characters using the index at two ends             
+**method 3**: two pointers, O(n) time and O(1) space       
+shrink the range of string, when met two vowels, swap them           
+
 
