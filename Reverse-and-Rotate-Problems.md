@@ -7,10 +7,12 @@ The reversed string should not contain leading or trailing spaces.
 Reduce them to a single space in the reversed string.      
 ### tricks:   
 str.split(), str.trim(), str.substring()     
-two pointers, reverse     
+two pointers, reverse, cyclic replacements      
 > **check if a character is a vowel**:      
 1 c == 'a' || c == 'A' || ...        
-2 s = 'aeiouAEIOU' return s.indexOf(c) != -1       
+2 s = 'aeiouAEIOU' return s.indexOf(c) != -1      
+
+    
      
 ### 344 Reverse String     
 _input_: string _output_: string      
@@ -80,17 +82,19 @@ _constraint and assumption_:
 _follow up_: in-place with O(1) extra space         
 _corner case_: if the array is null or empty return     
 [LeetCode Solution](https://leetcode.com/articles/rotate-array/#)       
-**method 1**: brute force O(n∗k) time and O(1) space        
-The simplest approach is to rotate all the elements of the array in k steps by rotating the elements by 1 unit in each step. All the numbers are shifted by one step O(n) k times.         
-**method 2**: Using Extra Array O(n) time and O(1) space     
+**method 1**: brute force O(n*k) time and O(1) space        
+shift the array by 1 step for k times           
+**method 2**: Using Extra Array O(n) time and O(k % n) space     
 every element at index i in the original array is placed at the index (i+k)   
-1st pass: put the numbers in the new array. 
-2nd pass: copy the new array to the original one.         
-**method 3**: Cyclic Replacements  O(n) time and O(1) space     
-every element at index i in the original array is placed at the index (i+k)   
+1st pass: copy the last k numbers into the new array. 
+2nd pass: shift the remaining n - k numbers right to the rotated position, then copy the stored k numbers      
+**method 3**: Using Extra Array O(n) time and O(k % n) space     
+store the last k elements, and shift the first n - k items k steps, then copy the stored k numbers             
+**method 4**: **Cyclic Replacements  O(n) time and O(1) space     **
+**every element at index i in the** original array is placed at the index (i+k)   
 1st pass: put the numbers in the new array. 
 2nd pass: copy the new array to the original one.      
-**method 4**: Reverse  O(n) time and O(1) space     
+**method 5**: Reverse  O(n) time and O(1) space     
 every element at index i in the original array is placed at the index (i+k)   
 firstly reverse all the elements of the array       
 reverse the first k elements and n - k elements       
