@@ -5,7 +5,9 @@ A sequence of non-space characters constitutes a word.
 The reversed string should not contain leading or trailing spaces.      
 **How about multiple spaces between two words?**       
 Reduce them to a single space in the reversed string.      
-### tricks: 
+### tricks:   
+str.split(), str.trim(), str.substring()     
+two pointers, reverse     
 > **check if a character is a vowel**:      
 1 c == 'a' || c == 'A' || ...        
 2 s = 'aeiouAEIOU' return s.indexOf(c) != -1       
@@ -49,7 +51,7 @@ shrink the range of string, when met two vowels, swap them
 
 ### 151 Reverse Words in a String     
 "hello world" -> "world hello"        
-_input_: string _output_: string, reverse the string word by word.      
+_input_: string _output_: **string**, reverse the string word by word.      
 _corner case_: if the string is null or empty return the same string      
 **method 1**: use 2 StringBuilder and a stack, O(N) time and O(wW)space         
 > iterate from left to right, if we meet a nonspace and not tab character, append it into a StringBuilder       else if the char is a punctuation, check if i = 0 or the previous char (s.charAt(i - 1)) is a punctuation, if not, we convert the word into a string and add to stack          
@@ -62,13 +64,15 @@ str.split(“ “) = string array, each time check if string[i].equals(“”) o
 keep track of a word’s begin and end position, the result needs to add space after each word(not empty)     
 
 
-### 186 Reverse Words in a String II           
-_input_: char array _output_: void, reverse the string word by word in place                  
+### 186 Reverse Words in a String II      
+"the sky is blue" -> "blue is sky the"     
+_input_: **char array** _output_: void, reverse the string word by word in place                  
 _constraint and assumption_:     
 A word is defined as a sequence of non-space characters.      
 The input string does not contain leading or trailing spaces and the words are always separated by a single space         
 _corner case_: if the array is null or empty return      
-**method 1**: reverse the whole array, then reverse each word O(N) time and O(1) space      
+**method 1**: two pointers and reverse, O(N) time and O(1) space         
+reverse the whole array, then reverse each word         
 
 ### 189. Rotate Array         
 _input_: int array and integer k _output_: void, rotate an array of n elements to the right by k steps.                  
@@ -92,14 +96,14 @@ firstly reverse all the elements of the array
 reverse the first k elements and n - k elements       
 
 ### 557. Reverse Words in a String III   
-hello world -> olleh dlrow     
-_input_: string _output_: string, reverse the order of characters in each word within a sentence while still preserving whitespace and initial word order.              
-_constraint and assumption_: In the string, each word is separated by single space and there will not be any extra space in the string                  
-**method 1**: reverse all vowels, O(n) time and O(n) space        
-record the vowels in the first pass, in the second pass (reversely) overwrite the vowels in the string                
-**method 2**: reverse vowels using index at two ends, O(n) time and O(n) space       
-record the positions in index array, then swap the vowel characters using the index at two ends             
-**method 3**: two pointers, O(n) time and O(1) space       
-shrink the range of string, when met two vowels, swap them           
+"hello world" -> "olleh dlrow"     
+_input_: **string** _output_: string, reverse the order of characters in each word within a sentence while still preserving whitespace and initial word order.              
+_constraint and assumption_: In the string, each word is separated by single space and there will not be any extra space in the string           
+**essence**: split and reverse             
+**method 1**: two pointers and reverse, O(N) time and O(1) space         
+find the two ends of a word and reverse that word in the char array from the input string                     
+**method 2**: split the string and reverse each substring O(N) time and O(N) space        
+split up the given string based on whitespaces       
+reverse each individual string and concatenate the result.                
 
 
