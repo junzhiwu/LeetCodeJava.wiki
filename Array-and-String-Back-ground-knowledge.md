@@ -108,4 +108,17 @@ _**transform char array to String**_
 String.valueOf(charArray)     
 _**transform String to charArray**_    
 char[] s = str.toCharArray()    
-_String.format("%d:%02d",h,m)
+_String.format("%d:%02d",h,m)    
+
+**StringBuiler**      
+> convert StringBuilder into String: sb.toString()        
+clear or empty a current StringBuilder: sb.setLength(0) or sb.delete(0, sb.length())      
+Allocate a new one with new StringBuilder() instead of clearing the buffer: sb = new StringBuilder()     
+
+String    
+str.split()    
+> String[] str = s.split(" |-|\t|\\.");// regex |or " |-|\\(|\\) "    
+String[] str = s.split("\\W");//regex "\W" matches any non-word character.     
+String[] words=s.split("\\s");//splits the string based on whitespace         
+
+str.strip()          
