@@ -1,0 +1,95 @@
+### Questions to ask:
+**What constitutes a word?**       
+A sequence of non-space characters constitutes a word.     
+**Could the input string contain leading or trailing spaces?**        
+The reversed string should not contain leading or trailing spaces.      
+**How about multiple spaces between two words?**       
+Reduce them to a single space in the reversed string.      
+### tricks: 
+> **check if a character is a vowel**:      
+1 c == 'a' || c == 'A' || ...        
+2 s = 'aeiouAEIOU' return s.indexOf(c) != -1       
+     
+### 344 Reverse String     
+_input_: string _output_: string      
+_constraint and assumption_: solve it in-place in O(1) space         
+_corner case_: if the string is null or empty return the same string      
+**method 1**: brute force, O(n) time and O(n) space       
+append the letters from the end to begin into the StringBuilder, convert it to a string           
+**method 2**: two pointers, O(n) time and O(n) space        
+shrink the string and swap the two ends until the middle        
+**method 3**: recursion, O(n^2) time and O(n^2) space         
+if the string has the length of 1, just return the string         
+find the first half and second half substring, reverse them and combine them        
+
+### 541 Reverse String II       
+reverse the first k characters for every 2k characters counting from the start of the string.       
+_input_: string _output_: string      
+_constraint and assumption_:        
+If there are less than k characters left, reverse all of them.    
+If there are less than 2k but greater than or equal to k characters, then reverse the first k characters and left the other as original.       
+The string consists of lower English letters only.        
+Length of the given string and k will in the range [1, 10000]         
+_corner case_: if the string is null or empty return the same string      
+**method 1**: brute force, O(n) time and O(n) space     
+convert the string into char array and itearte the array      
+reverse i ~ min(len - 1, (i + k - 1))th chars, i += 2k             
+        
+
+### 345 reverse vowels of a string
+_input_: string _output_: string         
+_constraint and assumption_: Reverse only the vowels of a string.The vowels do not include the letter "y".         
+_corner case_: if string is null or empty return the same string          
+**method 1**: reverse all vowels, O(n) time and O(n) space        
+record the vowels in the first pass, in the second pass (reversely) overwrite the vowels in the string                
+**method 2**: reverse vowels using index at two ends, O(n) time and O(n) space       
+record the positions in index array, then swap the vowel characters using the index at two ends             
+**method 3**: two pointers, O(n) time and O(1) space       
+shrink the range of string, when met two vowels, swap them           
+
+### 151 Reverse Words in a String     
+"hello world" -> "world hello"        
+_input_: string _output_: string, reverse the string word by word.      
+_corner case_: if the string is null or empty return the same string      
+**method 1**: use 2 StringBuilder and a stack, O(N) time and O(wW)space         
+> iterate from left to right, if we meet a nonspace and not tab character, append it into a StringBuilder       else if the char is a punctuation, check if i = 0 or the previous char (s.charAt(i - 1)) is a punctuation, if not, we convert the word into a string and add to stack          
+after storing all words, (do not forget to append to the last word, check if word.length()        
+use a StringBuilder result to append the popped word from stack           
+
+**method 2**: split the string using space and tab, iterate the array from end to begin, O(N) time and O(N) space       
+str.split(“ “) = string array, each time check if string[i].equals(“”) or string[i].equals(“ “)      
+**method 3**: iterate the string in reverse order, append the substring, O(N) time and O(1) space        
+keep track of a word’s begin and end position, the result needs to add space after each word(not empty)     
+
+
+### 186 Reverse Words in a String II           
+_input_: char array _output_: void, reverse the string word by word in place                  
+_constraint and assumption_:     
+A word is defined as a sequence of non-space characters.      
+The input string does not contain leading or trailing spaces and the words are always separated by a single space         
+_corner case_: if the array is null or empty return      
+**method 1**: reverse the whole array, then reverse each word O(N) time and O(1) space      
+
+### 189. Rotate Array         
+_input_: int array and integer k _output_: void, rotate an array of n elements to the right by k steps.                  
+_constraint and assumption_:     
+_follow up_: in-place with O(1) extra space         
+_corner case_: if the array is null or empty return     
+[LeetCode Solution](https://leetcode.com/articles/rotate-array/#)       
+**method 1**: brute force O(n∗k) time and O(1) space        
+The simplest approach is to rotate all the elements of the array in k steps by rotating the elements by 1 unit in each step. All the numbers are shifted by one step O(n) k times.         
+**method 2**: Using Extra Array O(n) time and O(1) space     
+every element at index i in the original array is placed at the index (i+k)   
+1st pass: put the numbers in the new array. 
+2nd pass: copy the new array to the original one.         
+**method 3**: Cyclic Replacements  O(n) time and O(1) space     
+every element at index i in the original array is placed at the index (i+k)   
+1st pass: put the numbers in the new array. 
+2nd pass: copy the new array to the original one.      
+**method 4**: Reverse  O(n) time and O(1) space     
+every element at index i in the original array is placed at the index (i+k)   
+firstly reverse all the elements of the array       
+reverse the first k elements and n - k elements       
+
+### 344 Reverse String
+
