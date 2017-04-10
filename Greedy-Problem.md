@@ -29,3 +29,14 @@ for each array in the array of array, add the array into list at index array[1]
 list <-> array, Arrays.sort(), priorityQueue<>(comparator)     
 method 2: 
 
+### 452 Minimum Number of Arrows to Burst Ballons
+input: 2d array: points of ballon's left and right end   
+output: the smallest number of arrows to burst all ballons
+method 1: O(nlgn) time and O(1) space         
+将终点排序，从第二个开始向后看，每次遇到没有重叠的区域，需要增加一支箭, 同时更新终点为新的区域的终点           
+将起点排序，从倒数第二个开始向前看，每次遇到没有重叠的区域，需要增加一支箭, 同时更新起点为新的区域的起点          
+将终点排序，从第二个开始，每次遇到有重叠的区域更新终点（可射区域的最大值）为两区域最小的终点, 如果遇到没有重叠的区域，需要增加一支箭, 同时更新终点为新的区域的终点         
+将起点排序，从倒数第二个开始，每次遇到有重叠的区域更新起点（可射区域的最小起点值）为两区域最大的起点，如果遇到没有重叠的区域，需要增加一支箭, 同时更新起点为新的区域的起点       
+
+
+
