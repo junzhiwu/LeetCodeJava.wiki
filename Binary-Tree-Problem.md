@@ -7,10 +7,12 @@ symmetric(left, right): both null or left.val = right.val and isSymmetric(left.l
 **method 2**: level order traversal  O(n) time O(n) space             
 for each level, use two queues to store the left and right subtree for each node    
 leftSubtree is tracked from left, right subtree is tracked from right      
-**method 3**: improved: use only one Deque/queue/stack         
-queue: level order traversal, but the insert order is left.left, right.right, left.right, right.left        
-deque: enquque and dequeue from two sides.    
-the left child is first added into the left side, the right child is first added into the right side       
+**method 3**: improved: use only one Deque/queue/stack       
+initially offerLast(left and right),        
+stack: each time pollLast the right, left node, then offerLast left.left, right.right, left.right, right.left      
+queue: each time pollFirst the left, right node, then offerLast left.left, right.right, left.right, right.left        
+deque: enquque and dequeue from two sides         
+each time left = pollFirst(), right = pollLast(), then offerFirst left.right, left.left, offerLast right.right, right.left        
 **method 4**: improved with no extra space     
 why we need an extra space: we assume that we cannot visit two symmetric nodes in the same stack, which can be pointed in the extra data structure 
 use help function with two position parameters: check whether the two nodes' value are the same        
