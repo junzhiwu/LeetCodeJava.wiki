@@ -19,3 +19,11 @@ use help function with two position parameters: check whether the two nodes' val
 recursion stack space, not O(1) space
 
 
+## Level Order Traversal of Binary Tree       
+BFS: queue traversal + partition the nodes in the queue into levels (use size, seperator char)       
+DFS: use helper(root, result, level), applied for problems with info for all levels       
+when level = result.size (new list for current level), else append node to current level (already has list for current level)      
+### LeetCode 513. Find Bottom Left Tree Value     
+### LeetCode 515. Find Largest Value in Each Tree       
+
+
