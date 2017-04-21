@@ -15,4 +15,11 @@ last(): Return (bu does not remove) the last element in the list
 addFirst(e): Adds a new element to the front of the list     
 addLast(e): Adds a new element to the end of the list      
 removeFirst(): Removes and return the first element of the list        
-removeLast(): Removes and returns the last element of the list       
+removeLast(): Removes and returns the last element of the list
+
+## [difference between poll and remove operations](http://stackoverflow.com/questions/32420943/what-is-the-difference-between-poll-pollfirst-polllast-removefirst-and-r)
+> poll() : Returns the head of this list, or null if this list is empty    
+remove() : Return the head of this list, throws NoSuchElementException if this list is empty    
+pollFirst() is the same as poll().   
+pollLast() return the last element of this list, or null if this list is empty    
+removeFirst() is the same as remove()       
