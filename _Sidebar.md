@@ -13,7 +13,7 @@
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
 **Tree Problems**
-* [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
+* [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
 
 **Graph Problems**
 * [DFS/BFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
