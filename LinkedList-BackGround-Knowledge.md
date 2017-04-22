@@ -22,4 +22,8 @@ removeLast(): Removes and returns the last element of the list
 remove() : Return the head of this list, throws NoSuchElementException if this list is empty    
 pollFirst() is the same as poll().   
 pollLast() return the last element of this list, or null if this list is empty    
-removeFirst() is the same as remove()       
+removeFirst() is the same as remove()        
+stack.push = deque.offerFirst()    
+stack.pop = deque.pollFirst()      
+addFirst vs offerFirst vs push vs add     
+
