@@ -24,11 +24,12 @@ each time traverse a level, update the result as the first node value of the cur
 each time traverse the level from right to left, only get the last node as the result             
 **method 3**: DFS + helper function      
 for each node, we record the info of its depth and bottom left node value (use a class NodeInfo/int[2]       
-> NodeInfo **helper**(TreeNode, parentValue)   
+  ``` 
+ NodeInfo helper (TreeNode, parentValue)   
 if node is null return new NodeInfo(0, parentValue)    
 get the left/right = helper(node.left/right, node.val)  
 return  left.depth >= right.depth? new NodeInfo(left.depth + 1, left.leftBottomVal) : new NodeInfo(right.depth + 1, right.leftBottomVal);        
-
+  ``` 
 ### LeetCode 515. Find Largest Value in Each Tree         
 _input_: root of a tree, _output_: a list of largest value in each row of a binary tree.      
 _corner case_: empty tree -> empty list      
