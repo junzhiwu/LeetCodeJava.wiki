@@ -14,8 +14,9 @@
 
 **Tree Problems**
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
+* [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems)      
 
-**Graph Problems**
+**Graph Problems**       
 * [DFS/BFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
 **Backtracking Problems**
