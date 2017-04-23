@@ -1,11 +1,22 @@
 ## Level Order Traversal of Binary Tree       
-BFS: queue traversal + partition the nodes in the queue into levels (use size, seperator char)       
+BFS: queue traversal + partition the nodes in the queue into levels (use size, separator char)       
 DFS: use helper(root, result, level), applied for problems with info for all levels       
-when level = result.size (new list for current level), else append node to current level (already has list for current level)      
+when level = result.size (new list for current level), else append the node to the current level (already has a list for current level)      
+
+### LeetCode 102/107. Binary Tree Level Order Traversal II Add to List        
+**method 1**: BFS + queue + size as separator           
+each level get a list of all node values       
+**method 2**: DFS + helper function      
+each time check the level of the node and add a new list if it's the first time to visit the level     
+**reverse the list** for 107, we need to get the reverse of the result in 102      
+__method 1__: we can use Collection.reverse       
+__method 2__: we can change the position of a list when we add a new one        
+__method 3__: use other data structure (stack)      
+                      
 ### LeetCode 199. Binary Tree Right Side View       
 _input_: root of a tree, _output_: the bottom left tree value.       
 _corner case_: empty tree -> minimum  Integer      
-**method 1**: BFS + queue + size as seperator      
+**method 1**: BFS + queue + size as separator      
 each time traverse a level (from left to right), record the last node in each level      
 each time traverse a level (from right to left), record the first node in each level         
 **method 2**: BFS + deque     
