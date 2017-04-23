@@ -24,6 +24,37 @@ why we need an extra space: we assume that we cannot visit two symmetric nodes i
 use help function with two position parameters: check whether the two nodes' value are the same        
 recursion stack space, not O(1) space
 
+### LeetCode 104 Maximum Depth of Binary Tree
+_input_: the root of a binary tree      
+_output_: the maximum depth of the tree, i.e., the number of nodes along the longest path from the root node down to the farthest leaf node.       
+method 1: iterative bfs (queue)      
+level order traversal，count the levels        
+method 2: recursion:     
+* base case: the tree is empty: if (root == null) return 0      
+* recursive call: if the tree is not empty, return 1 + max(getDepth(root.left), getDepth(root.right))     
+
+### LeetCode 111 Minimum Depth of Binary Tree
+_input_: the root of a binary tree        
+_output_: the minimum depth, i.e., the number of nodes along the shortest path from the root node down to the nearest leaf node.
+method 1: iterative BFS (queue) O(n) time and O(n) space (worst)        
+level order traversal，count the levels, if there is a leaf node, return the current depth          
+if there is a node that less than 2 child nodes, return the level number 
+method 2: recursion: dfs，
+* base case: the tree is empty: if (root == null) return 0
+* recursive call:  add the smaller one of the child depths - except if that's zero, then add the larger one.
+```
+     if (root is null) return 0
+     minLeftDepth = minDepth(root.left); minRightDepth = minDepth(root.right);
+* 1) if(root.left != null && root.right != null) return Math.min(minLeftDepth, minRightDepth) + 1;
+     return Math.max(minLeftDepth, minRightDepth) + 1;
+* 2) if (root.left = null) return 1 + minRightDepth 
+     if (root.right = null) return 1+ minLeftDepth
+     return 1 + Math.min(minLeftDepth,minRightDepth)
+* 3) return(minLeftDepth== 0 ||minRightDepth== 0) ? minLeftDepth + minRightDepth + 1: 
+                                            Math.min(minLeftDepth, minRightDepth) + 1;
+* 4) return 1 + (Math.min(minLeftDepth, minRightDepth) > 0 ? 
+                Math.min(minLeftDepth, minRightDepth):  Math.max(minLeftDepth, minRightDepth);
+```
 ### LeetCode 110. Balanced Binary Tree     
 _input_: TreeNode root, _output_: boolean true or false (diff of left/right subtree <= 1)       
 _corner case:_ null input -> true   
