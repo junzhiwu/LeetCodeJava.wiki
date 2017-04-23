@@ -69,13 +69,13 @@ if the node.right is a leaf node, we do not need to add it
 ### LeetCode 222. Count Complete Tree Nodes
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
 _input_: TreeNode root of a tree   _output_: the number of all nodes       
-method 1: brute force, count all the nodes of a binary tree (dfs: queue/ bfs: stack, recursion)  
-* not use the property of complete binary tree
-method 2: divide and conquer: check leftmost and rightmost path 
-find the full subtreeget the full subtree and add number: 分别求左右最深节点的深度          
-* leftmost path len = rightmost path len: the subtree is full tree and node count = 1 >>left_height -1,
-* leftmost path len > rightmost path len: nodes count = 1 +  countNode(root.left) + countNode(root.right) 
-method 3: 求左右子树的最左节点的深度
-* left_height = right_height: left subtree is complete, return 1 + (2 ^ leftHeight - 1) +countNodes(root.right)
-* leftHeight >rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) +countNodes(root.left)
+**method 1**: brute force, count all the nodes of a binary tree (dfs: queue/ bfs: stack, recursion)       
+not use the property of complete binary tree        
+**method 2**: divide and conquer: check leftmost and rightmost path       
+find the full subtreeget the full subtree and add number: 分别求左右最深节点的深度           
+leftmost path len = rightmost path len: the subtree is full tree and node count = 1 >>left_height -1,      
+leftmost path len > rightmost path len: nodes count = 1 +  countNode(root.left) + countNode(root.right)          
+**method 3**: 求左右子树的最左节点的深度        
+left_height = right_height: left subtree is complete, return 1 + (2 ^ leftHeight - 1) +countNodes(root.right)       
+leftHeight >rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) +countNodes(root.left)        
      
