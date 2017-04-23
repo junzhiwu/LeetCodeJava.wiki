@@ -68,18 +68,14 @@ if the node.right is a leaf node, we do not need to add it
 
 ### LeetCode 222. Count Complete Tree Nodes
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
-完全二叉树的定义如下几个特点：
-* 除了最后一层，第n层的节点数等于 2 的 n 次幂（n从0开始，表示的是树的层次）
-* 最后一层的节点的都集中在树的最左边
-完全二叉树是一个效率特别高的数据结构，堆是一种完全二叉树或者近似完全二叉树，所以效率也很高。比如一些常用的算法：排序算法，Dijkstra算法等都需要用堆来优化。
-method 1: brute force, count all the nodes of a binary tree, as above, use dfs/bfs
-* do not use the property of complete binary tree
-method 2: divide and conquer: 将节点数 n分解成两个n/2问题
-* if the subtree is full tree, count nodes number using 1>>left_height -1, (最左叶子节点和最右叶子节点高度相同)
-* else (left_height> right_height) nodes count = 1 +  countNode(root.left) + countNode(root.right) 
-method 3: each time get the height (a function 最左叶子节点高度) of left child tree and right child tree,
-* if they are the same, left subtree is complete, return 1 + (2 ^leftHeight -1) +countNodes(root.right)
-* if they are not the same (leftHeight >rightHeight) right subtree is complete, return 1 + (2 ^rightHeight -1) +countNodes(root.left)
-**method 2中我们求的是左右最深节点的深度，method3中我们求的是左右子树的最左节点的深度
-method 4: 循环的时候每次判断左，右子树的高度，如果左子树的高度大于右子树的高度，就往左走，反之往右，同时维护累计的节点数
+_input_: TreeNode root of a tree   _output_: the number of all nodes       
+method 1: brute force, count all the nodes of a binary tree (dfs: queue/ bfs: stack, recursion)  
+* not use the property of complete binary tree
+method 2: divide and conquer: check leftmost and rightmost path 
+find the full subtreeget the full subtree and add number: 分别求左右最深节点的深度          
+* leftmost path len = rightmost path len: the subtree is full tree and node count = 1 >>left_height -1,
+* leftmost path len > rightmost path len: nodes count = 1 +  countNode(root.left) + countNode(root.right) 
+method 3: 求左右子树的最左节点的深度
+* left_height = right_height: left subtree is complete, return 1 + (2 ^ leftHeight - 1) +countNodes(root.right)
+* leftHeight >rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) +countNodes(root.left)
      
