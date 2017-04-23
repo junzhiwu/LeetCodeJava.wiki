@@ -41,19 +41,21 @@ level order traversal，count the levels, if there is a leaf node, return the cu
 if there is a node that less than 2 child nodes, return the level number 
 method 2: recursion: dfs，
 * base case: the tree is empty: if (root == null) return 0
-* recursive call:  add the smaller one of the child depths - except if that's zero, then add the larger one.
+* recursive call:       
+given the two subtree depth, if both are not empty, return the smaller one + 1.       
+if one is empty, we must get the length of path from root to leaf, and get the larger depth + 1
 ```
      if (root is null) return 0
      minLeftDepth = minDepth(root.left); minRightDepth = minDepth(root.right);
 * 1) if(root.left != null && root.right != null) return Math.min(minLeftDepth, minRightDepth) + 1;
      return Math.max(minLeftDepth, minRightDepth) + 1;
-* 2) if (root.left = null) return 1 + minRightDepth 
-     if (root.right = null) return 1+ minLeftDepth
-     return 1 + Math.min(minLeftDepth,minRightDepth)
-* 3) return(minLeftDepth== 0 ||minRightDepth== 0) ? minLeftDepth + minRightDepth + 1: 
-                                            Math.min(minLeftDepth, minRightDepth) + 1;
-* 4) return 1 + (Math.min(minLeftDepth, minRightDepth) > 0 ? 
+* 2) return 1 + (Math.min(minLeftDepth, minRightDepth) > 0 ? 
                 Math.min(minLeftDepth, minRightDepth):  Math.max(minLeftDepth, minRightDepth);
+* 3) return(minLeftDepth== 0 ||minRightDepth== 0) ? minLeftDepth + minRightDepth + 1: //larger length + 0
+                                            Math.min(minLeftDepth, minRightDepth) + 1;
+* 4) if (root.left = null) return 1 + minRightDepth  //longer path
+     if (root.right = null) return 1+ minLeftDepth   //longer path
+     return 1 + Math.min(minLeftDepth,minRightDepth)
 ```
 ### LeetCode 110. Balanced Binary Tree     
 _input_: TreeNode root, _output_: boolean true or false (diff of left/right subtree <= 1)       
