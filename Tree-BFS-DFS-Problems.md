@@ -52,8 +52,8 @@ else update(set) the ith level value with the current maximum
 
 ## path sum problem        
 ### LeetCode 112. Path Sum II        
-_input_: root of a tree and integer target, _output_: true or false (there is a path with sum of target.      
-_corner case_: empty tree -> false        
+_input_: root of a tree and integer target, _output_: true or false (there is a path with sum of target.       
+_corner case_: empty tree -> false           
 **method 1**: recursion with itself as function and parameter is the sum - Parentnode.val        
 if the node is a leaf node, return sum = node.val           
 **method 2**: iterative method           
@@ -62,26 +62,30 @@ if the node is a leaf node, return sum = node.val
 
 ### LeetCode 113. Path Sum II      
 _input_: root of a tree and integer target, _output_: list of paths with sum of target.      
-_corner case_: empty tree -> empty list 
+_corner case_: empty tree -> empty list        
 **method 1**: recursion with itself as function         
 ```
 helper(root, sum, result, list) 
      if root == null return       
      list.add(root.val)
      if root is a leaf node and root.val = sum      
-          result.add(new ArrayList(list)      
-     else 
-          helper(root.left, sum - root.val, result, list)
-          helper(root.right, sum - root.val, result, list)
+          result.add(new ArrayList(list)       
+     if root.left is not null, helper(root.left, sum - root.val, result, list)
+     if root.right is not null helper(root.right, sum - root.val, result, list)
      list.remove(list.size() - 1)      
 ```      
+**method 2** : iterative method       
+essence: keep last updated sum when we iterate to the next level, use a pair structure (node, current value)   
+
 ### LeetCode 129. Sum Root to Leaf Numbers         
 _input_: root of a tree and integer target, _output_: sum of all paths       
 _corner case_: empty tree -> 0      
-**method 1**: recursion with helper function and parameter is the sum      
+**method 1**: recursion with helper function and parameter is the sum 
+```     
 if root is null, return 0          
 in each recurive call, update the current sum, if the node is leaf node, return the sum    
 return helper(root.left, sum) + helper(root.right, sum)         
+```
 **method 2**: recursion (sum = 0, result = 0) with helper function and parameter is the sum      
 ```
 if root is null, return           
