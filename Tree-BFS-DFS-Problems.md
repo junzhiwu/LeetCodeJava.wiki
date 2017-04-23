@@ -141,5 +141,68 @@ method 1
     
 
 ## Traversal Problem        
+### LeetCode 105. Construct Binary Tree from Preorder and Inorder Traversal       
+_input_: two int[] array of preorder and inorder traversal       
+_output_: root of the tree      
+preorder：root -> left -> right    inorder: left -> root -> right       
+**method 1**: DFS with helper function            
+find the root by iterating in preOrder, then get the index of root in the inorder array      
+get the number of nodes on the left side, which is used to shrink the range of search      
+```
+helper(preorder, preStart, preEnd, inorder, inStart, inEnd)      
+      root = new TreeNode(preorder[preStart])
+      get index of root in inorder as index (linear search for loop)     
+      numLeft = index - inStart       
+      root.left = helper(preorder, preStart + 1, preStart + numLeft, inorder, inStart, index - 1) //leftNum
+      root.left = helper(preorder, preStart + numLeft + 1, preEnd, inorder, index + 1, indEnd)  
+```
+**method 2**: use hashMap to improve the search to O(1)      
+first map all the number in the inorder array with its index, use the map instead of inorder array as the parameter     
+**method 3**: iterative method       
+```
+while (preEnd >= 0)  // each time we iterate in post order from right to left (root, right, left)       
+   while the stack is not empty and  we get to the right leaf node (stack.peek = inorder[inEnd])
+       update preNode = stack.pop //stack.pollFirst() get the preNode for left child
+       inEnd--
+   create a newNode using the preorder[preEnd]
+   if the preNode is not null 
+       set preNode.left = newNode   
+   else if the stack is not empty  
+       get the peek (last node) as curTop node // for new right child
+       set curTop's right = newNode    
+   stack.push(newNode)
+   preNode = null //default or reset 
+   preEnd-- //update preStart
+```
 ### LeetCode 106. Construct Binary Tree from Inorder and Postorder Traversal          
+**method 1**: DFS with helper function            
+find the root by iterating in post order, then get the index of root in the inorder array      
+get the number of nodes on the left side, which is used to shrink the range of search      
+```
+helper(postorder, postStart, postEnd, inorder, inStart, inEnd)      
+      root = new TreeNode(postorder[postEnd])
+      get index of root in inorder as index (linear search for loop)     
+      numLeft = index - inStart       
+      root.left = helper(postorder, postStart, postStart + leftNum - 1, inorder, inStart, index - 1)  //leftNum 
+      root.left = helper(postStart + leftNum, postEnd - 1, preEnd, inorder, index + 1, indEnd)  
+```
+**method 2**: use hashMap to improve the search to O(1)      
+first map all the number in the inorder array with its index, use the map instead of inorder array as the parameter     
+**method 3**: iterative method       
+```
+while (preStart < preorder.length)  // each time we iterate in pre order from left to right (root, left, right)       
+   while the stack is not empty and  we get to the left leaf node (stack.peek = inorder[inStart])
+       update preNode = stack.pop //stack.pollFirst() get the preNode for right child
+       inStart++
+   create a newNode using the preorder[preStart]
+   if the preNode is not null 
+       set preNode.right = newNode   
+   else if the stack is not empty  
+       get the peek (last node) as curTop node // for new left child
+       set curTop's left = newNode    
+   stack.push(newNode)
+   preNode = null //default or reset 
+   preStart++ //update preStart
+```
+      
 
