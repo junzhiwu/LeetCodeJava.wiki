@@ -1,3 +1,27 @@
+### LeetCode 70. Climbing Stairs         
+_input_: a positive integer number num, it takes n steps to reach to the top.          
+_output_: number of distinct ways can you climb to the top      
+**method 1**: recursion r
+``` 
+if (n <= 1) return 1;
+return climbStairs(n - 1) + climbStairs(n - 2);
+```
+**method 2**: DP with top down memoization     
+```
+use an array result[n+1]
+result[0] = result[1] = 1;
+for (i = 2 up to n) 
+   result[n] = result[n - 1] + result[n - 2]
+```   
+**method 3**: DP with bottom up iteration  (improve the space complexity to O(1)    
+```
+int i0 = 1, i1 = 1
+for (i = 2 up to n) 
+  tmp = i1 + i0
+  i0 = i1
+  i1 = tmp
+return i1   
+``` 
 ### LeetCode 338. Counting Bits       
 _input_: a non negative integer number num          
 _output_: For every numbers i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation      
