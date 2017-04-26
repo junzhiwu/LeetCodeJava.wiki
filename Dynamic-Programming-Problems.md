@@ -56,3 +56,14 @@ result[110] = result[011] + 0 = (result[01] + 1) + 0 = ((result[0] + 1) + 1)+ 0 
 result[1001] = result[0100] + 1 = (result[010] + 0) + 1 = ((result[001] + 0) + 0) + 1    
              = (((result[000] + 1) + 0) + 0) + 1 = 2
 ```  
+
+### LeetCode 523. Continuous Subarray Sum     
+_input_: an integer array, and a target value k 
+_output_: check if the array has a continuous subarray of size at least 2 that sums up to the multiple of k, that is, sums up to n*k where n is also an integer.  
+_constraints_: k could be 0   
+**method 1: brute force: check all subarray to check whether the sum is multiple of k   
+if k = 0 and subarray sum is 0, return true    
+if k != 0 and subarray sum % k == 0 return true   
+TLE    
+
+
