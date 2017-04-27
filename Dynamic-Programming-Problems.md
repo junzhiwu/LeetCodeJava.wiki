@@ -1,7 +1,7 @@
 ### LeetCode 70. Climbing Stairs         
 _input_: a positive integer number num, it takes n steps to reach to the top.          
 _output_: number of distinct ways can you climb to the top      
-**method 1**: recursion r
+**method 1**: recursion relation
 ``` 
 if (n <= 1) return 1;
 return climbStairs(n - 1) + climbStairs(n - 2);
@@ -56,7 +56,43 @@ result[110] = result[011] + 0 = (result[01] + 1) + 0 = ((result[0] + 1) + 1)+ 0 
 result[1001] = result[0100] + 1 = (result[010] + 0) + 1 = ((result[001] + 0) + 0) + 1    
              = (((result[000] + 1) + 0) + 0) + 1 = 2
 ```  
-
+### LeetCode 516. Longest Palindromic Subsequence       
+_input_: a string s       
+_output_: the longest palindromic subsequence's length in s          
+**method 1**: brute force, two pointers O(2^n)        
+```
+f(s, l, r) 
+  if l = r return 1
+  if l > r return 0
+  return s[l] = s[r]? 2 + f(s, l + 1, r - 1): Math.max(f(s, l + 1, r), f(s, l, r - 1))
+```    
+**method 2**: top down with memoization O(n^2)     
+```
+int[][] maxPalinLen[len][len] //maxPalinLen[l][r] store the max length of palindrome substring in s[l, r]
+f(maxPalinLen, s, l, r) 
+  if l = r return 1
+  if l > r return 0
+  if maxPalinLen[l][r] > 0 return maxPalinLen[l][r]
+  return s[l] = s[r]? 2 + f(maxPalinLen, s, l + 1, r - 1): 
+                 Math.max(f(maxPalinLen, s, l + 1, r), f(maxPalinLen, s, l, r - 1))
+```      
+**method 3**: bottom up 
+```
+maxPalinLen[i][j] stores the longest palindromic subsequence's length of substring(i, j)
+Initialization: maxPalinLen[i][i] = 1
+State transition:
+maxPalinLen[i][j] = maxPalinLen[i+1][j-1] + 2                           if s.charAt(i) == s.charAt(j)    
+                    Math.max(maxPalinLen[i+1][j], maxPalinLen[i][j-1])  otherwise
+int[][] maxPalinLen[len][len] 
+for (int i = len - 1; i >= 0; i--) {
+    maxPalinLen[i][i] = 1;
+    for (int j = i + 1; j < len; j++) {
+        maxPalinLen[i][j] = s.charAt(i) == s.charAt(j)? maxPalinLen[i+1][j-1] + 2 :
+               Math.max(maxPalinLen[i+1][j], maxPalinLen[i][j-1]);
+    }
+}
+return maxPalinLen[0][len-1];  
+```
 ### LeetCode 523. Continuous Subarray Sum     
 _input_: an integer array, and a target value k 
 _output_: check if the array has a continuous subarray of size at least 2 that sums up to the multiple of k, that is, sums up to n*k where n is also an integer.  
