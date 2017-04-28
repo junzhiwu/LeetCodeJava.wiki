@@ -1,14 +1,37 @@
 ### 5 Longest Palindromic Substring   
 _input_: String s      
 _output_: the longest palindromic substring in s     
-_essence_: find the palindrome substring: resverse/two pointers/recursion      
-**method 1**: brute force, O(n^2) time and O(1) space         
+_essence_: find the palindrome substring: resverse/two pointers/recursion    
+**method 0**: get the reverse of s and longest common substring between s and s'      
+find the longest common substring of two strings       
+**method 1**: brute force, O(n^3) time and O(1) space         
 check every substring (two pointers as the start and end of substring) and update the maxLen                   
-**method 2**: binary search O(nlogn) time and O(1) space (leetcode 3)  
-binary search the length of substring, and use sliding window to check palindrome           
-**method 3**:   
-binary search the length of substring, and use sliding window to check palindrome        
-
+**method 2**: binary search O(n^2logn) time and O(1) space (leetcode 3)  
+binary search the length of the substring, and use a sliding window to check palindrome           
+**method 3**: dynamic programming O(n^2) time and O(n^2) space
+```
+P(i,j) = true if S[i,j] is a palindrome       
+         false otherwise    
+P(i,j) = P(i + 1, j -1) and s[i] == s[j]  
+P(i,i) = true 
+P(i,i+1) = s[i] == s[i + 1]        
+```
+**method 4**: Expand Around Center, O(n^2) time and O(1) space   
+```
+private int start, maxLen;
+longestPalindrome (s)
+   if s.length < 2 return s
+   for (int i = 0; i < len - 1; i++)
+      checkPalindromeExtendFrom(s, i, i);  //assume odd length
+      checkPalindromeExtendFrom(s, i, i + 1); //assume even length.
+   return s.substring(start, start + maxLen)
+checkPalindromeExtendFrom(s, l, r) 
+   while (l > = 0 and r < s.length() and s[l] = s[r]) 
+      l--, r++
+   if maxLen < r - l - 1
+      start = l + 1
+      maxLen = r - l - 1    
+```
 ### 242 Valid Anagram    
 _input_: two String s and t      
 _output_: whether t is an anagram of s      
