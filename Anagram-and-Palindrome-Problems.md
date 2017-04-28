@@ -32,6 +32,8 @@ checkPalindromeExtendFrom(s, l, r)
       start = l + 1
       maxLen = r - l - 1    
 ```
+**method 5[time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)**: [Manacher’s Algorithm](http://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/) O(n) [time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)               
+
 ### 242 Valid Anagram    
 _input_: two String s and t      
 _output_: whether t is an anagram of s      
