@@ -48,6 +48,16 @@ sliding window:
 2 use two pointers to represent the start and end index of the substring O(1) space      
 **method 3**: binary search the length O(nlogn) time and O(1) space   
 length is reduced by scale of 2, checking substring of length costs O(n) time      
+**method 4**: map the character to its index. each time we keep the start index of the substring of unqiue chars   
+We can skip the characters immediately when we found a repeated character: if s[j] have a duplicate in the range[i,j) with index j', we don't need to increase i little by little. We can skip all the elements in the range [i, j'] and let i to be j' + 1 directly     
+```
+for i =0, j = 0, j < n, j++
+if map.containsKey(s.charAt(j)) 
+    i = Math.max(map.get(s.charAt(j)), i)
+update maxLen
+map.put(s.charAt(j), j + 1)
+```
+use constant space int[128] to improve the space complexity of HashMap     
 
 ### P76. Minimum Window SubString    
 _input_:  String s and String t
