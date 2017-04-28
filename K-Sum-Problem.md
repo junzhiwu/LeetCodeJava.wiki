@@ -1,3 +1,13 @@
+> **step1**: verify the variables: what if the nums is null or empty, one element or no solution found?     
+  will we return indices are 0-based or 1-based? does the sequence care? i < j for [i,j]      
+  verify the constraints: is the array is sorted?     
+  **setp2**: my solutions (we cannot sort the array, which will destroy the index)        
+  _simplest method_: brute force O(n^2) time and O(1) space                   
+     use two for-loops, select two indices from n, then check if the corresponding sum is the target        
+  _if sorted_, use two pointers, begin and end position to shrink the range O(1) space, O(n) time       
+  _if not sorted_, a better solution: O(n) time and O(n) space        
+     use hash map, key: number -> value: indices, scan twice/once 
+
 ## Ideas:
 1. Use additional space to improve time complexity
 2. Combine two or more arrays first to reduce the complexity
@@ -13,7 +23,10 @@ _essence_: fix one number then solve the two sum problems
 tricks: if nums[i] > 0  or i is the second to the last index break      
 if left pointer met new duplicate or sum < 0, move it one step right      
 if right pointer met new duplicate or sum > 0, move it one step left
-else add the new valid list to the result 
+else add the new valid list to the result       
+similar questions: 
+LeetCode 1. Two Sum (brute force, if sorted, use bianry search or two pointers, else hash table)     
+
 
 ### P16. 3Sum Closest     
 _input_: integer array and a target value   
