@@ -97,9 +97,38 @@ return maxPalinLen[0][len-1];
 _input_: an integer array, and a target value k 
 _output_: check if the array has a continuous subarray of size at least 2 that sums up to the multiple of k, that is, sums up to n*k where n is also an integer.  
 _constraints_: k could be 0   
-**method 1: brute force: check all subarray to check whether the sum is multiple of k   
+**method 1**: brute force: check all subarrays to check whether the sum is multiple of k   
 if k = 0 and subarray sum is 0, return true    
 if k != 0 and subarray sum % k == 0 return true   
-TLE    
+**method 2**: check all subarrays, DP with sum cached      
+sum[i][i] = nums[i]     
+sum[i][j] = sum[i][j - 1] + sum[j][j]     
+if (sum[i][j] % k == 0 or both sum[i][j] and k are 0) return true     
+**method 3**:      
+subsum[n + 1]   
+subsum[i] = sum of number from index 0 to index i      
+```
+for i = 0 up to n - 1
+    for j = i + 2 up to n    
+         if (k = 0 and subsum[i] = subsum[j] || k != 0 and (subsum[j]-subsum[i]) & k== 0)   
+             return true;
+return false
+```
+**method 4**: each time record the subsum % k value with current index (use hashMap)       
+if the mod value already exist and the corresponding index is more than 1 item apart     
+```
+Map<Integer, Integer> modk = new HashMap<>();
+modk.put(0, -1);
+for int i = 0 up to n - 1
+   sum += nums[i];
+   if (k != 0) sum %= k;
+   pre = modk.get(sum);
+   if (pre != null) 
+       if (i - pre > 1) return true;
+   else modk.put(sum, i);
+return false
+```      
+
+   
 
 
