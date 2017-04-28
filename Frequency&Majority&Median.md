@@ -1,6 +1,18 @@
 ### background knowledge        
 Boyer-Moore Majority Vote algorithm,(http://goo.gl/64Nams)        
 
+### P4. Median of Two Sorted Arrays   
+_input_: two sorted arrays nums1 and nums2 of size m and n respectively.     
+_output_: the median of the two sorted arrays      
+_corner case_: the array is null (return 0) or the length <= 2 (return the length)  
+_constrains_:  the overall run time complexity should be O(log (m+n))        
+**method 1**: merge the two sorted array and get the median number O(n+m) time and O(n + m) space      
+**method 2**: binary search O(n+m) time and O(n + m) space      
+_essence_: ignore half part of A and B each step recursively by comparing the median of remaining A and B       
+if (aMid < bMid) Keep [aRight + bLeft]       
+else Keep [bRight + aLeft]     
+
+
 ### P169. Majority Element   
 _input_: an integer array of size n     
 _output_: the majority element that appears more than ⌊ n/2 ⌋ times.      
