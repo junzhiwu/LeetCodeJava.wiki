@@ -1,4 +1,25 @@
-### 5 Longest Palindromic Substring   
+### Check Rotation     
+_input_: String s1 and s2      
+_output_: whether s2 is a right rotation of s1      
+_corner case:_  ask questions      
+if one of the string is null, the other is not or two strings are of different length, return false       
+both strings are empty or null return true                 
+_essence_: find the substring of s1 + s1       
+**method 1**: brute force O(n^2) time and O(n^2) space                 
+each time rotate one char of string1 and check if these two string are equal,      
+n strings to compare, each comparison of n chars, O(n^2) time and O(n^2) space      
+**method 2**: check if s2 is a substring of s1 + s1  O(n^2) time and O(n^2) space                       
+(s1+s1).indexOf(s2) != -1        
+**method 3**. improved using two pointers O(2n) space O(n^2) time      
+concatenate 2 string into 1 string, use two cursors to iterate 2 strings, then check if they are the same.       
+n cases, in each case, compare n chars      
+**method 4**. kmp algorithm 
+
+**method 1**: improved:       
+essence: we only need at most 2s1 to check     
+check substring of s2 in (s1 + s1)            
+
+### P5 Longest Palindromic Substring   
 _input_: String s      
 _output_: the longest palindromic substring in s     
 _essence_: find the palindrome substring: resverse/two pointers/recursion    
