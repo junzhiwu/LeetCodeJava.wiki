@@ -99,6 +99,21 @@ use two loops to generate the valid time (check if hour <12 and minute < 60) fro
 use two loops to get all possible time, calculate the bit number of (hour << 6 + minute)   
 if Integer.bitCount(time) = num, add to result
 
+### 89 Gray Code:
+_input_: int num  
+_output_: the list of gray code: the continuous number differ in 1 bit      
+**method1**: find the rule,    
+保留前pow(2,i - 1)位,后pow(2,i - 1)位通过1 << i 与前pow(2,i - 1)位的逆序获得 （反射码）·
+each time we copy the list, append (2 ^ i) + the number from reversed list     
+**0**,     
+**0**1,       
+**1**1, **1**0        
+**1**10, **1**11, **1**01, **1**00      
+result.add(1 >> i + for(num: result.reverse())    
+**method2**: accordingto the rule 
+ Gi = ((i << 1) ^ i) >> 1 =  i ^ (i >> 1) = i ^ (i / 2) 
+gray code each number from 0 to 1 << n      
+
 ### 131 Palindrome Partitioning
 _input_: String s      
 _output_: all possible palindrome substring List<List<String>> list     
