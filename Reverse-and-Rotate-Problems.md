@@ -26,6 +26,8 @@ shrink the string and swap the two ends until the middle
 if the string has the length of 1, just return the string         
 find the first half and second half substring, reverse them and combine them        
 
+
+
 ### 541 Reverse String II       
 reverse the first k characters for every 2k characters counting from the start of the string.       
 _input_: string _output_: string      
@@ -38,18 +40,22 @@ _corner case_: if the string is null or empty return the same string
 **method 1**: brute force, O(n) time and O(n) space     
 convert the string into char array and itearte the array      
 reverse i ~ min(len - 1, (i + k - 1))th chars, i += 2k             
-        
-
-### 345 reverse vowels of a string
-_input_: string _output_: string         
-_constraint and assumption_: Reverse only the vowels of a string.The vowels do not include the letter "y".         
-_corner case_: if string is null or empty return the same string          
-**method 1**: reverse all vowels, O(n) time and O(n) space        
-record the vowels in the first pass, in the second pass (reversely) overwrite the vowels in the string                
-**method 2**: reverse vowels using index at two ends, O(n) time and O(n) space       
-record the positions in index array, then swap the vowel characters using the index at two ends             
-**method 3**: two pointers, O(n) time and O(1) space       
-shrink the range of string, when met two vowels, swap them           
+               
+### 345. reverse vowels of string
+_input_: string       
+_output_: string
+_example_  hello : holle
+_constraint and assumption_: The vowels does not include the letter "y".
+_corner case_: if the string is null or empty return the same string
+**method 1**: record and place in two passes O(n) time and O(n) space       
+record the vowels in the first pass, in the second pass (reversely) overwrite the vowels 
+**method 2**: record the position in two passes O(n) time and O(n) space    
+record the position in index array, then reverse the vowel characters using index  
+**method 3**: two pointers O(n) time and O(1) space      
+use indices at two end to shrink the range of string, when met two vowels, exchange them 
+**check vowels***:       
+check if a char is a or A or e or E or i or I or u or U         
+check if a "aeiouAEIOU".indexOf(char) != -1       
 
 ### 151 Reverse Words in a String     
 "hello world" -> "world hello"        
@@ -75,6 +81,23 @@ The input string does not contain leading or trailing spaces and the words are a
 _corner case_: if the array is null or empty return      
 **method 1**: two pointers and reverse, O(N) time and O(1) space         
 reverse the whole array, then reverse each word         
+
+### Check Rotation     
+_input_: String s1 and s2      
+_output_: whether s2 is a right rotation of s1      
+_corner case:_  ask questions      
+if one of the string is null, the other is not or two strings are of different length, return false       
+both strings are empty or null return true                 
+_essence_: find the substring of s1 + s1       
+**method 1**: brute force O(n^2) time and O(n^2) space                 
+each time rotate one char of string1 and check if these two string are equal,      
+n strings to compare, each comparison of n chars, O(n^2) time and O(n^2) space      
+**method 2**: check if s2 is a substring of s1 + s1  O(n^2) time and O(n^2) space                       
+(s1+s1).indexOf(s2) != -1        
+**method 3**. improved using two pointers O(2n) space O(n^2) time      
+concatenate 2 string into 1 string, use two cursors to iterate 2 strings, then check if they are the same.       
+n cases, in each case, compare n chars      
+**method 4**. kmp algorithm     
 
 ### 189. Rotate Array         
 _input_: int array and integer k _output_: void, rotate an array of n elements to the right by k steps.                  
