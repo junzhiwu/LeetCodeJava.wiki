@@ -1,3 +1,15 @@
+### P20: Valid Parentheses    
+_input_: String s     
+_output_: whether s is a valid parenthesis      
+_essence_: check if a left parenthesis appears before a right parenthesis     
+**method 1**: use stack to push when met left parenthesis, else     
+if the stack is empty or the current char and last peeked char do not match, return false      
+**method 2**: if we met left parenthesis, we push the matched right parenthesis, 
+if we met right parenthesis, we check if the stack is empty or the current char and last peeked char are the same   
+**implementation**:      
+1 use switch to the 3 cases of ()[]{},   
+2 use char array to replace stack and use index to simulate the push and pop operation     
+  
 ### P84.  Largest Rectangle in Histogram   
 _input_:  non-negative integer array, each is a histogram's bar height   
 _output_: the area of largest rectangle in the histogram    
