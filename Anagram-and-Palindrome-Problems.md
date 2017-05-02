@@ -4,11 +4,13 @@ _input_: String s
 _output_: the longest palindromic substring in s     
 _essence_: find the palindrome substring: resverse/two pointers/recursion    
 **method 0**: get the reverse of s and longest common substring between s and s'      
-find the longest common substring of two strings       
+find the longest common substring of two strings, not working if the longest common substring is not a palindrome        
 **method 1**: brute force, O(n^3) time and O(1) space         
-check every substring (two pointers as the start and end of substring) and update the maxLen                   
-**method 2**: binary search O(n^2logn) time and O(1) space (leetcode 3)  
-binary search the length of the substring, and use a sliding window to check palindrome           
+check every substring (two pointers as the start and end of substring) and update the maxLen 
+**method 2**: check length, O(n^3) time and O(1) space         
+check substring of length from s.length to 0 is a palindrome              
+binary search the length of the substring and use a sliding window to check palindrome      
+not working, since if substring of the current length is not palindrome, we do not know len+/-1 is, no 1/2 choice           
 **method 3**: dynamic programming O(n^2) time and O(n^2) space
 ```
 P(i,j) = true if S[i,j] is a palindrome       
@@ -33,7 +35,7 @@ checkPalindromeExtendFrom(s, l, r)
       start = l + 1
       maxLen = r - l - 1    
 ```
-**method 5[time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)**: [Manacher’s Algorithm](http://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/) O(n) [time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)               
+**method 5**: [Manacher’s Algorithm](http://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/) O(n) [time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)               
 
 ### 242 Valid Anagram    
 _input_: two String s and t      
