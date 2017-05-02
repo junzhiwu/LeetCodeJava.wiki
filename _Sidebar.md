@@ -2,7 +2,7 @@
 
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)
-* [remove & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Find-elements-and-duplicate-related-problem)
+* [remove & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)
 * [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
 * [frequency, median & majority](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
