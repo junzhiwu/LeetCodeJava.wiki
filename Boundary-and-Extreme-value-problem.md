@@ -1,6 +1,18 @@
 The extreme value is calculated within a range by two ends, use two pointers (when to move)   
 search and check duplicate: use HashTable (additional space) to improve time complexity       
-Useful method: HashMap, Two pointers and Union find
+Useful method: HashMap, Two pointers and Union find          
+### highest product of 3
+_input_: int array     
+_output_: find the highest product you can get from three of the integers
+_assume_: not sorted, length > 3
+**method 1**. brute force  O(n^3) time      
+select 3 from the array and get the product, then compare and get the maximum product:       
+**method 2**. better solution sort the array O(nlogn) time        
+largest sum: find the max 3 numbers => largest product: find max 3 number and 1 largest and 2 minimum number      
+redundant work: no need to sort the middle number (no need to sort the whole array)
+**method 3**. improved solution: O(n) time and O(1) space       
+just maintain max1,max2,max3,min1,min2 5 variables
+
 ### P11. Container With Most Water    
 _input_:  non-negative integer array, each is a point (i, ai) with vertical lines intersect with x-axis  
 _output_: the max volume of container constrained by two end pointer and x-axis.     
