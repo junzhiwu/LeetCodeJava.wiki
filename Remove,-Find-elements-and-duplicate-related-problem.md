@@ -1,7 +1,7 @@
 ## problems to ask before solving it
 Is the array sorted? 
 
-## ideas:
+## Find Problem ideas:      
 1. reorder the array, then count and write, swap, use two pointers at two ends to "shrink" the array     
 2. use hashTable or int[]count to record the count     
 3. sort the array and binary search
@@ -49,10 +49,29 @@ O(n) time and O(1) space
 swap arr[i] with arr[arr[i]-1] until arr[arr[i]-1] = arr[i]    
 if arr[i] = i + 1,  arr[arr[i]-1] = arr[i + 1 - 1] = arr[i] 
 
+## Remove Problem ideas:
+count/record and overwrite       
+swap from left to right or right to left      
+depends on the input and requirement       
+input: string or char array      
+requirement: can change the input? order needs to be remained? only care the satisfied or clear non-satisfied     
+
 ### P80. Remove Duplicates from Sorted Array II   
 _input_: a sorted integer array  
-_output_: the length of array after removing duplciates (duplicates are allowed at most twice)
-_corner case_: the array is null (return 0) or the length <= 2 (return the length)
+_output_: the length of array after removing duplicates (duplicates are allowed at most twice)
+_corner case_: the array is null (return 0) or the length <= 2 (return the length)     
+
+### Remove vowels of string/char arrays      
+_input_: string/charArray       
+_output_: string     
+**method 1**: record and place in two passes O(n) time and O(n) space       
+record the non-vowels in a StringBuffer 
+**method 2**: rewrite the char array and return subarray O(n) time and O(1) space 
+iterate the char array, once found a vowel, swap with the next non-vowel char and return the sub array       
+**method 3**: two pointers O(n) time and O(1) space      
+use indices at two end to shrink the range of string, when met two vowels, exchange them    
+
+
 
 **method 1**: use count to restrain the duplicate number O(n) time  and O(1) space    
 if met duplicate (use index pre to store the last number) and count < 2, write to the array, update nums[++pre]   
@@ -73,16 +92,6 @@ _corner case_:
 check if the number has appeared before and if the index is k numbers away    
 **method 3**: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
 if the index > k, remove the latest one nums[i - k - 1] then add new to check whether it is duplicate      
-
-### remove vowels of string/char arrays      
-_input_: string       
-_output_: string     
-**method 1**: record and place in two passes O(n) time and O(n) space       
-record the vowels in the first pass, in the second pass (reversely) overwrite the vowels 
-**method 2**: record the position in two passes O(n) time and O(n) space    
-record the position in index array, then reverse the vowel chars using index  
-**method 3**: two pointers O(n) time and O(1) space      
-use indices at two end to shrink the range of string, when met two vowels, exchange them    
 
 ### P349. Intersection of Two Arrays
 _input_: two int arrays      
