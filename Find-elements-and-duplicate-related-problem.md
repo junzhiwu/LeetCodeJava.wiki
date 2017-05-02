@@ -74,6 +74,16 @@ check if the number has appeared before and if the index is k numbers away
 **method 3**: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
 if the index > k, remove the latest one nums[i - k - 1] then add new to check whether it is duplicate      
 
+### remove vowels of string/char arrays      
+_input_: string       
+_output_: string     
+**method 1**: record and place in two passes O(n) time and O(n) space       
+record the vowels in the first pass, in the second pass (reversely) overwrite the vowels 
+**method 2**: record the position in two passes O(n) time and O(n) space    
+record the position in index array, then reverse the vowel chars using index  
+**method 3**: two pointers O(n) time and O(1) space      
+use indices at two end to shrink the range of string, when met two vowels, exchange them    
+
 ### P349. Intersection of Two Arrays
 _input_: two int arrays      
 _output_: the intersection (array) of these two arrays     
