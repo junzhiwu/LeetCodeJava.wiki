@@ -22,7 +22,7 @@ for (i = 2 up to n)
   i1 = tmp
 return i1   
 ``` 
-### LeetCode 338. Counting Bits       
+### LeetCode 338.[ Counting Bits](http://mp.weixin.qq.com/s?__biz=MzAwMDk1MTUyNw==&mid=2247484822&idx=1&sn=ec293aec713cc7ca0f956faad83a86be&chksm=9ae0501ead97d90801cdf3f1e5ca0d81b8c7ce8d9331677b2f4d2c50a715954b60603d467c9a&scene=42#wechat_redirect)       
 _input_: a non negative integer number num          
 _output_: For every numbers i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation      
 **method 1**: brute force, for each number calculate the 1's count O(n*count1(integer))     
@@ -49,7 +49,8 @@ if i = 6 (110), current largest power of 2 = 100,
 result[110] = result[110 - 100] = result[10] + 1 = (result[10 - 10] + 1) + 1= (result[0] + 1) + 1 = 2, 
 result[1001] = result[1001 - 1000] + 1 = result[1] + 1,
 ```
-**method 3**: An easy recurrence for this problem is f[i] = f[i >> 1] + LSB.    
+**method 3**: An easy recurrence for this problem is f[i] = f[i >> 1] + LSB(least significant bit).      
+O(n*size(num))time and O(n) space     
 ```
 result[i] = result[i >> 1] + i & 1
 result[110] = result[011] + 0 = (result[01] + 1) + 0 = ((result[0] + 1) + 1)+ 0 = 2, 
