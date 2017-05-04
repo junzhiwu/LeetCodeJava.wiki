@@ -57,6 +57,75 @@ result[110] = result[011] + 0 = (result[01] + 1) + 0 = ((result[0] + 1) + 1)+ 0 
 result[1001] = result[0100] + 1 = (result[010] + 0) + 1 = ((result[001] + 0) + 0) + 1    
              = (((result[000] + 1) + 0) + 0) + 1 = 2
 ```  
+### 32. Longest Valid Parentheses     
+_input_: a string s       
+_output_:  the length of the longest valid (well-formed) parentheses substring.      
+_essence_: the string containing just the characters '(' and ')'      
+**method 0**: brute force O(n^3) time and O(n) space     
+for each substring (O(n^2) time) check if it's valid O(n) using stack        
+**method 1**: brute force O(n^2) time and O(1) space    
+for each char as a left end, we check the longest valid parenthese substring and update     
+record the left and right parenthesis number, if left < right, not valid   
+**method 2**: use stacks O(n) time and O(n) space       
+use a stack to store index of both ')" and '(', first position of ')' is -1 (used for get the length)          
+```
+when we find a “pair”, peek symbol is ( and current symbol is )
+   pop the (, update maxLen with i - peekIndex       
+otherwise push into stack  
+```     
+**improve**: 
+use a “lastParentheseBegin” to store the latest unmatched ')' position, initially -1       
+a stack [or array] to store ‘(‘ index only       
+```
+if met (, push the index 
+if met ),
+    if stack is empty, lastParentheseBegin = i
+    else 
+        pop the last ( if it exist
+        if current stack is not empty, update maxLen with current length (i - peekIndex)
+        else update maxLen with i - lastParentheseBegin
+```
+**improve**: stack to store the count of valid parenthesis )'s count      
+```
+count = 0, result = 0
+for i = 0 to s.length() - 1
+   if (s.charAt(i) == '(') { //met (
+         stk.push(count);
+         count = 0;
+   } else if (!stack.isEmpty()) {//met ) and stack is not empty
+         count += 1 + stack.pop();
+         result = Math.max(result, count);
+   } else {
+         count = 0;
+   }
+return result * 2
+```
+**method 3**: use dynamic programming, O(n) time and O(n) space
+```
+int[] maxLen store the current max length of consecutive valid parentheses end at each index i      
+all index of ( points indicate 0
+start from the second symbol (index = 1)
+if current is ) and last is (,
+    if the current pair contains the first two symbol (i < 2), maxLen[i] = 2, ( position is always 0
+    else  // before the pair there is another symbol (i >= 2),
+        maxLen[i] = max[i - 2]  + 2
+    update curMaxLen if maxLen[i] is larger
+elif current is ) and last is ), 
+   //check the position before the current longest valid parentheses, whose end position is i - 1
+   startIndex = i - 1 - maxLen[i - 1]
+   if startIndex exist (>= 0) and s.charAt(startIndex) = (
+        if startIndex - 1 exist and s.charAt(startIndex -1) = (
+            maxLen[i] = maxLen[i - 1] + 2 + maxLen[startIndex - 1]
+        else maxLen[i] = maxLen[i - 1] + 2
+   update curMaxLen if maxLen[i] is larger
+```
+**method 4**: scan two times O(n) time and O(1) spaces   
+from left to right then from right to left          
+each time when we met a (, left ++, when we met ), right++        
+[L] if left < right, reset left = right = 0, else if left = right, we have match substring, update maxLen       
+[R] if right < left, reset left = right = 0, else if left = right, we have match substring, update maxLen
+there is a situation that the left valid parentheses' count is less than right 
+
 ### LeetCode 516. Longest Palindromic Subsequence       
 _input_: a string s       
 _output_: the longest palindromic subsequence's length in s          
@@ -129,7 +198,13 @@ for int i = 0 up to n - 1
    else modk.put(sum, i);
 return false
 ```      
-
-   
+### 241. Different Ways to Add Parentheses       
+_input_: string s      
+_output_: all possible results from computing all the different possible ways to group numbers and operators.   
+_assumption_: The valid operators are +, - and *.       
+**method 1**: recursion + divide and conquer     
+for each operator, we divide the input into two parts and recursively call the function 
+base case: if the current result list is empty (no opeartor), we add the Integer value of the substring (operand)     
+**method 2**: memoization     
 
 
