@@ -5,10 +5,22 @@ input: integer array, each element is a price of each date
 output: the maximum profit    
 corner case: the array has <= 1 item, we have no profit, return 0
 essence: we need to get the minimum buy price for each date, then get the maximum profit
-method 1: 1 brute force, for each buy price, try the profit and update the max      
-method 2: two pass, use an array to store the minimum buy price for each date O(n) time and O(n) space    
-method 3: one pass, O(n) time and O(1) space     
-iterate the array, each time update the minimum buy price and the maximum profit so far     
+method 1: 1 brute force, for each buy price, try the profit and update the max       
+method 2: transform the problem into maximum subarray problem - divide and conquer       
+T(n) = 2T(n/2) + Θ(n) = θ(nlogn)
+```
+base case: low = high, return (low, high, A[low])
+recursive case:
+divide: mid = (low + high)/2      
+conquer: (left-start, left-end, left-sum) = f(A, low, mid)      ---1 in left subarray (smaller instance OrgPro)       
+         (right-start, right-end, right-sum)=f(A, mid + 1, high) --2 in right subarray        
+combine: (mid-start, mid-end, mid-sum) = g(A, low, mid, high)   ---3 across the mid point (not < Orgin Problem)     
+                update the left/right boundary index and max continuous sum (from mid point to left/right)      
+         compare left-sum, right-sum and mid-sum, return (start, end, sum) for the part with largest sum       
+```
+method 3: two pass, use an array to store the minimum buy price for each date O(n) time and O(n) space    
+method 4: one pass, O(n) time and O(1) space     
+iterate the array, each time update the minimum buy price and the maximum profit so far       
 
 ### 122. Best Time to Buy and Sell Stock II   
 input: integer array, each element is a price of each date     
