@@ -1,5 +1,6 @@
 **Primitive Problems**
-* [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/data-structure)
+* [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/data-structure)     
+
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)
 * [remove & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)
