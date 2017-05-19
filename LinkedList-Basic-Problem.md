@@ -10,7 +10,7 @@ put(key, value) - Set or insert the value if the key is not already present. Whe
 The list of double linked nodes makes the nodes adding/removal/moving operations O(1).       
 **method 1**: use double linked list and hash table     
 ```     
-put(k,v): case 1 the key is already in the hash table: change the node and move the node to the tail          
+put(k,v): case 1 the key is already in the hash table: update the node's value and move the node to the tail          
           case 2 the key is new: 
               if the size = capacity:  remove the head node  
               add the new node to the tail       
@@ -19,4 +19,6 @@ get(k,v): use hash table to get the node
           1) remove the node 
           2) add the node to the tail of linked list
 ```
-**method 2**: 
+**method 2**: use LinkedHashMap(initialCapacity, loadFactor, accessOrder)        
+In the constructor, set the [access order mode](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html#LinkedHashMap-int-float-boolean-): true for access-order, false for insertion-order         
+[Override removeEldestEntry](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html#removeEldestEntry-java.util.Map.Entry-): automatically remove the least recent one when the size of map exceeds the capacity.
