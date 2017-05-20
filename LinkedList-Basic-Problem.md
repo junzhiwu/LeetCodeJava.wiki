@@ -1,4 +1,18 @@
-### Remove, Reorder, Reverse        
+### Remove, Reorder, Reverse     
+### 138 Copy List with Random Pointer      
+input: head node of a single random LinkedList     
+output: new head of the deep copied LinkedList        
+corner case: return null if the input is null      
+**method1**: first pass copy all the nodes with next nodes O(n), second pass copy all the random nodes        
+use hashMap to map the node to its index, then use the index to get the node O(n^2) time and O(n) space      
+use hashMap to map original node to copied node, avoid traversing index to find the copied node O(n)time and space            
+**method2**: space complexity improvement
+use pointers instead of using hashMap: the original node's next node is its copy node in a single linked list. 
+copy the random nodes: 
+if the random node is not null: copyNode.random = node.next.random = node.random.copyNode = node.random.next
+then extract the original list and the copied list (use dummy node)
+* assumption: can change input, or after change then restore the input
+      
 ### 146 LRU Cache        
 Design and implement a data structure for Least Recently Used (LRU) cache. It should support the following operations: get and put.          
 get(key) - Get the value (will always be positive) of the key if the key exists in the cache, otherwise return -1.       
