@@ -42,7 +42,7 @@ for (int i = 1; i < 50; i += 2)
 **Java methods (library)**         
 _utility methods for primitive types in Math_       
 min(a,b), max(a,b), floor(a), ceil(b), pow(a,b), sqrt(a), abs(a)       
-**_factories_ **        
+**_factories_**        
 valueOf(String s) − This returns an object holding the value of the specified string representation.     
 Float a = Float.valueOf("80");    
 Double.valueOf("1.23")      
@@ -62,6 +62,10 @@ nextDouble()
 
 **techniques for solving problems:**       
 bitwise operators       
+get the lowest bit that is 1: y = x & ~(x - 1)       
+remove the lowest bit that is 1: x ^ (x & ~(x - 1)) = x & (x - 1)      
+check odd or even: count all number than check count % 2 == 1 or count ^= 1 each time (count = 0 initially)       
+
 use masks and create them in a machine independent way       
 the fast way of clear/set/get the lowermost set bit        
 use a cache to accelerate operations by using it to brute force small inputs    
