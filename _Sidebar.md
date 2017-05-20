@@ -1,5 +1,7 @@
-**Primitive Problems**
 * [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/data-structure)     
+
+**Primitive Problems**
+* [Primitive Type Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Primitive-Types-Basics)      
 
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)
@@ -11,7 +13,12 @@
 * [Angrams and Palindrome](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)
 
 **LinkedList Problems**
+* [LinkedList Background Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-BackGround-Knowledge)         
+* [LinkedList Basic Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem)       
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
+
+**Stack and Queue Problems**
+* [Stack Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem)         
 
 **Tree Problems**
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
