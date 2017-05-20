@@ -27,6 +27,10 @@
 **Graph Problems**       
 * [DFS/BFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
+**Union Find Problems**       
+* [BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
+* [Union Find Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Union-Find-Problems)
+
 **Backtracking Problems**
 * [Backtracking Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems) 
 
