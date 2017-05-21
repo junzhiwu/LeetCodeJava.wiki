@@ -61,13 +61,15 @@ nextBoolean()
 nextDouble()       
 
 **techniques for solving problems:**       
-bitwise operators       
+bitwise operators      
+**_the fast way of clear/set/get the lowermost set bit_**:             
 get the lowest bit that is 1: y = x & ~(x - 1)       
 remove the lowest bit that is 1: x ^ (x & ~(x - 1)) = x & (x - 1)      
 check odd or even: count all number than check count % 2 == 1 or count ^= 1 each time (count = 0 initially)       
 
+**perform a large number of computations**:         
+_**process multiple bits at a time**_ and _**cache result in an array based lookup table**_.  
 use masks and create them in a machine independent way       
-the fast way of clear/set/get the lowermost set bit        
 use a cache to accelerate operations by using it to brute force small inputs    
 commutativity and associativity can be used to perform operations in parallel and reorder operations    
 
