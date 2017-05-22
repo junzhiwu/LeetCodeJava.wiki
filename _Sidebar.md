@@ -2,7 +2,8 @@
 
 **Primitive Problems**
 * [Primitive Type Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Primitive-Types-Basics)      
-* [Bit Manipulation Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem)       
+* [Bit Manipulation Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem)        
+* [Arithmetic Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Arithmetic-Problem-using-Bit-Manipulation)        
 
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)
