@@ -1,3 +1,8 @@
+>> swap bit         
+used for: reverse bit (divide and conquer (16, 8, 4, 2, 1) or symmetrically swap bits at two ends         
+find the closest integer with the same bit set number: swap two rightmost consecutive bits that differ           
+
+
 ### 191 Number of 1 bits     
 _input_: an unsigned integer      
 _output_: the number of '1' bits in the input       
@@ -13,7 +18,6 @@ _output_: For every number i in the range 0 ≤ i ≤ num calculate the number o
 res[i + b] = res[i] + 1. b = 2 ^ m > x   
 **method 3**: recursion relation: result[i] = result[i >> 1] + LSB = result[i >> 1] + (i & 1)        
 **method 4**: recursion relation: result[i] = result[i & (i - 1)] + 1 (last set bit)        
-   
 
 ### 190 Reverse Bits       
 _input_: 32 bits unsigned integer.       
@@ -46,6 +50,7 @@ swap (int n, i, j) //swap ith bit with jth bit if they are different
    return x
 ```
 **method 3**: divide and conquer       
+```
 reverse 16 bits: n = (n >>> 16) | (n << 16）      
 get first 8 bits(11111111-00000000-11111111-00000000-11111111-00000000-11111111-00000000: ff00ff00          
 get second 8 bits(00000000-11111111-00000000-11111111-00000000-11111111-00000000-11111111: 00ff00ff       
@@ -59,6 +64,7 @@ reverse 2 bits: n = ((n & 0xcccccccc) >>> 2) | ((n & 0x33333333) << 2)
 get first 1 bit(10101010-10101010-10101010-10101010-10101010-10101010-10101010-10101010: aaaaaaaa          
 get first 1 bit(01010101-01010101-01010101-01010101-01010101-01010101-01010101-01010101: 55555555        
 reverse 1 bit: n = ((n & 0xaaaaaaaa) >>> 1) | ((n & 0x55555555) << 1)        
+```
  
 **method 4**  Divide an int into 4 bytes and reverse each byte then combine into an int. For each byte, we can use cache (hashmap)to improve performance (O(1) time to search the reverse of a byte 8 bit)      
 ```
@@ -77,8 +83,18 @@ else
        value = (value << 1) | ((b <<< i) & 1)
     return value
 ```
-**method 4**: if we need to perform many reverses, 
-2 a fast way to reverse 8-bit word is to build an array based lookup-table A: for every 8-bit number y, A[y] holds the bit-reversal of y.        
+**method 5**: if we need to perform many reverses, 
+build an array based lookup-table A: for every 8-bit number y, A[y] holds the bit-reversal of y.      
+```
+int[] precomputedReverse = new int[(1 << 16)];
+preCompute(precomputedReverse);
+int MASK_SIZE = 8;
+int BIT_MASK = 0xFF;
+return precomputedReverse[x & BIT_MASK] << (3 * MASK_SIZE)
+      | precomputedReverse[(x >>> MASK_SIZE) & BIT_MASK] << (2 * MASK_SIZE)
+      | precomputedReverse[(x >>> (2 * MASK_SIZE)) & BIT_MASK] << MASK_SIZE
+      | precomputedReverse[(x >>> (3 * MASK_SIZE)) & BIT_MASK]; 
+```
 
 ### 201. Bitwise AND of Numbers Range         
 _input_: two integers m and n      
@@ -87,12 +103,15 @@ _essence_: find the maximum left common digits
 **method 1**: find the left common digits using right shift, then left shift back     
 1 first count the shift number then shift back     
 2 get the shift result, then multiply the common digit result        
-3 recursion: return m < n ? f(m >> 1, n >> 1) << 1 : m
+3 recursion: return m < n ? f(m >> 1, n >> 1) << 1 : m        
 **method 2**: remove the lowest significant bit until the result < m       
 while (m < n) n &= (n - 1)     
 **method 3**: find the leftmost common digit and make bitMask        
-bitMask = 0xffffffff, while ((m & bitMask) != (n & bitMask)) bitMask <<= 1        
+```
+bitMask = 0xffffffff 
+while ((m & bitMask) != (n & bitMask)) bitMask <<= 1        
 return bitMask & n       
+```
            
 
     
