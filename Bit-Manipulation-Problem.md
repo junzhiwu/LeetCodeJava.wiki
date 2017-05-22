@@ -8,8 +8,13 @@ _input_: an unsigned integer
 _output_: the number of '1' bits in the input       
 **method 1**: use library: Integer.bitcount(num)       
 **method 2**: check every bit of num (n & 1, n >>>= 1)       
-**method 3**: drop the lowest set bit of num  (n &= (n - 1))       
-
+**method 3**: drop the lowest set bit of num  (n &= (n - 1))    
+   
+###461. Hamming Distance     
+_input_: two integers x and y 
+_output_: the number of positions at which the corresponding bits are different.         
+countBit(x ^ y)         
+    
 ### 338. Counting Bits     
 _input_: a non-negative integer number num     
 _output_: For every number i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation and return them as an array.       
@@ -18,6 +23,7 @@ _output_: For every number i in the range 0 ≤ i ≤ num calculate the number o
 res[i + b] = res[i] + 1. b = 2 ^ m > x   
 **method 3**: recursion relation: result[i] = result[i >> 1] + LSB = result[i >> 1] + (i & 1)        
 **method 4**: recursion relation: result[i] = result[i & (i - 1)] + 1 (last set bit)        
+
 
 ### 190 Reverse Bits       
 _input_: 32 bits unsigned integer.       
