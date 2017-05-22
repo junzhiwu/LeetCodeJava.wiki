@@ -1,7 +1,10 @@
->> swap bit         
+>**swap bit**         
 used for: reverse bit (divide and conquer (16, 8, 4, 2, 1) or symmetrically swap bits at two ends         
-find the closest integer with the same bit set number: swap two rightmost consecutive bits that differ           
-
+find the closest integer with the same bit set number: swap two rightmost consecutive bits that differ            
+**bit map**      
+integer: 32 bits, apply a function on each of the bit        
+major element: find the bit in 32 bits with count > n/2          
+total hamming distance: count the number with ith bit set as m, result += m * (len - m)         
 
 ### 191 Number of 1 bits     
 _input_: an unsigned integer      
@@ -10,11 +13,19 @@ _output_: the number of '1' bits in the input
 **method 2**: check every bit of num (n & 1, n >>>= 1)       
 **method 3**: drop the lowest set bit of num  (n &= (n - 1))    
    
-###461. Hamming Distance     
+### 461. Hamming Distance     
 _input_: two integers x and y 
 _output_: the number of positions at which the corresponding bits are different.         
 countBit(x ^ y)         
     
+### 477. Total Hamming Distance
+_input_: an integer array nums       
+_output_: the total Hamming distance between all pairs of the given numbers.           
+**method 1**: brute force: for each pair calculate the hamming distance then return the sum      
+O(n^2) time and O(1) space (TLE)                  
+**method 2**: bit map O(n) time and O(1) space       
+given i ∈[0, 31], suppose that [count] numbers have ith bit set, and (len - [count]) numbers have the ith bit not set. Then [count] * (len - [count]) pairs will have ith bit set after XOR operation. (xor for same value is 0)          
+
 ### 338. Counting Bits     
 _input_: a non-negative integer number num     
 _output_: For every number i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation and return them as an array.       
