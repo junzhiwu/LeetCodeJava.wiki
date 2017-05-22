@@ -10,7 +10,10 @@ _input_: a non-negative integer number num
 _output_: For every number i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation and return them as an array.       
 **method 1**: brute force, for each i count the number of bit O(n*k) time and O(1) space                
 **method 2**: recursion relation: res[i] = res[i - largestPowerOf2] + 1 (the highest bit that is 1)      
-**method 3**: recursion relation: result[i] = result[i >> 1] + LSB = result[i >> 1] + (i & 1)           
+res[i + b] = res[i] + 1. b = 2 ^ m > x   
+**method 3**: recursion relation: result[i] = result[i >> 1] + LSB = result[i >> 1] + (i & 1)        
+**method 4**: recursion relation: result[i] = result[i & (i - 1)] + 1 (last set bit)        
+   
 
 ### 190 Reverse Bits       
 _input_: 32 bits unsigned integer.       
@@ -75,6 +78,22 @@ else
     return value
 ```
 **method 4**: if we need to perform many reverses, 
-2 a fast way to reverse 8-bit word is to build an array based lookup-table A: for every 8-bit number y, A[y] holds the bit-reversal of y.      
+2 a fast way to reverse 8-bit word is to build an array based lookup-table A: for every 8-bit number y, A[y] holds the bit-reversal of y.        
+
+### 201. Bitwise AND of Numbers Range         
+_input_: two integers m and n      
+_output_: the bitwise AND of all numbers in range [m,n]         
+_essence_: find the maximum left common digits     
+**method 1**: find the left common digits using right shift, then left shift back     
+1 first count the shift number then shift back     
+2 get the shift result, then multiply the common digit result        
+3 recursion: return m < n ? f(m >> 1, n >> 1) << 1 : m
+**method 2**: remove the lowest significant bit until the result < m       
+while (m < n) n &= (n - 1)     
+**method 3**: find the leftmost common digit and make bitMask        
+bitMask = 0xffffffff, while ((m & bitMask) != (n & bitMask)) bitMask <<= 1        
+return bitMask & n       
+           
+
     
       
