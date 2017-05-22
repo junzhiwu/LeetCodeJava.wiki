@@ -48,4 +48,7 @@ majority can be found at index of [n/k, 2n/k, 3n/k ...], use binary search to fi
 use recursion and quick select, each time choose a pivot and make numbers into 3 parts, < pivot, = pivot, > pivot   
 if the array length <= num/3 no need to check (cannot be the majority)     
 if count of pivot > num/3, add to result     
-the problem size is then reduced and we just need to process samely on left and right partitions
+the problem size is then reduced and we just need to process samely on left and right partitions       
+**method 4**: Bit manipulation: O(n) time and O(1) space           
+get the count of each bit appears for all the numbers into a "bitmap"     
+reconstruct the majority number using bits appear > len/3 times    
