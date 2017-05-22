@@ -16,5 +16,65 @@ _output_: For every number i in the range 0 ≤ i ≤ num calculate the number o
 _input_: 32 bits unsigned integer.       
 _output_: return the number with reversed bit     
 e.g.:  00000010100101000001111010011100 -> 00111001011110000010100101000000       
-_subproblem_: swap bit at indices of i and j              
+_subproblem_: swap bit at indices of i and j           
+_solution to subproblem_:        
+1 brute force: use bit mask to extract the ith bit and jth bits, saving them to local variables. Write the saved jth bit to index i and the saved ith bit to index j, using a combination of bitmasks and bitwise operation     
+2 improvement: first check whether the bit at indices i and j are different or not, if so, the swapping is transformed to flip each bit (^ 1).       
+*_perform once_*:        
+**method 1**: reversely add the bit then left shift:       
+```
+result = 0
+for i = 0 to 31 
+     result = (result << 1) | (n & 1); // | = +
+return result 
+```
+**method 2**: swap bits at two end        
+iterate through 16 least significant bits of the input and swap each with the corresponding most significant bit          
+```
+reverseBit (n)
+   for (int i = 0; i < 16; i++) 
+      n = swap(n, i, 32 - 1 - i);
+   return n;
+
+swap (int n, i, j) //swap ith bit with jth bit if they are different 
+   if ((x >>> i) & 1) != (x >>> j) & 1))//extract the ith bit    
+      bitMask =  (1 << i)|(1 << j)
+      flip bit: n ^= bitMask  
+   return x
+```
+**method 3**: divide and conquer       
+reverse 16 bits: n = (n >>> 16) | (n << 16）      
+get first 8 bits(11111111-00000000-11111111-00000000-11111111-00000000-11111111-00000000: ff00ff00          
+get second 8 bits(00000000-11111111-00000000-11111111-00000000-11111111-00000000-11111111: 00ff00ff       
+reverse 8 bits: n = ((n & 0xff00ff00) >>> 8) | ((n & 0x00ff00ff) << 8)     
+get first 4 bits(11110000-11110000-11110000-11110000-11110000-11110000-11110000-11110000: f0f0f0f0         
+get first 4 bits(00001111-00001111-00001111-00001111-00001111-00001111-00001111-00001111: 0f0f0f0f       
+reverse 4 bits: n = ((n & 0xf0f0f0f0) >>> 4) | ((n & 0x0f0f0f0f) << 4)        
+get first 2 bits(11001100-11001100-11001100-11001100-11001100-11001100-11001100-11001100: cccccccc         
+get first 2 bits(00110011-00110011-00110011-00110011-00110011-00110011-00110011-00110011: 33333333        
+reverse 2 bits: n = ((n & 0xcccccccc) >>> 2) | ((n & 0x33333333) << 2)        
+get first 1 bit(10101010-10101010-10101010-10101010-10101010-10101010-10101010-10101010: aaaaaaaa          
+get first 1 bit(01010101-01010101-01010101-01010101-01010101-01010101-01010101-01010101: 55555555        
+reverse 1 bit: n = ((n & 0xaaaaaaaa) >>> 1) | ((n & 0x55555555) << 1)        
+ 
+**method 4**  Divide an int into 4 bytes and reverse each byte then combine into an int. For each byte, we can use cache (hashmap)to improve performance (O(1) time to search the reverse of a byte 8 bit)      
+```
+bytes[i] = (byte)((n >>> 8 * i) & 0xFF);
+for i = 0 to 3  //get each byte
+     bytes[i] = (byte)((n >>> 8 * i) & 0xFF);
+int result = 0;
+for (int i = 0; i < 4; i++)
+     result = (result <<= 8) | reverseByte(bytes[i]); // reverse per byte
+
+reverseByte(byte b)
+if map.containsKey(b) return map.get(b)
+else 
+    value = 0
+    for (i = 0 to 7
+       value = (value << 1) | ((b <<< i) & 1)
+    return value
+```
+**method 4**: if we need to perform many reverses, 
+2 a fast way to reverse 8-bit word is to build an array based lookup-table A: for every 8-bit number y, A[y] holds the bit-reversal of y.      
+    
       
