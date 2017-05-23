@@ -1,41 +1,40 @@
->> Bit manipulation is the act of algorithmically manipulating bits or other pieces of data shorter than a word. Computer programming tasks that require bit manipulation include low-level device control, error detection and correction algorithms, data compression, encryption algorithms, and optimization. For most other tasks, modern programming languages allow the programmer to work directly with abstractions instead of bits that represent those abstractions. Source code that does bit manipulation makes use of the bitwise operations: AND, OR, XOR, NOT, and bit shifts.
-
-Bit manipulation, in some cases, can obviate or reduce the need to loop over a data structure and can give many-fold speed ups, as bit manipulations are processed in parallel, but the code can become more difficult to write and maintain.
+Bit manipulation uses the bitwise operations: AND (&), OR(|), XOR(^), NOT(~), and bit shifts(<< >>).
+Bit manipulation reduces the need to loop over a data structure and speed up calculation due to parallel process.
 
 **Basics**
-
-At the heart of bit manipulation are the bit-wise operators & (and), | (or), ~ (not) and ^ (exclusive-or, xor) and shift operators a << b and a >> b.
-
-There is no boolean operator counterpart to bitwise exclusive-or, but there is a simple explanation. The exclusive-or operation takes two inputs and returns a 1 if either one or the other of the inputs is a 1, but not if both are. That is, if both inputs are 1 or both inputs are 0, it returns 0. Bitwise exclusive-or, with the operator of a caret, ^, performs the exclusive-or operation on each pair of bits. Exclusive-or has commonly abbreviated XOR.         
+Bit-wise operators & (and), | (or), ~ (not) and ^ (exclusive-or, xor) and shift operators a << b and a >> b.         
 Set union A | B        
 Set intersection A & B         
 Set subtraction A & ~B        
 Set negation ALL_BITS ^ A or ~A           
-Set bit A |= 1 << bit         
-Clear bit A &= ~(1 << bit)          
-Test bit (A & 1 << bit) != 0         
-Extract last bit A&-A or A&~(A-1) or x^(x&(x-1))         
-Remove last bit A&(A-1)         
+Set ith bit A |= (1 << i)         
+Clear ith bit A &= ~(1 << i)          
+Test ith bit (A & 1 << i) != 0         
+Extract last bit A & -A or A & ~(A-1) or x ^ (x & (x-1))         
+Remove last bit A & (A-1)         
 Get all 1-bits ~0         
 
-**Examples**
-**Count the number of ones in the binary representation of the given number**
-```
-int count_one(int n) {
-    while(n) {
-        n = n&(n-1);
-        count++;
-    }
-    return count;
-}
-```
-**Is power of four (actually map-checking, iterative and recursive methods can do the same)**
-```
-bool isPowerOfFour(int n) {
-    return !(n&(n-1)) && (n&0x55555555);
-    //check the 1-bit location;
-}
-```
+### Arithmetic Operations        
+**Sum**       
+**Subtract**         
+**Multiplication**          
+**Division**        
+**Power**         
+**Calculate power of n base on x**      
+
+**Is power of n**        
+**method 1**: use definition (iteration and recursion) O(log n) time and O(1) space        
+num > 0 && num == 1 || (num % n == 0 && isPowerOfN(num))      
+**method 2**: use bitMask (2 or 4 or num that is power of 2)          
+for n = 2: only one bit set, so we just check num & (num - 1) == 0         
+for n = 4: only the bit at one of every two bits,not only power of 2, but follow pattern 01010101...     
+int bitMask = 0x55555555     
+so we check (num & (num - 1)) == 0 && (num & bitMask) != 0   
+**method 3**: use n^m % num == 0        
+the method is only applid for prime number num,       
+**method 4**: logn(num) is an integer       
+(log10(num)/log10(n)) % 1 == 0        
+
 **^ tricks**        
 Use ^ to remove even exactly same numbers and save the odd, or save the distinct bits and remove the same.
 
@@ -122,57 +121,10 @@ int rangeBitwiseAnd(int m, int n) {
     }
     return m<<a; 
 }
-Number of 1 Bits
 
-Write a function that takes an unsigned integer and returns the number of ’1' bits it has (also known as the Hamming weight).
-
-Solution
-
-int hammingWeight(uint32_t n) {
-	int count = 0;
-	while(n) {
-		n = n&(n-1);
-		count++;
-	}
-	return count;
-}
-int hammingWeight(uint32_t n) {
-    ulong mask = 1;
-    int count = 0;
-    for(int i = 0; i < 32; ++i){ //31 will not do, delicate;
-        if(mask & n) count++;
-        mask <<= 1;
-    }
-    return count;
-}
 Application
 
-Repeated DNA Sequences
 
-All DNA is composed of a series of nucleotides abbreviated as A, C, G, and T, for example: "ACGAATTCCG". When studying DNA, it is sometimes useful to identify repeated sequences within the DNA. Write a function to find all the 10-letter-long sequences (substrings) that occur more than once in a DNA molecule.
-For example,
-Given s = "AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT",
-Return: ["AAAAACCCCC", "CCCCCAAAAA"].
-
-Solution
-
-class Solution {
-public:
-    vector<string> findRepeatedDnaSequences(string s) {
-        int sLen = s.length();
-        vector<string> v;
-        if(sLen < 11) return v;
-        char keyMap[1<<21]{0};
-        int hashKey = 0;
-        for(int i = 0; i < 9; ++i) hashKey = (hashKey<<2) | (s[i]-'A'+1)%5;
-        for(int i = 9; i < sLen; ++i) {
-            if(keyMap[hashKey = ((hashKey<<2)|(s[i]-'A'+1)%5)&0xfffff]++ == 1)
-                v.push_back(s.substr(i-9, 10));
-        }
-        return v;
-    }
-};
-But the above solution can be invalid when repeated sequence appears too many times, in which case we should use unordered_map<int, int> keyMap to replace char keyMap[1<<21]{0}here.
 Majority Element
 
 Given an array of size n, find the majority element. The majority element is the element that appears more than ⌊ n/2 ⌋ times. (bit-counting as a usual way, but here we actually also can adopt sorting and Moore Voting Algorithm)
