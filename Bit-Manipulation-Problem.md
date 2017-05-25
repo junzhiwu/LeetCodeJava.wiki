@@ -14,7 +14,7 @@ _output_: the number of '1' bits in the input
 **method 3**: drop the lowest set bit of num  (n &= (n - 1))    
    
 ### 461. Hamming Distance     
-_input_: two integers x and y 
+_input_: two integers x and y         
 _output_: the number of positions at which the corresponding bits are different.         
 countBit(x ^ y)         
     
@@ -26,6 +26,31 @@ O(n^2) time and O(1) space (TLE)
 **method 2**: bit map O(n) time and O(1) space       
 given i ∈[0, 31], suppose that [count] numbers have ith bit set, and (len - [count]) numbers have the ith bit not set. Then [count] * (len - [count]) pairs will have ith bit set after XOR operation. (xor for same value is 0)          
 
+### 187. Repeated DNA Sequences Add to List
+_input_: a String s         
+_output_: all the 10-letter-long sequences (substrings) that occur more than once in a DNA molecule.
+Example: s = "AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT" => ["AAAAACCCCC", "CCCCCAAAAA"]     
+**analysis**: the subsequence only contains 4 characters, we can map it into 4 bits, hash the 10char-subsequence as the 40-bits sections.
+**method 1**: use two sets and a charMap 
+set sequences is used to check repeated sequence       
+set repeated sequences is used to avoid adding same section into result (repeat more than 2 times)     
+charMap char[26] map is used to map character to value of 0 - 3
+```
+int[] map = new int[26], set<Integer> sequences, repeatSequences
+map['C' - 'A'] = 1, map['G' - 'A'] = 2, map['T' - 'A'] = 3;
+for (int i = 0; i <= s.length() - 10; i++) 
+    int v = 0;
+    for (int j = i; j < i + 10; j++) 
+        v <<= 2; //4 bits
+        v |= map[s.charAt(j) - 'A'];
+    if (!sequences.add(v) && repeatSequences.add(v)) 
+        result.add(s.substring(i, i + 10));
+return result;
+```      
+
+But the above solution can be invalid when repeated sequence appears too many times
+**method 2**: use hashMap<Integer, Integer> map to replace char[] keyMap[1<<21]here.
+
 ### 338. Counting Bits     
 _input_: a non-negative integer number num     
 _output_: For every number i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation and return them as an array.       
@@ -35,6 +60,8 @@ res[i + b] = res[i] + 1. b = 2 ^ m > x
 **method 3**: recursion relation: result[i] = result[i >> 1] + LSB = result[i >> 1] + (i & 1)        
 **method 4**: recursion relation: result[i] = result[i & (i - 1)] + 1 (last set bit)        
 
+### Find the largest Power of 2 for number n      
+changing all right bits to 1: N |= (N >> 1), N |= (N >> 2) ... N |= (N >> 16), return (N + 1) >> 1;
 
 ### 190 Reverse Bits       
 _input_: 32 bits unsigned integer.       
@@ -42,7 +69,7 @@ _output_: return the number with reversed bit
 e.g.:  00000010100101000001111010011100 -> 00111001011110000010100101000000       
 _subproblem_: swap bit at indices of i and j           
 _solution to subproblem_:        
-1 brute force: use bit mask to extract the ith bit and jth bits, saving them to local variables. Write the saved jth bit to index i and the saved ith bit to index j, using a combination of bitmasks and bitwise operation     
+1 brute force: use bit mask to extract the ith bit and jth bits, saving them to local variables. Write the saved jth bit to index i and the saved ith bit to index j, using a combination of bitmasks and bitwise operation      
 2 improvement: first check whether the bit at indices i and j are different or not, if so, the swapping is transformed to flip each bit (^ 1).       
 *_perform once_*:        
 **method 1**: reversely add the bit then left shift:       
@@ -51,6 +78,19 @@ result = 0
 for i = 0 to 31 
      result = (result << 1) | (n & 1); // | = +
 return result 
+```
+**method 2**: use bit mask and shift     
+```
+bitMask = 1 << 31, result = 0;
+for (int i = 0; i < 32; i++, bitMask >>>= 1, n >>>= 1) {
+    if ((n & 1) == 1)  result |= bitMask;
+return result;
+```
+```
+bitMask = 1, result = 0;
+for (int i = 0; i < 32; i++, bitMask <<= 1, result <<= 1) {
+    if ((n & bitMask) != 0)  result |= 1;
+return result;
 ```
 **method 2**: swap bits at two end        
 iterate through 16 least significant bits of the input and swap each with the corresponding most significant bit          
