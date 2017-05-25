@@ -15,13 +15,30 @@ Remove last bit A & (A-1)
 Get all 1-bits ~0         
 
 ### Arithmetic Operations        
-**Sum**       
-**Subtract**         
+**Sum**        
+### 371. Sum of Two Integers
+_input_: two integers a and b,        
+_output_:sum of a and b, you are not allowed to use the operator + and -.         
+**method 1**: sum =  a ^ b, carry: a & b    
+return b = 0?  a : sum((a ^ b), (a & b) << 1)      
 **Multiplication**          
+**Subtract**         
 **Division**        
 **Power**         
 **Calculate power of n base on x**      
-
+case: n >= 0 and n < 0      
+x^(1010)2 = x^(101)2 * x^(101)2,     
+x^(101)2 = x^(100)2 * x^(1)2 = x^(10)2 * x^(10)2 * x^(1)2 
+```
+result = 1.0
+if (n < 0) 
+    n = -n
+    x = 1 / x
+while (n != 0) 
+    if ((n & 1) == 1) result *= x
+    x *= x
+    n >>>= 1 
+```
 **Is power of n**        
 **method 1**: use definition (iteration and recursion) O(log n) time and O(1) space        
 num > 0 && num == 1 || (num % n == 0 && isPowerOfN(num))      
@@ -36,142 +53,88 @@ the method is only applid for prime number num,
 (log10(num)/log10(n)) % 1 == 0        
 
 **^ tricks**        
-Use ^ to remove even exactly same numbers and save the odd, or save the distinct bits and remove the same.
+Use ^ to remove number that appears even number times.               
+Use ^ and & to add two integers        
+| tricks: Keep as many 1-bits as possible         
+Find the largest power of 2 (most significant bit in binary form) <= N
+changing all right bits to 1: N |= (N >> 1), N |= (N >> 2) ... N |= (N >> 16), return (N + 1) >> 1;
 
-**Sum of Two Integers**         
-Use ^ and & to add two integers
-```
-int getSum(int a, int b) {
-    return b==0? a:getSum(a^b, (a&b)<<1); //be careful about the terminating condition;
-}
-```
-**Missing Number**          
-Given an array containing n distinct numbers taken from 0, 1, 2, ..., n, find the one that is missing from the array. For example, Given nums = [0, 1, 3] return 2. (Of course, you can do this by math.)
-```
-int missingNumber(vector<int>& nums) {
-    int ret = 0;
-    for(int i = 0; i < nums.size(); ++i) {
-        ret ^= i;
-        ret ^= nums[i];
-    }
-    return ret^=nums.size();
-}
-```
-| tricks       
-Keep as many 1-bits as possible
-
-Find the largest power of 2 (most significant bit in binary form), which is less than or equal to the given number N.
-
-long largest_power(long N) {
-    //changing all right side bits to 1.
-    N = N | (N>>1);
-    N = N | (N>>2);
-    N = N | (N>>4);
-    N = N | (N>>8);
-    N = N | (N>>16);
-    return (N+1)>>1;
-}
-Reverse Bits
-
-Reverse bits of a given 32 bits unsigned integer.
-
-Solution
-
-uint32_t reverseBits(uint32_t n) {
-    unsigned int mask = 1<<31, res = 0;
-    for(int i = 0; i < 32; ++i) {
-        if(n & 1) res |= mask;
-        mask >>= 1;
-        n >>= 1;
-    }
-    return res;
-}
-uint32_t reverseBits(uint32_t n) {
-	uint32_t mask = 1, ret = 0;
-	for(int i = 0; i < 32; ++i){
-		ret <<= 1;
-		if(mask & n) ret |= 1;
-		mask <<= 1;
-	}
-	return ret;
-}
 & tricks
+select certain bits: & with bitMask: reverseBit, majorityElement(| the majority bit),
+**268. Missing Number**      
+_input_: an array containing n distinct numbers taken from 0, 1, 2, ..., n      
+_output_: the missing number        
+**method 1**: O(n) time and O(1) space xor result of [0, n] with every number in array      
+**method 2**: O(n) time and O(1) space: sum of [0, n] - every number in array        
+**method 3**: if the array is sorted, use binary search O(log n) time and O(1) space               
 
-Just selecting certain bits
+### 136. Single Number      
+_input_: an array of number with one appears once, the others appear two times     
+_output_: the number appears once       
+**method 1**: O(n) time and O(n) space use hashMap to count each value and find the one with 1 count      
+code: for (Map.Entry<Integer, Integer> entry : map.entrySet()) ,entry.getValue(), entry.getKey()      
+**method 2**: O(n) time and O(n) space: use HashSet to push and remove the repeat and remains the only one left              
+**method 3**: O(n) time and O(1) Spcce: use Xor operation for all number to clear the repeated number        
+**method 4**: O(n) time and O(1) Spcce: for each bit, accumulate setbut for all numbers        
+```
+int result = 0;
+for i = 1 up to 32
+    int sum = 0;
+    for (int num: nums) {
+        if (((num >> i) & 1) == 1) {
+             sum++;
+             sum %= k;
+        if (sum != 0)   result |= sum << i;
+return result;
+```              
 
-Reversing the bits in integer
-
-x = ((x & 0xaaaaaaaa) >> 1) | ((x & 0x55555555) << 1);
-x = ((x & 0xcccccccc) >> 2) | ((x & 0x33333333) << 2);
-x = ((x & 0xf0f0f0f0) >> 4) | ((x & 0x0f0f0f0f) << 4);
-x = ((x & 0xff00ff00) >> 8) | ((x & 0x00ff00ff) << 8);
-x = ((x & 0xffff0000) >> 16) | ((x & 0x0000ffff) << 16);
-Bitwise AND of Numbers Range
-
-Given a range [m, n] where 0 <= m <= n <= 2147483647, return the bitwise AND of all numbers in this range, inclusive. For example, given the range [5, 7], you should return 4.
-
-Solution
-
-int rangeBitwiseAnd(int m, int n) {
-    int a = 0;
-    while(m != n) {
-        m >>= 1;
-        n >>= 1;
-        a++;
-    }
-    return m<<a; 
-}
-
-Application
-
-
-Majority Element
-
-Given an array of size n, find the majority element. The majority element is the element that appears more than ⌊ n/2 ⌋ times. (bit-counting as a usual way, but here we actually also can adopt sorting and Moore Voting Algorithm)
-
-Solution
-
-int majorityElement(vector<int>& nums) {
-    int len = sizeof(int)*8, size = nums.size();
-    int count = 0, mask = 1, ret = 0;
-    for(int i = 0; i < len; ++i) {
-        count = 0;
-        for(int j = 0; j < size; ++j)
-            if(mask & nums[j]) count++;
-        if(count > size/2) ret |= mask;
-        mask <<= 1;
-    }
-    return ret;
-}
-Single Number III
-
-Given an array of integers, every element appears three times except for one. Find that single one. (Still this type can be solved by bit-counting easily.) But we are going to solve it by digital logic design
-
-Solution
-
-//inspired by logical circuit design and boolean algebra;
-//counter - unit of 3;
-//current   incoming  next
-//a b            c    a b
-//0 0            0    0 0
-//0 1            0    0 1
-//1 0            0    1 0
-//0 0            1    0 1
-//0 1            1    1 0
-//1 0            1    0 0
-//a = a&~b&~c + ~a&b&c;
-//b = ~a&b&~c + ~a&~b&c;
+### 137. Single Number II     
+_input_: an array of number with one appears once, the others appear 3 times     
+_output_: the number appears once     
+**method 1**: O(n) time and O(n) space use hashMap to count each value and find the one with 1 count      
+code: for (Map.Entry<Integer, Integer> entry : map.entrySet()) ,entry.getValue(), entry.getKey()      
+**method 2**: O(n) time and O(1) Spcce: for each bit, accumulate setbut for all numbers        
+**method 3**: 
+ones = 0, twos = 0
+ones = ones ^ num[i] & ~twos //first time, store that number in ones and twos is 0              
+twos = twos ^ num[i] & ~ones //second time, clear that number in ones         
+third time clear that number in both ones and twos           
+```
+int ones = 0, twos = 0, threes = 0;
+for(int i = 0; i < nums.length; i++)
+    ones = (ones ^ nums[i]) & ~twos;
+    twos = (twos ^ nums[i]) & ~ones;//threes = (threes ^ nums[i]) & ~ones & ~twos;
+return ones;
+```    
+**method 4**: inspired by logical circuit design and boolean algebra; counter - unit of 3;
+```
+current   incoming  next
+a b            c    a b
+0 0            0    0 0
+0 1            0    0 1
+1 0            0    1 0
+0 0            1    0 1
+0 1            1    1 0
+1 0            1    0 0
+a = a&~b&~c + ~a&b&c;
+b = ~a&b&~c + ~a&~b&c;
 //return a|b since the single number can appear once or twice;
-int singleNumber(vector<int>& nums) {
-    int t = 0, a = 0, b = 0;
-    for(int i = 0; i < nums.size(); ++i) {
-        t = (a&~b&~nums[i]) | (~a&b&nums[i]);
-        b = (~a&b&~nums[i]) | (~a&~b&nums[i]);
-        a = t;
-    }
-    return a | b;
-}
-;
+
+int t = 0, a = 0, b = 0;
+for(int num: nums) {
+    t = (a&~b&~num) | (~a&b&num);
+    b = (~a&b&~num) | (~a&~b&num);
+    a = t;
+return a | b;
+```
+
+### 260. Single Number III      
+_input_: an array of number with two elements appear only once and all the other elements appear exactly twice           
+_output_: the two numbers that appear once 
+**method 1**: O(n) time and O(n) space use hashMap to count each value and find the numbers with 1 count      
+code: for (Map.Entry<Integer, Integer> entry : map.entrySet()) ,entry.getValue(), entry.getKey()      
+**method 2**: O(n) time and O(1) space: extract the xor of the two single numbers, get the lowest different set bit and group numbers into two groups (that bit is set or not), do xor opeartion and get those two single numbers          
+
 Maximum Product of Word Lengths
 
 Given a string array words, find the maximum value of length(word[i]) * length(word[j]) where the two words do not share common letters. You may assume that each word will contain only lower case letters. If no such two words exist, return 0.
