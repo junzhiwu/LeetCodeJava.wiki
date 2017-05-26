@@ -46,14 +46,13 @@ total Hamming distance: count that m numbers with ith bit set, result += m * (ar
 
 
 ### Arithmetic Operations        
-**Sum**        
 ### 371. Sum of Two Integers
 _input_: two integers a and b,        
 _output_:sum of a and b, you are not allowed to use the operator + and -.         
 **method 1**: sum =  a ^ b, carry: a & b    
 return b = 0?  a : sum((a ^ b), (a & b) << 1)       
 
-**Multiplication**          
+**Multiplication of Two Integers**          
 _input_: two integers a and b,      
 _output_:product of a and b, you are not allowed to use the operator + and -,* and /        
 **method 1**: calculate sum(a, result) b times       
@@ -65,9 +64,9 @@ result = 0, result = sum(a, result) repeat b times: O(2^n) time
        a <<= 1
        b >>>= 1 
 ```
-**Subtract**         
+**Subtract of Two Integers**         
 
-**Division**        
+**Division of Two Integers**        
 
 **Power**         
 **Calculate power of n base on x**      
@@ -205,7 +204,7 @@ given i ∈[0, 31], suppose that [count] numbers have ith bit set, and (len - [c
 _input_: a String s         
 _output_: all the 10-letter-long sequences (substrings) that occur more than once in a DNA molecule.
 Example: s = "AAAAACCCCCAAAAACCCCCCAAAAAGGGTTT" => ["AAAAACCCCC", "CCCCCAAAAA"]     
-**analysis**: the subsequence only contains 4 characters, we can map it into 4 bits, hash the 10char-subsequence as the 40-bits sections.
+**analysis**: the subsequence only contains 4 characters, we can map it into 4 bits, hash the 10char-subsequence as the 40-bits sections.          
 **method 1**: use two sets and a charMap 
 set sequences is used to check repeated sequence       
 set repeated sequences is used to avoid adding same section into result (repeat more than 2 times)     
@@ -222,9 +221,29 @@ for (int i = 0; i <= s.length() - 10; i++)
         result.add(s.substring(i, i + 10));
 return result;
 ```      
+**method 2**: use hash     
+```
+int len = s.length(), hashKey = 0;
+List<String> result = new LinkedList<String>();
+if (len < 10)  return result;
+char[] keyMap = new char[1<<21];
+for (int i = 0; i < 9; i++) 
+    hashKey = (hashKey << 2) | (s.charAt(i) - 'A' + 1) % 5;
+for (int i = 9; i < len; i++) 
+    hashKey = (hashKey << 2 | (s.charAt(i) - 'A' + 1) % 5) & 0xfffff;
+    if (keyMap[hashKey]++ == 1) //only add to result once
+        result.add(s.substring(i - 9, i + 1));
+return result;      
+```      
+But the above solution can be invalid when repeated sequence appears too many times        
+**method 3**: use two sets: hashSet<String> sequences and repeatSequences        
+```
+for (int i = 0; i <= s.length() - 10; i++) 
+     String sequence = s.substring(i, i + 10);
+     if (!sequences.add(sequence) && repeatSequences.add(sequence)) 
+         result.add(sequence);
+```
 
-But the above solution can be invalid when repeated sequence appears too many times
-**method 2**: use hashMap<Integer, Integer> map to replace char[] keyMap[1<<21]here.
 
 ### 338. Counting Bits     
 _input_: a non-negative integer number num     
@@ -238,7 +257,7 @@ res[i + b] = res[i] + 1. b = 2 ^ m > x
 ### Find the largest Power of 2 for number n      
 changing all right bits to 1: N |= (N >> 1), N |= (N >> 2) ... N |= (N >> 16), return (N + 1) >> 1;
 
-### 190 Reverse Bits       
+### 190. Reverse Bits       
 _input_: 32 bits unsigned integer.       
 _output_: return the number with reversed bit     
 e.g.:  00000010100101000001111010011100 -> 00111001011110000010100101000000       
