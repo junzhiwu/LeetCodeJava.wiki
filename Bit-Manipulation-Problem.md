@@ -57,7 +57,7 @@ _input_: two integers a and b,
 _output_:product of a and b, you are not allowed to use the operator + and -,* and /        
 **method 1**: calculate sum(a, result) b times       
 result = 0, result = sum(a, result) repeat b times: O(2^n) time       
-**method 2**: for each set bit (ith bit) in b, calculate sum(result, a << i)      
+**method 2**: shift and add: for each set bit (ith bit) in b, calculate sum(result, a << i)      
 ```
  while (b != 0) 
        if ((b & 1) != 0) result = sum(result,a);
@@ -67,7 +67,12 @@ result = 0, result = sum(a, result) repeat b times: O(2^n) time
 **Subtract of Two Integers**         
 
 **Division of Two Integers**        
-
+_input_: two integers a and b,      
+_output_:a / b         
+**method 1**: subtract b from a until what remains is less than a, number of quotient is a . b           
+worst case: a = 2 ^ 31, b = 1, 2 ^ 31 - 1 time                  
+**method 2**: calculate the largest k that subtract 2^k*y <=x subtract 2^k*y from x, add 2^k*y to quotient      
+find k in decreasing order, x gradualy decrease, k 
 **Power**         
 **Calculate power of n base on x**      
 case: n >= 0 and n < 0      
