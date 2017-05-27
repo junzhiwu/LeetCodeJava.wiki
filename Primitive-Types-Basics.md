@@ -1,14 +1,17 @@
 ### Concepts       
 type: a classification of data with a specific scope of value and performed operations               
 width of type: the number of bits of storage a corresponding variable takes in memory        
+Under Java, the ranges of the integer types do not depend on the machine on which Java code is running.     
+##L/l: Long integer number, 0x/0X##: Hexadecimal numbers, 0##: Octal numbers, 0b/0B##:binary number (>= Java SE7)       
+Starting with Java SE 7, you can add underscores to number literals, such as 1_000_000 (or 0b1111_0100_0010) to denote one million. The underscores are for human eyes only. The Java compiler simply removes them.      
 ```
 type       size             range                   signedness     properties     operators    
-byte	  1 byte        −2^7 to 2^8 - 1
-short	  2 bytes       −2^15 to 2^16 - 1
-int	  4 bytes       −2^31 to 2^32 - 1
-long	  8 bytes	−2^63 to 2^64 - 1
-float     4 bytes       -3.4e−038 to 3.4e+038
-double    8 bytes       -1.7e−308 to 1.7e+308
+byte	  1 byte        −2^7 to 2^7 - 1
+short	  2 bytes       −2^15 to 2^15 - 1
+int	  4 bytes       −2^31 to 2^31 - 1
+long	  8 bytes	−2^63 to 2^63 - 1
+float     4 bytes       -3.4e−038 to 3.4e+038 
+double    8 bytes       -1.7e−308 to 1.7e+308       Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY
 char      2 bytes       ‘u0000’(0) to ‘uffff’(65,535)              char stores Unicode character sets
 boolean   4 bytes        true or false        
 ```
