@@ -51,5 +51,14 @@ method 1: O(nlgn) time and O(1) space
 将终点排序，从第二个开始，每次遇到有重叠的区域更新终点（可射区域的最大值）为两区域最小的终点, 如果遇到没有重叠的区域，需要增加一支箭, 同时更新终点为新的区域的终点         
 将起点排序，从倒数第二个开始，每次遇到有重叠的区域更新起点（可射区域的最小起点值）为两区域最大的起点，如果遇到没有重叠的区域，需要增加一支箭, 同时更新起点为新的区域的起点       
 
+### 253. Meeting Rooms II      
+_input_:  an array of array [si, ei] start and end time of meetings                  
+_output_: the minimum number of conference rooms required.                          
+_corner case:_ null input or len == 0 —> return 0               
+_assumption and constraint_: si <= ei         
+_essence_: count the intersections of the intervals and the maximum number of intervals in different intersections                  
+**method 1**: check if all two array that ej > si or sj < ei, if not return false O(n^2) time and O(1) space                
+
+
 
 
