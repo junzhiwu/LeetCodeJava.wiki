@@ -125,4 +125,16 @@ into the memory at once?
 i If only nums2 cannot fit in memory, put all elements of nums1 into a HashMap, read chunks of array that fit into the memory, and record the intersections.   
 ii If both nums1 and nums2 are so huge that neither fit into the memory, sort them individually (external sort),
  read (let's say) 2G of each into memory using the 2 pointer technique, then read 2G more from the array that has been exhausted. Repeat this until no more data to read from disk.external sorting: http://faculty.simpson.edu/lydia.sinapova/www/cmsc250/LN250_Weiss/L17-ExternalSortEX2.htm         
-iii using Map-Reduce paradigm.
+iii using Map-Reduce paradigm.          
+
+### 252. Meeting Rooms       
+_input_:  an array of array [si, ei] start and end time of meetings                  
+_output_: wether a person can attend all meetings              
+_corner case:_ null input or len <= 1 —> return true               
+_assumption and constraint_: si <= ei         
+_essence_: check whether any of two arrays are intersected          
+**method 1**: check if all two array that ej > si or sj < ei, if not return false O(n^2) time and O(1) space                
+**method 2**: sort the intervals array using start time, check each two consecutive intervals has intersection     
+later interval.start < previous.end: O(nlogn)time and O(1) space       
+**method 3**: sort the start and end time respectively, than iterate two array at the same time       
+startTime[i] < endTime[i - 1] return false: O(nlogn) time and O(n) space          
