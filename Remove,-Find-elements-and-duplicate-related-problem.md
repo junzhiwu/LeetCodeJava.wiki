@@ -104,5 +104,25 @@ _corner case_: one array is null, return an empty array
 **method 3**: use two hashSets O(n) time and O(n) space      
 one is to get the unique number in one array, the other is to get the unique intersection          
 **method 4**: use one hashSet O(n) time and O(n) space      
-_Trick_: attention the duplicate in the longer array: met then remove
+_Trick_: attention the duplicate in the longer array: met a number in the set, add to result then remove in set        
  
+### 350 Intersection of Two Array II
+_input_:  two arrays         
+_output_: the intersection of these two array        
+_corner case:_  null input or len <= 1 —> return[]       
+_assumption and constraint_:        
+Each element in the result should appear as many times as it shows in both arrays.     
+The result can be in any order.       
+**method 1**: Merge Sort idea: sort two arrays, then use two pointers and list         
+O(nlogn) time and O(1) space        
+**method 2**: use one hash map count the number of each number and one list to store the intersection       
+O(n) time and O(n) space      
+> follow up         
+1 What if the given array is already sorted? How would you optimize your algorithm? first one             
+2 What if nums1's size is small compared to nums2's size? Which algorithm is better? second one       
+3 What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements  
+into the memory at once?          
+i If only nums2 cannot fit in memory, put all elements of nums1 into a HashMap, read chunks of array that fit into the memory, and record the intersections.   
+ii If both nums1 and nums2 are so huge that neither fit into the memory, sort them individually (external sort),
+ read (let's say) 2G of each into memory using the 2 pointer technique, then read 2G more from the array that has been exhausted. Repeat this until no more data to read from disk.external sorting: http://faculty.simpson.edu/lydia.sinapova/www/cmsc250/LN250_Weiss/L17-ExternalSortEX2.htm         
+iii using Map-Reduce paradigm.
