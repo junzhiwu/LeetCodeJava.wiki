@@ -20,5 +20,31 @@ _essence_: record the count of numbers that appear in both input arrays
 > What if the given array is already sorted? How would you optimize your algorithm?  1st method            
 What if nums1's size is small compared to nums2's size? Which algorithm is better?   2nd method         
 What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements into the memory at once?      
-If only nums2 cannot fit in memory, put all elements of nums1 into a HashMap, read chunks of the array that fit into the memory and record the intersections.
-If both nums1 and nums2 are so huge that neither fit into the memory, sort them individually (external sort), then read 2 elements from each array at a time in memory, record intersections.
+i If only nums2 cannot fit in memory, put all elements of nums1 into a HashMap, read chunks of the array that fit into the memory and record the intersections.   
+ii If both nums1 and nums2 are so huge that neither fit into the memory, sort them individually (external sort),
+ read (let's say) 2G of each into memory using the 2 pointer technique, then read 2G more from the array that has been exhausted. Repeat this until no more data to read from disk.external sorting: http://faculty.simpson.edu/lydia.sinapova/www/cmsc250/LN250_Weiss/L17-ExternalSortEX2.htm         
+iii using Map-Reduce paradigm.          
+
+### 252. Meeting Rooms       
+_input_:  an array of array [si, ei] start and end time of meetings                  
+_output_: wether a person can attend all meetings              
+_corner case:_ null input or len <= 1 —> return true               
+_assumption and constraint_: si <= ei         
+_essence_: check whether any of two arrays are intersected          
+**method 1**: check if all two array that ej > si or sj < ei, if not return false O(n^2) time and O(1) space                
+**method 2**: sort the intervals array using start time, check each two consecutive intervals has intersection     
+later interval.start < previous.end: O(nlogn)time and O(1) space       
+**method 3**: sort the start and end time respectively, than iterate two array at the same time       
+startTime[i] < endTime[i - 1] return false: O(nlogn) time and O(n) space        
+
+### 75 sort colors     
+_input_: an integer array with valus of three numbers 0, 1, 2      
+_output_: the sorted input       
+_assumptions_:  not suppose to use the library's sort function for this problem        
+**method 1**: count and sort, use three arrays to store values of 1, 2, 3 than merge O(n) time and O(n) space        
+**method 2**: use three-pointers to iterate the array and swap 0 and 2 in one pass O(n) time and O(1) space        
+**method 3**: label the end index of three colors and update the next value       
+when met num = 0: r:1, w:2, b:0   => nums[b++] = 2; nums[w++] = 1; nums[r++] = 0;
+when met num = 1: r:1, w:2, b:1   => nums[b++] = 2; nums[w++] = 1;
+when met num = 2: r:1, w:2, b:2   => b++ //nums[b++] = 2, nums[b] = 2 already      
+
