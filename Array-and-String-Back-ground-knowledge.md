@@ -84,7 +84,7 @@ ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
             public int compare(int[] a1, int[] a2) {      
                 Integer.compare(a1[0], a2[0])   
              }});**       
-
+- **Arrays.sort(arrays, (a, b) -> a.length() - b.length());**
 - **Arrays.toString(A)**
     - (System.out.print(Arrays.toString(arr)))
     -  return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
