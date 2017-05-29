@@ -6,5 +6,5 @@ dummy node + half the input (find the middle node of the linked list) + merge tw
 **method 2**: quick sort + merge sort, O(nlogn)-O(n^2) time               
 select a pivot, divide the list into 3 lists (<=> pivot), then merge(merge(sort(small), sort(equal)), sort(large))   
 **method 3**: quick sort       
-each time find a pivot, 
+each time find a pivot, divide the list into 2 lists, smaller (<= > pivot), then merge(sort(begin, equalbegin), sort(equalTail, end))
 ### 147. Insertion Sort List
