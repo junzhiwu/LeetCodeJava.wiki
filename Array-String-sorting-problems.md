@@ -58,9 +58,19 @@ _assumptions_: reorder it in-place
 _follow up_:sort input such that nums[0] < nums[1] > nums[2] < nums[3], i.e. no consecutive number is equal      
 ⏬
 324. Wiggle Sort II        
-_assumptions_: all input has valid answer.       
-_follow up_: Can you do it in O(n) time and/or in-place with O(1) extra space?
-
+_assumptions_: all input has valid answer.      
+**distinct change**: avoid equal consecutive numbers  
+**method 1**: sort the array, arrange numbers in min-max-min-max...        
+WA: contra example: 1,1,2,2,3,3 => 1,3,1,3,2,2       
+**method 2**: sort the array, arrange numbers from two halves(l1,l2...ln r1,r2,...rn) -> (l1, r1, l2,r2,...)        
+WA: contra example: 1,2,2,3 => 1,2,2,3         
+**method 3**: sort the array, arrange numbers from two halves(l1,l2...ln r1,r2,...rn) -> (ln, rn, ln-1, rn-1, ...)         
+O(nlogn) time and O(1) space        
+_follow up_: Can you do it in O(n) time and/or in-place with O(1) extra space?     
+improve: we donnot need to sort the entire array, we just need to sort that left half < right half      
+use **even** partition operation in quick sort: get kth largest element in an array       
+get the median(s) and make them in the middle     
+amortised O(n) time  and O(1) space      
 
 
 
