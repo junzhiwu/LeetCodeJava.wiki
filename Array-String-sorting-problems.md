@@ -46,5 +46,22 @@ _assumptions_:  not suppose to use the library's sort function for this problem
 **method 3**: label the end index of three colors and update the next value       
 when met num = 0: r:1, w:2, b:0   => nums[b++] = 2; nums[w++] = 1; nums[r++] = 0;
 when met num = 1: r:1, w:2, b:1   => nums[b++] = 2; nums[w++] = 1;
-when met num = 2: r:1, w:2, b:2   => b++ //nums[b++] = 2, nums[b] = 2 already      
+when met num = 2: r:1, w:2, b:2   => b++ //nums[b++] = 2, nums[b] = 2 already        
+
+### 280. Wiggle Sort     
+_input_: an unsorted integer array       
+_output_: sort input such that nums[0] <= nums[1] >= nums[2] <= nums[3]....       
+_assumptions_: reorder it in-place         
+**method 1**: sort the array then exchange odd indexed number with its consecutive next number O(nlogn) time             
+**method 2**: iterate the array, if even indexed number is greater than previous number or odd indexed number is smaller than previous number, swap the current number with its previous number         
+**method 3**: boolean expression: if (i & 1 == 0) == (nums[i] > nums[i - 1]) is true, swap the items       
+_follow up_:sort input such that nums[0] < nums[1] > nums[2] < nums[3], i.e. no consecutive number is equal      
+⏬
+324. Wiggle Sort II        
+_assumptions_: all input has valid answer.       
+_follow up_: Can you do it in O(n) time and/or in-place with O(1) extra space?
+
+
+
+
 
