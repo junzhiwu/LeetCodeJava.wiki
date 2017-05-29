@@ -67,9 +67,9 @@ WA: contra example: 1,2,2,3 => 1,2,2,3
 **method 3**: sort the array, arrange numbers from two halves(l1,l2...ln r1,r2,...rn) -> (ln, rn, ln-1, rn-1, ...)         
 O(nlogn) time and O(1) space        
 _follow up_: Can you do it in O(n) time and/or in-place with O(1) extra space?     
-improve: we donnot need to sort the entire array, we just need to sort that left half < right half      
-use **even** partition operation in quick sort: get kth largest element in an array       
-get the median(s) and make them in the middle     
+**improve**: we donnot need to sort the entire array, we just need to sort that left half < right half      
+1 use **even** partition operation in quick sort: get kth largest element in an array       
+2 get the median(s) and make them in the middle     
 amortised O(n) time  and O(1) space      
 
 
