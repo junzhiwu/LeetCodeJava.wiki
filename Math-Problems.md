@@ -1,0 +1,31 @@
+### LeetCode 223 Rectangle Area          
+_input_: coordinates of bottom left corner(A, B)/(C, D) and top right corner(E, F)/(G, H) of two rectangles          
+_output_: the total area covered by two rectilinear rectangles in a 2D plane.              
+_assumption and constraints_: total area is never beyond the maximum possible value of int.         
+_corner case_: the difference between two coordinate may be beyond the maximum        
+_essence_: get the overlapped area    
+**method 1**: check if two rectangles are intersected if so, calculate the overlap area        
+areaNoOverlap = (D - B)*(C - A) + (H - F) * (G - E)       
+if intersected (A <= G and C >= E) AND (B <= H and D >= F)
+areaOverlap = (min(C, G) - max(A, E)) * (min(D, H) - max(B, F))     
+**method 2**: no check, calculate the potential overlap area      
+overLap: left = max(A, E), right = max(left, min(C, E)) (if right = left, no intersection)        
+         bottom = max(B, H), top = max(bottom, min(D, F)) (if bottom = top, no intersection)         
+
+### 492. Construct the Rectangle       
+_input_:  a specific rectangular web page’s area          
+_output_: the length L and width W of the rectangular web page (array of size 2)                    
+_constraints_:            
+1. The area of the rectangular web page you designed must equal to the given target area. 
+2. The width W should not be larger than the length L, which means L >= W.
+3. The difference between length L and width W should be as small as possible.
+
+_assumption_ : 
+1. The given area won't exceed 10,000,000 and is a positive integer
+2. The web page's width and length you designed must be positive integers.
+
+_essence_: find two closest factors l and w whose product is the input area, l > w     
+**method 1**: w < sqrt(area), iterate w from 1 to sqrt(area), update l and w  O(log n) time and O(1) space        
+l = area / w, if l * w = area and l - w < minDiff (intial value is area)              
+**method 2**: w decrease from (int) sqrt(area) until l = area / w satisfies that l * w = area           
+
