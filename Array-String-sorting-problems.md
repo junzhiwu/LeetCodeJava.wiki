@@ -57,7 +57,7 @@ _assumptions_: reorder it in-place
 **method 3**: boolean expression: if (i & 1 == 0) == (nums[i] > nums[i - 1]) is true, swap the items       
 _follow up_:sort input such that nums[0] < nums[1] > nums[2] < nums[3], i.e. no consecutive number is equal      
 ⏬
-324. Wiggle Sort II        
+324. [Wiggle Sort II](https://discuss.leetcode.com/topic/71990/summary-of-the-various-solutions-to-wiggle-sort-for-your-reference)       
 _assumptions_: all input has valid answer.      
 **distinct change**: avoid equal consecutive numbers  
 **method 1**: sort the array, arrange numbers in min-max-min-max...        
@@ -68,10 +68,34 @@ WA: contra example: 1,2,2,3 => 1,2,2,3
 O(nlogn) time and O(1) space        
 _follow up_: Can you do it in O(n) time and/or in-place with O(1) extra space?     
 **improve**: we donnot need to sort the entire array, we just need to sort that left half < right half      
-1 use **even** partition operation in quick sort: get kth largest element in an array       
-2 get the median(s) and make them in the middle     
-amortised O(n) time  and O(1) space      
+step1. get the median and use three-way partitioning to partition the result into 3 parts, > = < medians        
+step2. rearrange numbers > median into 1, 3, 5, 7... and rewrite numbers < median into 0, 2, 4, 6...,
+> same as       
+(1) elements smaller than the 'median' are put into the last even slots       
+(2) elements larger than the 'median' are put into the first odd slots         
+(3) the medians are put into the remaining slots.         
+```
+Index :       0    1    2    3    4    5    6    7    8  
+Small half:   M        S(M)      S(M)      S(M)      S(M) 
+Large half:       L(M)      L(M)      L(M)      L(M)
+Index :       0    1    2    3    4    5    6    7    8     9
+Small half:   M        S(M)      S(M)      S(M)      S(M)
+Large half:       L(M)      L(M)      L(M)      L(M)      L(M）
+index in partitioned array -> (1 + 2 * index) % (n | 1) 
+n | 1 is the closest odd integer >= n
+```
+amortized O(n) time  and O(1) space      
 
+### 215. Kth Largest Element in an Array      
+_input_: an unsorted integer array       
+_output_: get the kth largest number         
+**method 1**: selection sort O(kn)time            
+repeat k times: each time find the largest one in the remaining array of size len - i, swap it with the ith item             
+**method 2**: sort the array and return the last but kth number O(n logn) time        
+**method 3**: build maxHeap for the input array, extract max for k times        
+**method 4**: use priority queue pq, put all numbers into pq, pop out len - k numbers and return the peeked one     
+**method 5**: use partition in quick select until the size > pivot = k - 1, return the pivot        
+select pivot improved: swap mid/random item with last before using the last item as pivot to make it random      
 
 
 
