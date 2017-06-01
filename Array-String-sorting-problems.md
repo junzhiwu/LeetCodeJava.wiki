@@ -1,3 +1,10 @@
+- [One Dimentional Array Sorting Problems](#h1)
+- [Two Dimentional Array Sorting Problems](#h2)
+
+
+<a name="h1" />        
+
+## One Dimentional Array Sorting Problems         
 ### P349 Intersection of Two Arrays    
 _input_: two integer arrays     
 _output_: the intersection array of input       
@@ -146,5 +153,31 @@ return IntStream.of(nums)
        .reduce((acc, str) ->  "0".equals(acc) ? "0" : acc + str).orElse("0");
 ```            
 
-## 2d array sorting problems        
-###  296. Best Meeting Point
+<a name="h2" />        
+
+## Two Dimentional Array Sorting Problems              
+###  296. Best Meeting Point        
+_input_: a 2D grid of values 0 or 1, where each 1 marks the home of someone in the group.        
+_output_: get minimal total travel distance to the meet point              
+_assumption_: The distance is calculated using Manhattan Distance: dis(p1, p2) = |p2.x - p1.x| + |p2.y - p1.y|.         
+essence: find the median position for both row and column dimension                
+**method 1**: distance = sum (xpos - xmedian position) +  sum (ypos - ymedian position)            
+record the rows with 1 and columns with 1 in two lists,          
+find the median of the two lists (find kth largest + quick select) and calculate the total travel distance                   
+**method 2**: no need to calculate the median position                  
+distance = pos - medianpos => total Distance = rightPos - med + med - leftPos = rightPos - leftPos           
+implemention1: O(mn) + O(nlogn) time to sort the list of col, O(min(m,n)) space       
+record the rows with 1 and columns with 1 in row/col (one pass), return minDistance(row) + minDistance(col)          
+implemention2: O(mn) time (no need to sort the list, use two pass to record both row and col in order)        
+record the rows with 1 in rows, record the columns with 1 in col, return minDistance(row) + minDistance(col)                     
+minDistance(list): sort the list,from the two ends calculate total += list[j--] - list[i++]          
+**method 3**: from two ends, accumulate the distance to middle distance = sum (sum(left)) +  sum (sum(right))                  
+bucket-sort: count the number of rows/columns in rowCount[n] and colCount[m]          
+for both arrays, use two ends to accumluate the left/right distance for the smaller one        
+```
+i = 0, j = len - 1, left = count[i], right = count[j]
+if left < right   total += left, left += count[++i]
+else (right >= left) total += right, right += count[--j]       
+```         
+              
+
