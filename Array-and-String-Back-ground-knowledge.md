@@ -79,13 +79,17 @@ ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
     - store x in every cell of array A, provided the type of array A is defined so that it is allowed to store the value x
 - **Arrays.sort(A)**
     - sort the array based on a natural ordering of its elements, which must be comparable
-- **Arrays.sort(array, Collections.reverseOrder());**     
 - **Arrays.sort(array, new Comparator<int[]>(){       
             public int compare(int[] a1, int[] a2) {      
                 Integer.compare(a1[0], a2[0])   
              }});**       
-- **Arrays.sort(arrays, (a, b) -> a.length() - b.length());**
-- **Arrays.toString(A)**
+- **Arrays.sort(arrays, (a, b) -> a.length() - b.length());**         
+- **Collections.sort(list,new Comparator<String>(){            
+            public int compare(String s1,String s2){           
+                // Write your logic here.          
+            }});**             
+- **Using Java 8(lambda expression): list.sort((s1, s2) -> s1.age - s2.age);**           
+- **Arrays.toString(A)**          
     - (System.out.print(Arrays.toString(arr)))
     -  return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
 - **String.valueOf(A[i])**: the string representation of element A[i]
