@@ -42,7 +42,7 @@ _input_: an integer array with valus of three numbers 0, 1, 2
 _output_: the sorted input       
 _assumptions_:  not suppose to use the library's sort function for this problem        
 **method 1**: count and sort, use three arrays to store values of 1, 2, 3 than merge O(n) time and O(n) space        
-**method 2**: use three-pointers to iterate the array and swap 0 and 2 in one pass O(n) time and O(1) space        
+**method 2**: bucket sort: use 3 pointers to iterate the array and swap 0 and 2  O(n) time and O(1) space        
 **method 3**: label the end index of three colors and update the next value       
 when met num = 0: r:1, w:2, b:0   => nums[b++] = 2; nums[w++] = 1; nums[r++] = 0;
 when met num = 1: r:1, w:2, b:1   => nums[b++] = 2; nums[w++] = 1;
@@ -57,7 +57,7 @@ _assumptions_: reorder it in-place
 **method 3**: boolean expression: if (i & 1 == 0) == (nums[i] > nums[i - 1]) is true, swap the items       
 _follow up_:sort input such that nums[0] < nums[1] > nums[2] < nums[3], i.e. no consecutive number is equal      
 ⏬
-324. [Wiggle Sort II](https://discuss.leetcode.com/topic/71990/summary-of-the-various-solutions-to-wiggle-sort-for-your-reference)       
+324. [Wiggle Sort II](https://discuss.leetcode.com/topic/71990/summary-of-the-various-solutions-to-wiggle-sort-for-your-reference) (quick select)             
 _assumptions_: all input has valid answer.      
 **distinct change**: avoid equal consecutive numbers  
 **method 1**: sort the array, arrange numbers in min-max-min-max...        
@@ -86,7 +86,7 @@ n | 1 is the closest odd integer >= n
 ```
 amortized O(n) time  and O(1) space      
 
-### 215. Kth Largest Element in an Array      
+### 215. Kth Largest Element in an Array (selection, heap, quick)     
 _input_: an unsorted integer array       
 _output_: get the kth largest number         
 **method 1**: selection sort O(kn)time            
@@ -97,5 +97,54 @@ repeat k times: each time find the largest one in the remaining array of size le
 **method 5**: use partition in quick select until the size > pivot = k - 1, return the pivot        
 select pivot improved: swap mid/random item with last before using the last item as pivot to make it random      
 
+### 274. H-Index (bucket sort)         
+_input_: an unsorted integer array of citations                           
+_output_: compute the researcher's h-index             
+**definition**: h of all papers have >= h citations each, and the other N − h papers have < h citations each      
+_corner case_ : if the input is null or empty return 0         
+**method 1**: sort the array and iterate from left to find the first citation[i] >= (len - i), return len - i      
+**method 2**: bucket sort using hashmap/array O(n) time and O(n) space     
+count papers for citation of 0 - len - 1 and citation >= len,    
+accumulate paper for citation <= i from high to low citation and if found accumulation > i return i       
 
+### 164. Maximum Gap         
+_input_ : a unsorted integer array 
+_output_ : the maximum difference between the successive elements in its sorted form.
+**method 1** use definition: sort the array and find the max consecutive absolute difference        
+O(nlogn) time and O(1) space    
+**method 2**: bucket sort         
+find the max and min of the array, get the average bucket size: (max - min)/len - 1,        
+new array bucketMin and bucketMax, iterate the numbers and update min and max for each bucket the number in      
+iterate the range min-bucketMin[0],bucketMax[0]-bucketMin[1],...bucketMax[len - 2]-max, update the maxGap               
+**method 3**: radix sort with radix of 2  O(n) time and O(n) space           
+**method 4**: radix sort with radix of 10 O(n) time and O(n) space        
+1 find the maximum value in nums array as the threshold to end while loop.
+2 (nums[i] / powerOfTen) % 10 is used to get the digit, for each digit, its value serves as the index to
+access the count array, which stores the index to access the numbers after sorting in sorted array.
+3 calculate the maximum gap from the sorted array       
+**method 5**: radix sort using treeMap to save list of numbers in a bucket (corresponds to a key value)        
 
+### 179. Largest Number        
+_input_ : a unsorted integer array 
+_output_ :  the largest number formed by the numbers in the array        
+essence: sort the array using the order of string form or each number (a, b) -> (a + b)         
+corner case: all numbers are 0        
+**method 1**: transfer all numbers into string format, sort them then append them as result, check corner case          
+sort method             
+1 sort String array using sort (array, new Comparator<String>(){public int compare(String a, String b)     
+2 sort String array using sort (array, (a, b) -> (b + a).compareTo(a + b)) reverse order               
+append method        
+1 use stringBuilder to append all numbers and return sb.toString()      
+2 use String.join("",array) instead of using stringBuilder          
+corner case       
+1 use stringBuilder/join: before appending or join check if the first number after sorting is 0, if so return "0"        
+2 use stringBuilder + bigInteger transformation before toString: return new BigInteger(sb.toString()).toString();           
+**method 2**: map + reduce                    
+```
+return IntStream.of(nums)
+       .mapToObj(String::valueOf).sorted((a, b) -> (b + a).compareTo(a + b))
+       .reduce((acc, str) ->  "0".equals(acc) ? "0" : acc + str).orElse("0");
+```            
+
+## 2d array sorting problems        
+###  296. Best Meeting Point
