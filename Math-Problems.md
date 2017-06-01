@@ -1,3 +1,17 @@
+### LeetCode 66 Plus One        
+_input_: a non-empty array of digits         
+_outpu_: plus one to the integer.         
+_assumption and constraints_:        
+The integer do not contain any leading zero, except the number 0 itself.         
+The digits are stored such that the most significant digit is at the head of the list.               
+_essence_: from the LSB to MSB, if digit < 9, plus 1 and return, if digit = 9, change it to 0 (repeat until MSB)         
+if not return, return new array of length + 1, with the MSB of 1
+**method 1: in java, new array has default value of 0, just set the first number in the new array as 1 and return            
+_follow up_: if the input is an ArrayList, we just plus the last digit by 1         
+iterate the list from right to left(2nd), if the current digit is 10, set it as 0, and add 1 to the previous digit           
+check the first digit, if it is 10 set it as 0 and add 1 to 0th position       
+return list      
+
 ### LeetCode 223 Rectangle Area          
 _input_: coordinates of bottom left corner(A, B)/(C, D) and top right corner(E, F)/(G, H) of two rectangles          
 _output_: the total area covered by two rectilinear rectangles in a 2D plane.              
