@@ -106,7 +106,9 @@ It supports location, substring, comparing operation.
 
 ### Java library   
 - **length**: String: s.length() (StringBuilder: s.length(), StringBuffer: s.length())     
-static utility methods:    
+static utility methods:     
+String1.compareTo(String2) < 0 if String1 is smaller than String 2 in lexicographical order     
+for integers, we use Integer1.compare(Integer2) 
    
 _**transform char array to String**_      
 String.valueOf(charArray)     
