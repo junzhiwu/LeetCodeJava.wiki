@@ -153,6 +153,38 @@ return IntStream.of(nums)
        .reduce((acc, str) ->  "0".equals(acc) ? "0" : acc + str).orElse("0");
 ```            
 
+### 524. Longest Word in Dictionary through Deleting           
+_input_:  a string and a string dictionary (list)                             
+_output_: the longest string in the dictionary that can be formed by deleting some characters of the given string                  
+_corner case:_ null input or null/empty dictionary, return input string or ""              
+_assumption and constraint_:         
+If there are more than one possible results, return the longest word with the smallest lexicographical order.          
+If there is no possible result, return the empty string.          
+_essence_:          
+1 check string as the order of longest-> shortest, if of same length, in lexicographical order          
+2 check if the input string can be formed, we cannot simply count the character, we need to keep the order          
+we can iterate two strings, if a character in dictWord is matched, we just check the next word until all characters of dictWord are iterated (match), or all characters of input string are iterated (not match)                     
+**method 1**: sort the dictionary then check whether the string can be formed in the input string         
+O(nklogn) n is the length of dictionary and k is the size of word s        
+use Collections.sort(d, new Comparator<String> {public int compare(String s1, String2) {}});          
+use lambda expression: Collections.sort(d, (a,b) -> a.length() != b.length() ? -Integer.compare(a.length(), b.length()) :  a.compareTo(b)); (use compare is better than just minus to avoid overflow)               
+**method 2**: no sort, check each word in dictionary, if it is candidate, then update if it's better             
+just check each word in the dictionary, only update the word if it satisfies:           
+1 all the characters of the dicWord are iterated and found in the same order in input String       
+2 the new word has longer size:  the dicWord.length() > current longestWord.lenght()        
+O(nk) n is the length of dictionary and k is the size of word s         
+or the new word is smaller: dicWord.length() = current longestWord.lenght() and dicWord.compareTo(longestWord) < 0          
+**method 3**: improve first check if the iterated dicWord is better, than check if it is a candidate               
+isBetter: dicWord.length() < s.length() && dicWord.length() > longest.length() || dicWord.compareTo(longest) < 0        
+isCandidate: all the characters of dicWord are in the s in the same order use indexOf() and startIndex     
+```
+startIndex = -1
+for (char c: dicWord.toCharArray()) 
+    startIndex = s.indexOf(c, start + 1)
+    if (startIndex) < 0 return false
+return true;
+```
+
 <a name="h2" />        
 
 ## Two Dimentional Array Sorting Problems              
