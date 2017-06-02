@@ -1,6 +1,4 @@
 ## Greedy Problem
-
-
 ### 121. Best Time to Buy and Sell Stock     
 input: integer array, each element is a price of each date     
 output: the maximum profit    
