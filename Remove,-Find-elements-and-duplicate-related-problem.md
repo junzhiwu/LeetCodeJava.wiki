@@ -56,30 +56,52 @@ depends on the input and requirement
 input: string or char array      
 requirement: can change the input? order needs to be remained? only care the satisfied or clear non-satisfied     
 
-### P80. Remove Duplicates from Sorted Array II   
+### P26. Remove Duplicates from Sorted Array          
 _input_: a sorted integer array  
-_output_: the length of array after removing duplicates (duplicates are allowed at most twice)
-_corner case_: the array is null (return 0) or the length <= 2 (return the length)     
+_output_: the length of array after removing duplicates 
+_corner case_: the array is null (return 0) or the length < 2 (return the length)
+_subproblems_:
+1 find duplicate，2 skip duplicate : check if duplicate (if not)          
+3 overwrite when duplicate run has ended: change value at pre position 4 move pre “pointer"            
+**method 1**. use two pointers (slow and faster) for iteration, one is in original array, one is for result：        
+condition 1. 从第2 (i = 1, a=1)个数开始如果nums[i] > (!=) nums[i-1] 则 nums[a++] = nums[i]  return a            
+condiiton 2. 从第2 (i = 1, a=0)个数开始如果nums[i] > (!=) nums[a] 则 nums[++a] = nums[i] return a+1           
+**method 2**: use one index, the condition check just use the num iterated (same as (i = 1, a=0))           
+for (int num: nums) if (nums[r] < num) nums[++r] = num           
+Follow up what if duplicates are allowed at most twice?          
+
+### P80. Remove Duplicates from Sorted Array II   
+_input_: a sorted integer array         
+_output_: the length of array after removing duplicates (duplicates are allowed at most twice)         
+_corner case_: the array is null (return 0) or the length <= 2 (return the length)           
+_subproblems_:        
+record the count of each number and compare it with 2, or from k th number,
+check the condition of rewrite: if num > nums[i-k]
+**method 1**: use hashmap<number, count), if the counter is less than 2, rewrite the position            
+O(n) time and O(m) space(m is the number of unique items) slow           
+**method 2**: use an array to record the count of each number O(n) time and O(range) space          
+**method 3**: use a variable count to record each number (using sorting condition) O(n) time and O(1) space        
+if met duplicate (use index pre to store the last number): if count > k skip, else overwritenums[++pre] = nums[i]          
+if met distinct number write to the array (nums[++pre] = nums[i]) and reset count = 1           
+after finishing the loop, return pre + 1          
+**method 4**: set condition on the max consecutive count: <= k consecutive number are equal: O(n) and O(1) time         
+4.1，把个数融入一个判断条件i < k or nums[i] > nums[i - k]          
+for (int num: nums) if (i < k or nums[i] > nums[i - k] ) nums[i++] = num;         
+4.2 从第k个数开始iterate，如果当前数比第pre -k 个数要大就overwrite nums[pre]
+int pre = k;             
+for (int i = k; i < len; i++) if (pre < k or nums[i] >(≠) nums[pre-k]) nums[pre++] = nums[i];         
+return pre    
 
 ### Remove vowels of string/char arrays      
 _input_: string/charArray       
 _output_: string     
 **method 1**: record and place in two passes O(n) time and O(n) space       
-record the non-vowels in a StringBuffer 
+record the non-vowels in a StringBuffer           
 **method 2**: rewrite the char array and return subarray O(n) time and O(1) space 
 iterate the char array, once found a vowel, swap with the next non-vowel char and return the sub array       
 **method 3**: two pointers O(n) time and O(1) space      
 use indices at two end to shrink the range of string, when met two vowels, exchange them    
 
-
-
-**method 1**: use count to restrain the duplicate number O(n) time  and O(1) space    
-if met duplicate (use index pre to store the last number) and count < 2, write to the array, update nums[++pre]   
-if met distinct number write to the array and reset count = 1      
-after finishing loop, return pre + 1    
-**method 2**: use the iterate number and index pre to constrain the duplicate number  O(n) time and O(1) space    
-if the pre < 2 or number >(≠) nums[pre - 2], write to the array, nums[pre++] 
-after finishing loop, return pre    
 
 ### P219. Contains Duplicate II
 _input_: int array and k      
