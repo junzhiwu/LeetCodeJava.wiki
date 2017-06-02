@@ -46,13 +46,13 @@ total Hamming distance: count that m numbers with ith bit set, result += m * (ar
 
 
 ### Arithmetic Operations        
-### 371. Sum of Two Integers
+**371. Sum of Two Integers**
 _input_: two integers a and b,        
 _output_:sum of a and b, you are not allowed to use the operator + and -.         
 **method 1**: sum =  a ^ b, carry: a & b    
 return b = 0?  a : sum((a ^ b), (a & b) << 1)       
 
-**Multiplication of Two Integers**          
+** Multiplication of Two Integers**          
 _input_: two integers a and b,      
 _output_:product of a and b, you are not allowed to use the operator + and -,* and /        
 **method 1**: calculate sum(a, result) b times       
@@ -65,14 +65,25 @@ result = 0, result = sum(a, result) repeat b times: O(2^n) time
        b >>>= 1 
 ```
 **Subtract of Two Integers**         
+_input_: two integers a and b,        
+_output_:subtract of a from b, you are not allowed to use the operator + and -.         
+**method 1**: getSubtract(a,b) = getSubtract(borrowed subtract, borrow <<1)         
+borrowed subtract = a ^ b ( 1-0 = 0-1 = 1, 1-1 = 0-0 =0)         
+borrow = ~a & b, only a = 0 & b = 1 需要借位          
+**method 1**: getSubtract(a,b) = getSum(a, -b) = getSum(a, getSum(~b, 1))                 
 
-**Division of Two Integers**        
+return b = 0?  a : sum((a ^ b), (a & b) << 1)       
+
+**29 Division of Two Integers**        
 _input_: two integers a and b,      
-_output_:a / b         
-**method 1**: subtract b from a until what remains is less than a, number of quotient is a . b           
+_output_: a / b         
+_corner case_: b == 0, a == negative infinity and b  = -1
+**method 1**: subtract b from a until what remains is less than a, number of quotient is a / b           
 worst case: a = 2 ^ 31, b = 1, 2 ^ 31 - 1 time                  
-**method 2**: calculate the largest k that subtract 2^k*y <=x subtract 2^k*y from x, add 2^k*y to quotient      
-find k in decreasing order, x gradualy decrease, k 
+**method 2**: calculate the largest k that subtract 2^k*y <=x subtract 2^k*y from x, add 2^k to quotient   
+then reversely/iteratively find division of x - 2 ^ k * y  and y, find k by increasing from 1         
+**method 3**: improve method 2 by find k in decreasing order (from 31 down)        
+
 **Power**         
 **Calculate power of n base on x**      
 case: n >= 0 and n < 0      
