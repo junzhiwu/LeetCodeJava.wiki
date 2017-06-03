@@ -6,12 +6,28 @@ The integer do not contain any leading zero, except the number 0 itself.
 The digits are stored such that the most significant digit is at the head of the list.               
 _essence_: from the LSB to MSB, if digit < 9, plus 1 and return, if digit = 9, change it to 0 (repeat until MSB)         
 if not return, return new array of length + 1, with the MSB of 1
-**method 1: in java, new array has default value of 0, just set the first number in the new array as 1 and return            
+**method 1**: in java, element has default value of 0, just set the first number in the new array as 1 and return            
 _follow up_: if the input is an ArrayList, we just plus the last digit by 1         
 iterate the list from right to left(2nd), if the current digit is 10, set it as 0, and add 1 to the previous digit           
 check the first digit, if it is 10 set it as 0 and add 1 to 0th position       
 return list      
 
+### LeetCode 204. Count Primes
+_input_: a non-negative number               
+_output_: the number of prime numbers less than n.        
+_essence_: check prime    
+**method 1**: check 1 - n-1 whether the number is prime: O(nlogn) time and O(1) space                
+for (i = 2 to sqrt(n)) if n % i == 0 return false, return true;         
+improve by removing the even number(false) except 2 (true)         
+**method 2**: for each prime, we eliminate all its multiples  O(n) time and O(n) space             
+use a boolean array notPrime, from 2 to n, if notPrime[i] is false, ++count and set all multiples of i to true           
+**method 3**: for each odd prime i, we decrease n / 2 by the count of all multiples i * i + even * i < n      
+improve method 2: O(n) time and O(1) space, O((n - 3) / 2) 
+i. all even numbers except 2 are not prime, we initiate count as n / 2,        
+ii. Starting with an odd prime-candidate above 2 (3), increment by to skip evens (which we know are not prime)
+iii. i * i is composite, i * i + i is still composite since it has common factor of i,          
+iv. i is a odd, i * i + odd * i = even, which is already eliminated, so we just consider i * i + even * i          
+ 
 ### LeetCode 223 Rectangle Area          
 _input_: coordinates of bottom left corner(A, B)/(C, D) and top right corner(E, F)/(G, H) of two rectangles          
 _output_: the total area covered by two rectilinear rectangles in a 2D plane.              
