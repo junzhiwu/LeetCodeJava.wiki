@@ -21,12 +21,12 @@ for (i = 2 to sqrt(n)) if n % i == 0 return false, return true;
 improve by removing the even number(false) except 2 (true)         
 **method 2**: for each prime, we eliminate all its multiples  O(n) time and O(n) space             
 use a boolean array notPrime, from 2 to n, if notPrime[i] is false, ++count and set all multiples of i to true           
-**method 3**: for each odd prime i, we decrease n / 2 by the count of all multiples i * i + even * i < n      
-improve method 2: O(n) time and O(1) space, O((n - 3) / 2) 
+**method 3**: for each odd prime i, we decrease n / 2 by the count of all multiples i * i + even * i < n         
+improve method 2: O(n) time and O(1) space, O((n - 3) / 2)           
 i. all even numbers except 2 are not prime, we initiate count as n / 2,        
 ii. Starting with an odd prime-candidate above 2 (3), increment by to skip evens (which we know are not prime)
 iii. i * i is composite, i * i + i is still composite since it has common factor of i,          
-iv. i is a odd, i * i + odd * i = even, which is already eliminated, so we just consider i * i + even * i          
+iv. i is a odd, i * i + odd * i = even, which is already removed, so we just consider i * i + even * i          
  
 ### LeetCode 223 Rectangle Area          
 _input_: coordinates of bottom left corner(A, B)/(C, D) and top right corner(E, F)/(G, H) of two rectangles          
