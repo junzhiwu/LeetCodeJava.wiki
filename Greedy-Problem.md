@@ -1,7 +1,8 @@
 ## Greedy Problem
 ### 121. Best Time to Buy and Sell Stock     
 input: integer array, each element is a price of each date     
-output: the maximum profit    
+output: the maximum profit       
+assumption and constraints: If you were only permitted to complete **at most one transaction** (ie, buy one and sell one share of the stock), design an algorithm to find the maximum profit.            
 corner case: the array has <= 1 item, we have no profit, return 0
 essence: we need to get the minimum buy price for each date, then get the maximum profit
 method 1: 1 brute force, for each buy price, try the profit and update the max       
@@ -25,7 +26,8 @@ iterate the array, each time update the minimum buy price and the maximum profit
 ### 122. Best Time to Buy and Sell Stock II   
 input: integer array, each element is a price of each date     
 output: the maximum profit    
-corner case: the array has <= 1 item, we have no profit, return 0
+assumption and constraints: You may complete **as many transactions as you like** (ie, buy one and sell one share of the stock multiple times). However, you may not engage in multiple transactions at the same time (ie, you must sell the stock before you buy again).        
+corner case: the array has <= 1 item, we have no profit, return 0          
 essence: we accumulate the profit as we met a peak or the end of the array
 method 1: O(n) time and O(n) space         
 iterate the array, store the current maxSellPrice and minBuyPrice      
