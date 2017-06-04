@@ -1,4 +1,4 @@
-### Questions to ask:
+``### Questions to ask:
 **What constitutes a word?**       
 A sequence of non-space characters constitutes a word.     
 **Could the input string contain leading or trailing spaces?**        
@@ -13,6 +13,24 @@ two pointers, reverse, cyclic replacements(189)
 2 s = 'aeiouAEIOU' return s.indexOf(c) != -1      
 
     
+### 31. Next Permutation           
+_input_:  an integer array                  
+_output_: rearranges numbers into the lexicographically next greater permutation of numbers.            
+_assumption and constraints_:          
+If such arrangement is not possible, rearrange it as the lowest possible order (ie, sorted in ascending order).           
+The replacement must be in place, do not allocate extra memory.          
+_corner case_: if the array is null or length <= 1 return         
+_essence_: increase the permutation as smallest as possible             
+**method 1**:          
+find k such that p[k] < p[k + 1] and entries after index k appear in decreasing order        
+find the smallest p[l] such that p[l] > p[k] (l must exist since p[k] < p[k] + 1)         
+swap p[k] with p[l]        
+reverse the sequence after position k         
+**method 2**:          
+find last k such that p[k] > p[k - 1] and entries after index k - 1 appear in decreasing order        
+reverse the sequence after position k - 1         
+find the smallest p[l] such that p[l] > p[k - 1] (l must exist since p[k] < p[k] + 1)         
+swap p[k - 1] with p[l]        
      
 ### 344 Reverse String     
 _input_: string _output_: string      
