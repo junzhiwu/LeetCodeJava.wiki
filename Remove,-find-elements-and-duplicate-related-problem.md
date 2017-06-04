@@ -57,7 +57,15 @@ depends on the input and requirement
 input: string or char array      
 requirement: can change the input? order needs to remain? only care the satisfied or clear non-satisfied     
 
-### P26. Remove Duplicates from Sorted Array          
+### 27. remove element          
+_input_: int array          
+_output_:new array length after the value removed         
+_assumption:_ the order can be changed, constraint: remove in place with constant memory        
+_subproblems:_ find element, remove the element: overwrite or swap it with non-targeted value          
+**method 1**. iterate the array and overwrite the array (removing the target element and keep the order) O(n) time and O(1) space         
+**method 2**. iterate the array and swap the value indexed by increasing index (result) with the "last non-target element" and shrink the range of array O(n) time and O(1) space        
+
+### 26. Remove Duplicates from Sorted Array          
 _input_: a sorted integer array  
 _output_: the length of array after removing duplicates 
 _corner case_: the array is null (return 0) or the length < 2 (return the length)
