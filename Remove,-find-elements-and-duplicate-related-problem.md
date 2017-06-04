@@ -3,8 +3,9 @@ Is the array sorted?
 
 ## Find Problem ideas:      
 1. reorder the array, then count and write, swap, use two pointers at two ends to "shrink" the array     
-2. use hashTable or int[]count to record the count     
-3. sort the array and binary search
+2. use hashTable or int[]count to record the count         
+3. sort the array and binary search         
+4. rewrite from right to left to avoid shifting      
 
 ### P442. Find All Duplicates in an Array    
 _input_: array with 1 <= number <= size, all the elements appear once or twice    
@@ -54,7 +55,7 @@ count/record and overwrite
 swap from left to right or right to left      
 depends on the input and requirement       
 input: string or char array      
-requirement: can change the input? order needs to be remained? only care the satisfied or clear non-satisfied     
+requirement: can change the input? order needs to remain? only care the satisfied or clear non-satisfied     
 
 ### P26. Remove Duplicates from Sorted Array          
 _input_: a sorted integer array  
@@ -160,3 +161,4 @@ _essence_: check whether any of two arrays are intersected
 later interval.start < previous.end: O(nlogn)time and O(1) space       
 **method 3**: sort the start and end time respectively, than iterate two array at the same time       
 startTime[i] < endTime[i - 1] return false: O(nlogn) time and O(n) space          
+ 
