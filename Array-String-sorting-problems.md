@@ -17,7 +17,7 @@ _essence_: make the smallest numbers as a group -> sort the array
 **method 3**: bucket sort: if we know the scope of the numbers in the array [-10000, 10000] in [20001]           
 count the number in each bucket, iterate each bucket and sum all the odd sequence number (use odd ^= 1)       
 
-### P349 Intersection of Two Arrays    
+### 349 Intersection of Two Arrays    
 _input_: two integer arrays     
 _output_: the intersection array of input       
 _essence_: record the unique numbers that appear in both input arrays    
@@ -26,7 +26,7 @@ _essence_: record the unique numbers that appear in both input arrays
 **method 3**: use two HashSet, one is to get the unique number in one array, the other is to get the unique intersection, then created array and copy the resulting number in it and return  O(n) time and O(n) space   
 **method 4**: use one hash set (attention for the duplicate in the longer array to avoid repeating) O(n) time and O(n) space
 
-### P350 Intersection of Two Arrays II
+### 350 Intersection of Two Arrays II
 _input_: two integer arrays     
 _output_: the intersection array of input   
 _assumption and constraints_:     
