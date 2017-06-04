@@ -31,6 +31,23 @@ find last k such that p[k] > p[k - 1] and entries after index k - 1 appear in de
 reverse the sequence after position k - 1         
 find the smallest p[l] such that p[l] > p[k - 1] (l must exist since p[k] < p[k] + 1)         
 swap p[k - 1] with p[l]        
+
+### 88 Merge Sorted Array       
+_input_: two sorted integer arrays nums1 and nums2      
+_output_: merge nums2 into nums1         
+_assumptions and constraints_:            
+nums1 has enough space ( the size that is greater or equal to m + n) to hold additional elements from nums2.        
+The number of elements initialized in nums1 and nums2 is m and n respectively.       
+**questions to ask**:       
+i. where to store the merged array, if merged to one array, is the space large enough (>= m + n)         
+ii. do we know the size of numbers in two arrays?         
+**verify the variables**:       
+i. what if two arrays or one array is empty         
+**method 1**: use two pointers to iterate two arrays, if number in nums2 is smaller shift all numbers at >= ith position to right and write nums2[j] to ith position, else continue to next iteration         
+worst case: all numbers in nums1 < nums2, (n + n - 1 + ... 1) = n^2, O(n^2 + m) time         
+**method 2**: write from back, from n + m - 1 to 0 each time, we write the larger number and decrease the index of the array where the larger number is in until one array is already iterated         
+if array1 is finished, we write all remaining numbers in nums2 back into nums1, else return (nums1 already there)         
+O(m + n) time                
      
 ### 344 Reverse String     
 _input_: string _output_: string      
