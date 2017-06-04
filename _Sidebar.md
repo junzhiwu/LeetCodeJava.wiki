@@ -7,7 +7,7 @@
 
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)
-* [remove & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
+* [remove, find  & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
 * [reverse & rotate](https://github.com/junzhiwu/LeetCodeJava/wiki/Reverse-and-Rotate-Problems)          
 * [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)          
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
