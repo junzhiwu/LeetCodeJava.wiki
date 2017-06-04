@@ -1,3 +1,7 @@
+> multiplication: if one factor is 0, return 0       
+division: avoid the case where the divisor is 0          
+power: exponent = 0 or base is 1: return 1          
+
 ### LeetCode 66 Plus One        
 _input_: a non-empty array of digits         
 _outpu_: plus one to the integer.         
@@ -11,6 +15,23 @@ _follow up_: if the input is an ArrayList, we just plus the last digit by 1
 iterate the list from right to left(2nd), if the current digit is 10, set it as 0, and add 1 to the previous digit           
 check the first digit, if it is 10 set it as 0 and add 1 to 0th position       
 return list      
+
+### LeetCode 43. Multiply Strings          
+_input_: two non-negative integers num1 and num2 represented as strings         
+_outpu_: the product of num1 and num2.            
+_assumption and constraints_:        
+The length of both num1 and num2 is < 110.         
+Both num1 and num2 contains only digits 0-9.          
+Both num1 and num2 does not contain any leading zero.        
+You must not use any built-in BigInteger library or convert the inputs to integer directly.                      
+_corner case_: if nums1.equals("0") or nums2.equals("0") return "0"         
+**method 1**: m digit * n digit = <= m + n digit     
+```
+for i = m - 1 down to 0, j = n - 1 down to 0 
+  digit = ith digit in num1 * jth digit in num2 + result[i + j + 1]    
+  result[i + j + 1] = digit % 10
+  result[i + j] = digit / 10
+```
 
 ### LeetCode 204. Count Primes
 _input_: a non-negative number               
