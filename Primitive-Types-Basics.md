@@ -54,7 +54,8 @@ Integer.valueOf(5) //returns an Integer object holding the value of the specifie
 valueOf(String s, int radix) − This returns an Integer object holding the integer value of the specified string representation, parsed with the value of radix.
 Integer b = Integer.valueOf("444",16);     
 **_interconvert integers, character and string_**       
-character -> integer: Character.getNumericValue(x)//x - '0'     
+character -> integer: Character.getNumericValue(x)//x - '0'        
+integer -> character: (char)(3 + '0') 
 integer -> string:  String.valueOf(123)      
 string -> integer: Integer.parseInt("42")   
 float -> string: Float.toString(-1.23)        
