@@ -4,7 +4,19 @@
 
 <a name="h1" />        
 
-## One Dimentional Array Sorting Problems         
+## One Dimensional Array Sorting Problems        
+### 561. Array Partition I        
+_input_: an array of 2n integers           
+_output_: sum of min(ai, bi) after group these integers into n pairs of integer, say (a1, b1), (a2, b2), ..., (an, bn) which makes sum of min(ai, bi) for all i from 1 to n as large as possible.        
+_note_:       
+n is a positive integer, which is in the range of [1, 10000].        
+All the integers in the array will be in the range of [-10000, 10000].       
+_essence_: make the smallest numbers as a group -> sort the array                
+**method 1**: get all permutations(backtracking) of the input array and update the max sum of odd indexed numbers          
+**method 2**: sort the array, then sum the numbers of odd index numbers                 
+**method 3**: bucket sort: if we know the scope of the numbers in the array [-10000, 10000] in [20001]           
+count the number in each bucket, iterate each bucket and sum all the odd sequence number (use odd ^= 1)       
+
 ### P349 Intersection of Two Arrays    
 _input_: two integer arrays     
 _output_: the intersection array of input       
