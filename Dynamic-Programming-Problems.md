@@ -1,3 +1,27 @@
+### Usually, solving and fully understanding a dynamic programming problem is a 4 step process:        
+> Start with the recursive backtracking solution        
+Optimize by using a memoization table (top-down dynamic programming)       
+Remove the need for recursion (bottom-up dynamic programming)        
+Apply final tricks to reduce the time/memory complexity       
+All solutions presented below produce the correct result, but they differ in run time and memory requirements.
+
+### 55. [Jump Game](https://leetcode.com/articles/jump-game/)          
+input: an array of non-negative integers representing your maximum jump length at that position.        
+output: Determine if you are able to reach the last index.         
+assumption: you are initially positioned at the first index of the array.           
+**method 1**: backtracking         
+**method 2**: top down memoization        
+**method 3**: bottom down    
+**method 4**: greedy method        
+i. start from the first position, iterate each position,            
+1 if we already pass the furthest position (i > furthestSofar) return false        
+2 if the furthest position is larger than the last position, we must can reach the end, return true        
+update the furthest position if furthestSofar < nums[i] + i  and repeat the process until we met situation 1 or 2                  
+ii. start from the last position, iterate back and update the earliest position        
+1 if the nums[i] + i >= lastPos, update lastPos          
+if we can go back to the first position, we can travel to the end        
+ 
+         
 ### LeetCode 70. Climbing Stairs         
 _input_: a positive integer number num, it takes n steps to reach to the top.          
 _output_: number of distinct ways can you climb to the top      
