@@ -1,4 +1,4 @@
-``### Questions to ask:
+### Questions to ask:
 **What constitutes a word?**       
 A sequence of non-space characters constitutes a word.     
 **Could the input string contain leading or trailing spaces?**        
@@ -45,7 +45,6 @@ if the string has the length of 1, just return the string
 find the first half and second half substring, reverse them and combine them        
 
 
-
 ### 541 Reverse String II       
 reverse the first k characters for every 2k characters counting from the start of the string.       
 _input_: string _output_: string      
@@ -88,7 +87,6 @@ use a StringBuilder result to append the popped word from stack
 str.split(“ “) = string array, each time check if string[i].equals(“”) or string[i].equals(“ “)      
 **method 3**: iterate the string in reverse order, append the substring, O(N) time and O(1) space        
 keep track of a word’s begin and end position, the result needs to add space after each word(not empty)     
-
 
 ### 186 Reverse Words in a String II      
 "the sky is blue" -> "blue is sky the"     
