@@ -1,3 +1,22 @@
+### 266. Palindrome Permutation          
+_input_: a String s       
+_output_: if a permutation of the string could form a palindrome.      
+_essence_: check if the count of all letters are even with at most one count is odd             
+**method 1**: use hashSet to add and remove duplicate, check if the size <= 1, O(n) time and O(n) space             
+**method 2**: count the number of each character, check if only <= 1 letter has odd count         
+> use HashMap O(n) time and O(n) space       
+use countTable (26) O(n) time and O(1) space                  
+
+### 242 Valid Anagram    
+_input_: two String s and t      
+_output_: whether t is an anagram of s      
+_essence_: check if the count of each character is same, or each character of sorted String is the same      
+**method 1**: sort two string and check if the iteration is equal, O(nlogn) time and O(1) space             
+**method 2**: count the number of each character, check if each char has same count     
+> use HashMap O(n) time and O(n) space      
+  use countTable (26) O(n) time and O(1) space        
+
+### 567. Permutation in String         
 
 ### P5 Longest Palindromic Substring   
 _input_: String s      
@@ -35,13 +54,4 @@ checkPalindromeExtendFrom(s, l, r)
       start = l + 1
       maxLen = r - l - 1    
 ```
-**method 5**: [Manacher’s Algorithm](http://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/) O(n) [time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)               
-
-### 242 Valid Anagram    
-_input_: two String s and t      
-_output_: whether t is an anagram of s      
-_essence_: check if the count of each character is same, or each character of sorted String is the same      
-**method 1**: sort two string and check if the iteration is equal, O(nlogn) time and O(1) space             
-**method 2**: count the number of each character, check if each char has same count     
-> use HashMap O(n) time and O(n) space      
-  use countTable (26) O(n) time and O(1) space
+**method 5**: [Manacher’s Algorithm](http://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/) O(n) [time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)           
