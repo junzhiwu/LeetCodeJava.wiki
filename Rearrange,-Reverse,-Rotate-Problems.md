@@ -166,4 +166,23 @@ find the two ends of a word and reverse that word in the char array from the inp
 split up the given string based on whitespaces       
 reverse each individual string and concatenate the result.                
 
+### 565. Array Nesting    
+_input_: A zero-indexed array A consisting of N different integers is given.          
+_output_: return the size of the largest set S[K] for this array.         
+_constraints_:  The array contains all integers in the range [0, N - 1].        
+Sets S[K] for 0 <= K < N are defined as follows:         
+S[K] = { A[K], A[A[K]], A[A[A[K]]], ... }.         
+Sets S[K] are finite for each K and should NOT contain duplicates.           
+**method 1**: iterate each number in the array and count the loop starts from which         
+O(n^2) time and O(1) space        
+**method 2**: use set or boolean array to record visit state to avoid duplicate work and iterate every unique loop         
+O(n) time and O(n) space        
+**method 3**: change the value of visited number without using additional space  (make it negative, +/- length)             
+O(n) time and O(1) space        
+ 
+
+  
+
+   
+
 
