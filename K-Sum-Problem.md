@@ -49,7 +49,33 @@ use 3 loops, select 3 from n numbers, increment the count when the sum is smalle
 **method 2**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
 trick: if triple (i,left, right) is valid, all the triples (i,left, m) with left < m < right are also valid 
 if found left and right satisfying (i, left, right), count += right - left, increase left by 1    
-else right is large, decrease right by 1
+else right is large, decrease right by 1        
+
+### 532. K-diff Pairs in an Array        
+_input_: an array of integers and an integer k          
+_output_: the number of unique k-diff pairs in the array.         
+_assumption_:          
+a k-diff pair is defined as an integer pair (i, j), where i and j are both numbers in the array and their absolute difference is k.          
+The pairs (i, j) and (j, i) count as the same pair.               
+_corner case_: if k < 0, return 0        
+**method 1**: use two sets, one is to add the unique number, one is to store unique pair (smaller/larger element)          
+if set1.contains(k - num) set2.add(Math.min(k - num), num)       
+if set1.contains(k + num) set2.add(Math.min(k + num), num)       
+**method 2**: use hashmap to store number and its count       
+if k = 0, return the number of integers with count >= 2       
+if k > 0, return the number of integer having complement (map already makes all elements unique in it)         
+**method 3**: sort and use two pointers     
+```
+sort(nums)     
+for (int i = 0, j = 0; i < len; i++) {
+    j = Math.max(j, i + 1);
+    while (j < len && nums[j] - nums[i] < k) j++;
+    if (j < len && nums[j] - nums[i] == k) result++;
+    while (i + 1 < len && nums[i] == nums[i + 1]) i++;
+}
+```    
+
+
 
 
 
