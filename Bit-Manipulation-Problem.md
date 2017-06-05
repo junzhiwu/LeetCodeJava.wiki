@@ -380,6 +380,18 @@ while ((m & bitMask) != (n & bitMask)) bitMask <<= 1
 return bitMask & n       
 ```
            
+### 9. Palindrome Number         
+_input_: an integer i       
+_output_: whether it is a palindrome         
+_essence_: check if it is the same as the reversed number or reverse half        
+_corner case_: the negative number or num % 10 == 0 (num != 0) -> false               
+**method 1**: compare bits at the two ends check if they are equal        
+msbMask = pow(10, (int) floor(log10(x)))       
+while (x > 0) check if x % 10 == x / msbMask, iteration: x %= msbMask, x /= 10, msbMask /= 100          
+**method 2**: reverse the second half of the input (half the input that first half <= second half)       
+return 1stHalf == 2ndHalf or 1stHalf == 2ndHalf / 10              
+**method 3**: reverse the whole input and check if it equals the input         
+     
 
     
       
