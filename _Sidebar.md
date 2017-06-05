@@ -20,6 +20,9 @@
 * [LinkedList Basic Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem)       
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
+**Math Problems**         
+* [Math Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems)          
+
 **Stack and Queue Problems**
 * [Stack Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem)         
 
