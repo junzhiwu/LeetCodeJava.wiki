@@ -7,13 +7,14 @@
 
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)
-* [remove, find  & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
-* [reverse & rotate](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)          
-* [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)          
+* [Angrams and Palindrome](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
 * [frequency, median & majority](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
+* [conversion among String and Numbers](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
+* [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)          
+* [remove, find  & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
+* [reverse & rotate](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)          
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)   
-* [Angrams and Palindrome](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)
 
 **LinkedList Problems**
 * [LinkedList Background Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-BackGround-Knowledge)         
