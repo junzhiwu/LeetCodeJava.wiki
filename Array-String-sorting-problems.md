@@ -17,6 +17,20 @@ _essence_: make the smallest numbers as a group -> sort the array
 **method 3**: bucket sort: if we know the scope of the numbers in the array [-10000, 10000] in [20001]           
 count the number in each bucket, iterate each bucket and sum all the odd sequence number (use odd ^= 1)       
 
+### 581. Shortest Unsorted Continuous Subarray        
+_input_: an integer array, 
+_output_: the length of the shortest continuous subarray that if you only sort this subarray in ascending order, then the whole array will be sorted in ascending order, too.       
+_assumptions_:            
+Then the length of the input array is in the range [1, 10,000].        
+The input array may contain duplicates, so ascending order here means <=        
+**method 1**: brute force, for every number check if the following number is smaller, update the previous index as start (only first time), update the second index as end, O(n^2) time and O(1) space          
+**method 2**: sort the array, check the leftmost and rightmost index with unmatched numbers as two ends       
+O(N log N) time and O(n) space         
+**method 3**: iterate the array in one pass (two directions) O(n) time and O(n) space              
+from left to right: maintain the current max number, from right to left maintain the min number             
+if the iterated ith number is < max, update the end index        
+if 倒数第i个数nums[len - i - 1] > min, update the start index           
+
 ### 349 Intersection of Two Arrays    
 _input_: two integer arrays     
 _output_: the intersection array of input       
