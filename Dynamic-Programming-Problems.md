@@ -187,7 +187,9 @@ for (int i = len - 1; i >= 0; i--) {
 }
 return maxPalinLen[0][len-1];  
 ```
-### LeetCode 523. Continuous Subarray Sum     
+### 53. Maximum Subarray        
+### 121/122/123. Best Time to Buy and Sell StockI/II/III           
+### 523. Continuous Subarray Sum         
 _input_: an integer array, and a target value k 
 _output_: check if the array has a continuous subarray of size at least 2 that sums up to the multiple of k, that is, sums up to n*k where n is also an integer.  
 _constraints_: k could be 0   
