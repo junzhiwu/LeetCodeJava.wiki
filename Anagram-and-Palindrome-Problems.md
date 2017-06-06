@@ -24,7 +24,12 @@ _subproblem_: find substring in s1 that is a permutation of s2
 **method 1**: generate all permutations of the s2 and check if the permutation is a substring of s1.[backtracking]                 
 O(n!) time: match all the permutations of s1 of length l1, with s2. n is the length of s1       
 O(n^2) space: The depth of the recursion tree is n (the length of s1). Every node of the recursion tree contains a string of max length n.       
-**method 2**: 
+**method 2**: check if one of the substring x in s2 satisfies that sort(x).equals(sort(s1))         
+O(l1logl1 + (l2 - l1)l1logl1) time and O(l1) space         
+**method 3**: use a hashmap s1map to count the occurrence of all the characters in s1. use another hashmap s2map to count the occurrence of all the characters in each substring in s2 and check if the two hashmaps are identical           
+O(l​1​​ + 26 ∗ l1​​ ∗ (l​2​​ − l1​​))) time and O(n) space      
+**method 4**:  use a countMap to replace hashmap          
+O(l​1​​ + 26 ∗ (l​2​​ − l1​​)) time and O(n) space       
 **method 5**: get the s2's length l2, use slide window to check all substring of s1 with length of l2 if it's a permutation of s1         
 iteration: O(n), check permutation: O(n) => O(n^2) time and O(1) space using countMap  or hashmap O(n) space         
 
