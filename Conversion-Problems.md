@@ -1,4 +1,8 @@
-> consideration for problems of String to number conversion              
+> * conversion between different bases        
+convert number in base b1 to integer using a sequence of multiply and adds        
+convert integer to number in base b2 using a sequence of modulus and division operations          
+> * converison algorithm is in terms of smaller similar problems: implement it using recursion                 
+> * consideration for problems of String to number conversion              
 i. space       
 ii. digit, letter or other symbols       
 iii. sign (only appear once in the front of digit)        
