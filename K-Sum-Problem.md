@@ -51,7 +51,23 @@ trick: if triple (i,left, right) is valid, all the triples (i,left, m) with left
 if found left and right satisfying (i, left, right), count += right - left, increase left by 1    
 else right is large, decrease right by 1        
 
-### P209. Minimum Size Subarray Sum (editing boudary and extreme value)         
+### 560. Subarray Sum Equals K       
+_input_: an array of integers and an integer k                
+_output_: the total number of continuous subarrays whose sum equals to k.         
+_assumption_:          
+The length of the array is in range [1, 20,000].        
+The range of numbers in the array is [-1000, 1000] and the range of the integer k is [-1e7, 1e7].               
+**method 1**: brute force: check sum of every subarray and count those whose sum = k O(n^3) time and O(1) space                           
+**improve**: use cumulative sum: O(n^2) time and O(1) space       
+**method 2**: use presum array to store sum(nums[0,i]), count cases that sum(nums[0,j] - nums[0,i]) = k       
+O(n^2) time and O(n) space        
+**method 3**: use cumulative sum + hashmap to map each sum to the subarray size O(n) time and O(n) space        
+map.put(0, 1),      
+each time update the cumulative sum: sum += nums[i]       
+if k - sum already in the hashmap, udpate the count += map.get(k - sum)    
+updaet the count of current sum, map.put(sum, map.getOrDefault(sum, 0) + 1)         
+
+### 209. Minimum Size Subarray Sum (editing boudary and extreme value)         
 ### 325. Maximum Size Subarray Sum Equals k         
 _input_: an array of integers and an integer k                
 _output_:  the maximum length of a subarray that sums to k.                 
@@ -70,22 +86,6 @@ only keep the <cumulativesum, smallindex> to get larger length of subarray
 if (sum == k) result = i + 1;      
 else if (map.containsKey(sum - k)) result = Math.max(result, i - map.get(sum - k));         
 if (!map.containsKey(sum)) map.put(sum, i);        
-
-### 560. Subarray Sum Equals K       
-_input_: an array of integers and an integer k                
-_output_: the total number of continuous subarrays whose sum equals to k.         
-_assumption_:          
-The length of the array is in range [1, 20,000].        
-The range of numbers in the array is [-1000, 1000] and the range of the integer k is [-1e7, 1e7].               
-**method 1**: brute force: check sum of every subarray and count those whose sum = k O(n^3) time and O(1) space                           
-**improve**: use cumulative sum: O(n^2) time and O(1) space       
-**method 2**: use presum array to store sum(nums[0,i]), count cases that sum(nums[0,j] - nums[0,i]) = k       
-O(n^2) time and O(n) space        
-**method 3**: use cumulative sum + hashmap to map each sum to the subarray size O(n) time and O(n) space        
-map.put(0, 1),      
-each time update the cumulative sum: sum += nums[i]       
-if k - sum already in the hashmap, udpate the count += map.get(k - sum)    
-updaet the count of current sum, map.put(sum, map.getOrDefault(sum, 0) + 1)         
 
 ### 523. Continuous Subarray Sum         
 _input_: a list of non-negative numbers and a target integer k           
