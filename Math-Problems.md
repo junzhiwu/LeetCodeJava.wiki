@@ -1,4 +1,5 @@
-> multiplication: if one factor is 0, return 0       
+> corner cases        
+multiplication: if one factor is 0, return 0       
 division: avoid the case where the divisor is 0          
 power: exponent = 0 or base is 1: return 1          
 
