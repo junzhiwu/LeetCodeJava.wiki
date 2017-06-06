@@ -2,7 +2,7 @@
 _input_: a String s       
 _output_: if a permutation of the string could form a palindrome.      
 _essence_: check if the count of all letters are even with at most one count is odd             
-**method 1**: use hashSet to add and remove duplicate, check if the size <= 1, O(n) time and O(n) space             
+**method 1**: use HashSet to add and remove duplicate, check if the size <= 1, O(n) time and O(n) space             
 **method 2**: count the number of each character, check if only <= 1 letter has odd count         
 > use HashMap O(n) time and O(n) space       
 use countTable (26) O(n) time and O(1) space                  
@@ -17,6 +17,16 @@ _essence_: check if the count of each character is same, or each character of so
   use countTable (26) O(n) time and O(1) space        
 
 ### 567. Permutation in String         
+_input_: two strings s1 and s2, 
+_output_: return true if s2 contains the permutation of s1.      
+_corner case_: if one is null or s1.length < s2.length => false          
+_subproblem_: find substring in s1 that is a permutation of s2          
+**method 1**: generate all permutations of the s2 and check if the permutation is a substring of s1.[backtracking]                 
+O(n!) time: match all the permutations of s1 of length l1, with s2. n is the length of s1       
+O(n^2) space: The depth of the recursion tree is n (the length of s1). Every node of the recursion tree contains a string of max length n.       
+**method 2**: 
+**method 5**: get the s2's length l2, use slide window to check all substring of s1 with length of l2 if it's a permutation of s1         
+iteration: O(n), check permutation: O(n) => O(n^2) time and O(1) space using countMap  or hashmap O(n) space         
 
 ### P5 Longest Palindromic Substring   
 _input_: String s      
