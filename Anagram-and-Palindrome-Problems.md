@@ -1,3 +1,11 @@
+### 125. Valid Palindrome        
+_input_: a String s       
+_output_: if it is a palindrome        
+_assumptions_: considering only alphanumeric characters and ignoring cases.        
+_essence_: skip the non alphanumeric character (valid function) and check if valid char at two ends are the same           
+**method 1**: create a reversed version and compare            
+**method 2**: use two indices to traverse the string, one forwards, the other backwards.                            
+
 ### 266. Palindrome Permutation          
 _input_: a String s       
 _output_: if a permutation of the string could form a palindrome.      
