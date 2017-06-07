@@ -70,6 +70,30 @@ later interval.start < previous.end: O(nlogn)time and O(1) space
 **method 3**: sort the start and end time respectively, than iterate two array at the same time       
 startTime[i] < endTime[i - 1] return false: O(nlogn) time and O(n) space        
 
+### 56 Merge Intervals         
+_input_:  a collection of intervals,            
+_output_: merge all overlapping intervals(start, end).
+**method 1**: (pq, list) sort the list with start, end in increasing order O(n logn) time                   
+iterate the sorted intervals, if the current intervals'end <= last interval, update max end for the last interval       
+otherwise, add the last interval into the result list               
+**method 2**: use two arrays to store start and end time, sort two arrays,        
+iterate two arrays, if new start > last end, add into result, use two indices to iterate start and end array                   
+
+### 57. Insert Interval        
+_input_: a set of non-overlapping intervals,                
+_output_: insert a new interval into the intervals (merge if necessary).        
+_assumptions_: the intervals were initially sorted according to their start times.         
+_essence_: check overlap of new interval and interval list, 
+**method 1**: iterate the interval lists and merge  
+if cur.end < newInteval.start, no overlap (left to new interval) add to result        
+elif cur.start > newInt.end, already overlap, add the merged newInt to result, update newInt as the next interval         
+else these two intervals overlap, update the start (min start) and end (max end) for the merged interval         
+**method 2**: add intervals before new interval starts, update merged interval, add intervals after new intervals           
+cur.end < newInterval.start, add to result list        
+cur.start <= newInterval.end, overlap, update min start and max end, then add to result list      
+the remain intervals (cur.start > newInterval.end) are added to result list         
+
+ make the merged interval as new interval incase of overlapping with following intervals            
 ### 75 sort colors     
 _input_: an integer array with valus of three numbers 0, 1, 2      
 _output_: the sorted input       
