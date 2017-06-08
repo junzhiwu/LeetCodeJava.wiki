@@ -79,5 +79,6 @@ _assumption_ :
 _essence_: find two closest factors l and w whose product is the input area, l > w     
 **method 1**: w < sqrt(area), iterate w from 1 to sqrt(area), update l and w  O(log n) time and O(1) space        
 l = area / w, if l * w = area and l - w < minDiff (intial value is area)              
-**method 2**: w decrease from (int) sqrt(area) until l = area / w satisfies that l * w = area           
+**method 2**: w decrease from (int) sqrt(area) until l = area / w satisfies that l * w = area            
+
 
