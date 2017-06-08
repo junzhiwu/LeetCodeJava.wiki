@@ -426,12 +426,16 @@ b. remove as many 1's as possible, doing +1 in the case of number + 1 has only 1
 contra example: 11 -> 10 -> 1 is better than 11 -> 100 -> 10 -> 1.         
 c. the right logic is:           
 If n is even, right shift it.         
-If n = 3 or n - 1 has set bit (1) <= n + 1, decrement n.        
+If n = 3 or n - 1 has set bit (1) < n + 1, decrement n.        
 otherwise: inncrement n.         
 **method 1**: if n is even, right shift, if n is odd, compare set bit count of n - 1 and n + 1, choose smaller one           
 **method 2**: bitCount for each iteration can be improved by checking the last two digits.           
 if a number ends with 01 or n = 3, then certainly decrementing is the way to go.          
 if it ends with 11, n++ is at least as good as n-- (*011 -> *010 / *100) and even better (>= 3 ones).          
+**method 3**: recursion        
+base case: 1:0, 3: 2          
+recursive calls: Integer.MAX_VALUE: 2 + f((n >> 1) + 1), even: 1 + f(n >> 1),         
+odd: trailingOnesNum > 1 ? 1 + f(n + 1) : 1 + f(n - 1)       
 
 
       
