@@ -1,7 +1,13 @@
 Bit manipulation uses the bitwise operations: AND (&), OR(|), XOR(^), NOT(~), and bit shifts(<< >>).
 Bit manipulation reduces the need to loop over a data structure and speed up calculation due to parallel process.
-
-**Basics**
+- [Bit manipulation basics](#b1)          
+- [Arithmetic Operations](#b2)            
+- [Find specific number](#b3)
+- [count bits](#b4)
+- [bit mask](#b5)
+<a name="b1" />    
+     
+## Bit manipulation basics          
 Bit-wise operators & (and), | (or), ~ (not) and ^ (exclusive-or, xor) and shift operators a << b and a >> b.         
 Set union A | B        
 Set intersection A & B         
@@ -44,8 +50,9 @@ check that two words have no common letter: (word[i] & word[j]) == 0
 the ith bit of a number is set: (num & (1 << i)) != 0      
 total Hamming distance: count that m numbers with ith bit set, result += m * (arrayLen - m) (different pair #)     
 
-
-### Arithmetic Operations        
+<a name="b2" />    
+     
+## Arithmetic Operations         
 **371. Sum of Two Integers**
 _input_: two integers a and b,        
 _output_:sum of a and b, you are not allowed to use the operator + and -.         
@@ -112,7 +119,9 @@ the method is only applid for prime number num,
 **method 4**: logn(num) is an integer       
 (log10(num)/log10(n)) % 1 == 0        
 
+<a name="b3" />    
 
+## Find specific number          
 ### 268. Missing Number     
 _input_: an array containing n distinct numbers taken from 0, 1, 2, ..., n      
 _output_: the missing number        
@@ -196,6 +205,10 @@ _corner case_: If no such two words exist, return 0.
 pre store the length of each word (reducing the frequently measuring process)
 pre store the bitMap of each word as map | (1 << (c - 'a')), since 26 < 32, we can check no common by & operation               
 
+
+<a name="b4" />    
+     
+## count bits          
 ### 191 Number of 1 bits     
 _input_: an unsigned integer      
 _output_: the number of '1' bits in the input       
@@ -273,6 +286,7 @@ res[i + b] = res[i] + 1. b = 2 ^ m > x
 ### Find the largest Power of 2 for number n      
 changing all right bits to 1: N |= (N >> 1), N |= (N >> 2) ... N |= (N >> 16), return (N + 1) >> 1;
 
+## reverse and swap bits          
 ### 190. Reverse Bits       
 _input_: 32 bits unsigned integer.       
 _output_: return the number with reversed bit     
@@ -391,7 +405,46 @@ while (x > 0) check if x % 10 == x / msbMask, iteration: x %= msbMask, x /= 10, 
 **method 2**: reverse the second half of the input (half the input that first half <= second half)       
 return 1stHalf == 2ndHalf or 1stHalf == 2ndHalf / 10              
 **method 3**: reverse the whole input and check if it equals the input         
-     
 
+<a name="b5" />    
+          
+## bit mask         
+Integer Replacement       
+The first step towards solution is to realize that you're allowed to remove the LSB only if it's zero. And to reach the target as fast as possible, removing digits is the best way to go. Hence, even numbers are better than odd. This is quite obvious.
+
+What is not so obvious is what to do with odd numbers. One may think that you just need to remove as many 1's as possible to increase the evenness of the number. Wrong! Look at this example:
+
+111011 -> 111010 -> 11101 -> 11100 -> 1110 -> 111 -> 1000 -> 100 -> 10 -> 1
+And yet, this is not the best way because
+
+111011 -> 111100 -> 11110 -> 1111 -> 10000 -> 1000 -> 100 -> 10 -> 1
+See? Both 111011 -> 111010 and 111011 -> 111100 remove the same number of 1's, but the second way is better.
+
+So, we just need to remove as many 1's as possible, doing +1 in case of a tie? Not quite. The infamous test with n=3 fails for that strategy because 11 -> 10 -> 1 is better than 11 -> 100 -> 10 -> 1. Fortunately, that's the only exception (or at least I can't think of any other, and there are none in the tests).
+
+So the logic is:
+
+If n is even, halve it.
+If n=3 or n-1 has less 1's than n+1, decrement n.
+Otherwise, increment n.
+Here is an example of such a solution in Java:
+
+public int integerReplacement(int n) {
+    int c = 0;
+    while (n != 1) {
+        if ((n & 1) == 0) {
+            n >>>= 1;
+        } else if (n == 3 || Integer.bitCount(n + 1) > Integer.bitCount(n - 1)) {
+            --n;
+        } else {
+            ++n;
+        }
+        ++c;
+    }
+    return c;
+}
+Of course, doing bitCount on every iteration is not the best way. It is enough to examine the last two digits to figure out whether incrementing or decrementing will give more 1's. Indeed, if a number ends with 01, then certainly decrementing is the way to go. Otherwise, if it ends with 11, then certainly incrementing is at least as good as decrementing (*011 -> *010 / *100) or even better (if there are three or more 1's). This leads to the following solution:
+
+public
     
       
