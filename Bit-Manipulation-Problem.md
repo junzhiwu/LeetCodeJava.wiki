@@ -1,5 +1,5 @@
-Bit manipulation uses the bitwise operations: AND (&), OR(|), XOR(^), NOT(~), and bit shifts(<< >>).
-Bit manipulation reduces the need to loop over a data structure and speed up calculation due to parallel process.
+Bit manipulation uses the bitwise operations: AND (&), OR(|), XOR(^), NOT(~), and bit shifts(<< >>).              
+Bit manipulation reduces the need to loop over a data structure and speed up calculation due to parallel process.           
 - [Bit manipulation basics](#b1)          
 - [Arithmetic Operations](#b2)            
 - [Find specific number](#b3)
@@ -377,6 +377,9 @@ return precomputedReverse[x & BIT_MASK] << (3 * MASK_SIZE)
       | precomputedReverse[(x >>> (3 * MASK_SIZE)) & BIT_MASK]; 
 ```
 
+<a name="b5" />    
+          
+## bit mask         
 ### 201. Bitwise AND of Numbers Range         
 _input_: two integers m and n      
 _output_: the bitwise AND of all numbers in range [m,n]         
@@ -406,45 +409,29 @@ while (x > 0) check if x % 10 == x / msbMask, iteration: x %= msbMask, x /= 10, 
 return 1stHalf == 2ndHalf or 1stHalf == 2ndHalf / 10              
 **method 3**: reverse the whole input and check if it equals the input         
 
-<a name="b5" />    
-          
-## bit mask         
-Integer Replacement       
-The first step towards solution is to realize that you're allowed to remove the LSB only if it's zero. And to reach the target as fast as possible, removing digits is the best way to go. Hence, even numbers are better than odd. This is quite obvious.
+### 397 Integer Replacement           
+_input_: a positive integer n         
+_output_:  minimum number of replacements needed for n to become 1            
+_assumptions_: operations are allowed below:        
+If n is even, replace n with n/2.         
+If n is odd, you can replace n with either n + 1 or n - 1.        
+_try and error_:
+i. known: we can remove the LSB only if it's zero (even number).          
+ii. to reach 1 as fast as possible: removing digits is the best way => even numbers are better than odd.        
+iii. for odd numbers,   
+> a. remove as many 1's as possible to increase the evenness of the number.        
+contra example: 11111 -> 11110 -> 1111 -> 1110 -> 111 -> 110 -> 11 -> 10 -> 1          
+the better way: 11111 -> 100000 -> 10000 -> 1000 -> 100 -> 10 -> 1         
+b. remove as many 1's as possible, doing +1 in the case of number + 1 has only 1 bit set?          
+contra example: 11 -> 10 -> 1 is better than 11 -> 100 -> 10 -> 1.         
+c. the right logic is:           
+If n is even, right shift it.         
+If n = 3 or n - 1 has set bit (1) <= n + 1, decrement n.        
+otherwise: inncrement n.         
+**method 1**: if n is even, right shift, if n is odd, compare set bit count of n - 1 and n + 1, choose smaller one           
+**method 2**: bitCount for each iteration can be improved by checking the last two digits.           
+if a number ends with 01 or n = 3, then certainly decrementing is the way to go.          
+if it ends with 11, n++ is at least as good as n-- (*011 -> *010 / *100) and even better (>= 3 ones).          
 
-What is not so obvious is what to do with odd numbers. One may think that you just need to remove as many 1's as possible to increase the evenness of the number. Wrong! Look at this example:
 
-111011 -> 111010 -> 11101 -> 11100 -> 1110 -> 111 -> 1000 -> 100 -> 10 -> 1
-And yet, this is not the best way because
-
-111011 -> 111100 -> 11110 -> 1111 -> 10000 -> 1000 -> 100 -> 10 -> 1
-See? Both 111011 -> 111010 and 111011 -> 111100 remove the same number of 1's, but the second way is better.
-
-So, we just need to remove as many 1's as possible, doing +1 in case of a tie? Not quite. The infamous test with n=3 fails for that strategy because 11 -> 10 -> 1 is better than 11 -> 100 -> 10 -> 1. Fortunately, that's the only exception (or at least I can't think of any other, and there are none in the tests).
-
-So the logic is:
-
-If n is even, halve it.
-If n=3 or n-1 has less 1's than n+1, decrement n.
-Otherwise, increment n.
-Here is an example of such a solution in Java:
-
-public int integerReplacement(int n) {
-    int c = 0;
-    while (n != 1) {
-        if ((n & 1) == 0) {
-            n >>>= 1;
-        } else if (n == 3 || Integer.bitCount(n + 1) > Integer.bitCount(n - 1)) {
-            --n;
-        } else {
-            ++n;
-        }
-        ++c;
-    }
-    return c;
-}
-Of course, doing bitCount on every iteration is not the best way. It is enough to examine the last two digits to figure out whether incrementing or decrementing will give more 1's. Indeed, if a number ends with 01, then certainly decrementing is the way to go. Otherwise, if it ends with 11, then certainly incrementing is at least as good as decrementing (*011 -> *010 / *100) or even better (if there are three or more 1's). This leads to the following solution:
-
-public
-    
       
