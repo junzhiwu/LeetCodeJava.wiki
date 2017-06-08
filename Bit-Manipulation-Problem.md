@@ -437,5 +437,16 @@ base case: 1:0, 3: 2
 recursive calls: Integer.MAX_VALUE: 2 + f((n >> 1) + 1), even: 1 + f(n >> 1),         
 odd: trailingOnesNum > 1 ? 1 + f(n + 1) : 1 + f(n - 1)       
 
-
+### 476. Number Complement         
+_input_: 
+_output_:
+**method 1**: num ^ (1 << (highest set bit pos + 1) - 1)          
+**method 2**: ~num + (1 << (highest set bit pos + 1))      
+**method 3**: ~num & (1 << (highest set bit pos) - 1)     
+**method 4**: changing all right bits to 1             
+N = num, N |= (N >> 1), N |= (N >> 2) ... N |= (N >> 16), return N ^ num           
+find the highest bit: int i = 31, while ((num & (1 << i)) == 0) i--        
+make all right bit set: int mask = 1, while (N > 0) mask <<= 1, mask |= 1, N >>>= 1, return num ^ mask       
+ 
+   
       
