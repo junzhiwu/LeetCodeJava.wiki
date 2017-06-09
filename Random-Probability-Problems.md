@@ -24,5 +24,24 @@ _constraints_: The array size can be very large. Solution that uses too much ext
 _essence_: pick once for reservoir with value of target           
 **method 1**: randomly select an int x from 0 to the count of the target(n).       
 if x = 0, set the res as the current index. (k = 1, prb < 1 / n, replace the index)         
-The probability is always 1/i for the ith appeared number = target         
+The probability is always 1/i for the ith appeared number = target          
 
+### Random pick a number between a and b, given a random generator between 0 and 1          
+_input_: number a and b, generator that can produce 0 and 1 with equal probability         
+_output_: a number between a and b, inclusively         
+_constraint_: all numbers in [a, b] are equally likely        
+**method**: generate random number between [a, b] => generate random number between [0, b-a] + a  => use[0, 1] generate a random number between [0, b-a] => use 0, 1 to concatenate number => if 2^(i-1) < b - a <= 2^i, randomly generate i + 1 numbers, check the catenated binary number is in [0, b-a] ? return a + number : try again               
+```
+int OutComeNum = b - a      // 9
+do {
+  result = 0
+  for (i = 0; (1 << i) < OutComeNum; i++) //i = 4 1001 (✔️), 1100 (✘)
+       result = (result << 1) | zeroOneRandom();
+} while (result > OutComeNum);
+``` 
+analysis:           
+the probability we success on a try: 1 - (b - a) / (2 ^ i) < 1 - 2^(i-1) / (2 ^ i) = 1/2           
+successive tries are independent, the probability that > k tries are needed is  <= 1/(2^k)        
+the expected number of tries is <= 1 + 2(1/2)^1 + 3(1/2)^2 + ...  = 1 + 1 + 3/4 + 4/8 + 5/16 converges O(1)        
+each time we generate log(b - a + 1) bits, assuming the 0/1-valued random number generator takes O(1) time       
+the time complexity is O(lg(b-a+1))       
