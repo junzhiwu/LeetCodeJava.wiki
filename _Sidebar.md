@@ -24,6 +24,7 @@
 **Math Problems**         
 * [Math Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems)       
 * [Geometry Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Geometry-Problems)     
+* [Random Probability Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Random-Probability-Problems)
 
 **Stack and Queue Problems**
 * [Stack Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem)         
