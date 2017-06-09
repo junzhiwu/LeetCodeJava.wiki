@@ -66,9 +66,12 @@ There are n bulbs that are initially off. You first turn on all the bulbs. Then,
 _input_: integer n       
 _output_: from 1 to n find the count of perfect square number => (int) sqrt(n)          
 **method 1**: from 1 to n count how many numbers have odd factors           
-**method 2**: from 1 to n count how many numbers have integer squareroot (the number is a square root)          
+check if nth light is on => factor number of n is even (不包括1) => total factor number is odd          
+**method 2**: from 1 to n count how many numbers have integer squareroot (the number is a square root)            
+total factor number is odd => n's square root is an integer => (int) sqrt(n)^2 = n  (tail recursion/iteration)                    
 **method 3**: 1 4 9 16 => 1, 2, 3, 4, so there are (int) sqrt(n) perfect square numbers: return (int) sqrt(n)                         
-    
+n's square root is an integer => n is a perfect square number => count the perfect square numbers
+from 1 to n, all square numbers < n will be 1 4 ... n and the corresponding square roots will be 1 2... sqrt(n)           
 ```         
     1  2  3  4   5  
 1   ✔️ ✔️ ✔️  ✔️  ✔️
