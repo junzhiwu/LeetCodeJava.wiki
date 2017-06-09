@@ -22,11 +22,11 @@ _output_: randomly output the index of a given target number.
 _assumptions_: the given target number must exist in the array.       
 _constraints_: The array size can be very large. Solution that uses too much extra space will not pass the judge.                   
 _essence_: pick once for reservoir with value of target           
-**method 1**: pool size k = 1, n is the count of target value [count]        
-since the distribution of index of target value is unknown
+**method 1**: pool size k = 1, n is the count of target value [count]         
+since the distribution of index of target value is unknown         
 randomly select an int x from 0 to count - 1,         
-if x = 0, replace result with the current target index, (k = 1, prb < 1 / n, replace the index)         
-else no change, the probability is always 1/i for the ith appeared number = target        
+if x = 0, replace result with the current target index, (k = 1, prb < 1 / n, replace the index)            
+else no change, the probability is always 1/i for the ith appeared number = target         
 
 ### Random pick a number between a and b, given a random generator between 0 and 1          
 _input_: number a and b, generator that can produce 0 and 1 with equal probability         
