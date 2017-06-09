@@ -1,19 +1,19 @@
-* [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/data-structure)     
+* [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/Concepts:-data-structure-and-time-analysis)     
 
 **Primitive Problems**
 * [Primitive Type Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Primitive-Types-Basics)      
 * [Bit Manipulation Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem)        
-* [Arithmetic Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Arithmetic-Problem-using-Bit-Manipulation)        
 
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)
 * [Angrams and Palindrome](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)
+* [nested problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-Problems-with-nested-index)      
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
 * [frequency, median & majority](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
 * [conversion among String and Numbers](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-Problems)         
 * [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)          
 * [remove, find  & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
-* [reverse & rotate](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)          
+* [rearrange, reverse & rotate](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)          
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)   
 
 **LinkedList Problems**
@@ -26,10 +26,16 @@
 
 **Stack and Queue Problems**
 * [Stack Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem)         
+* [Heap Problems]()     
 
 **Tree Problems**
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
-* [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems)      
+* [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems)     
+* [Topological Sort Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Topological-Sort-Problems)     
+* [Union Find Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Union-Find-Problems)     
+* [Trier Problems]()     
+* [Segment Tree Problems]()     
+   
 
 **Graph Problems**       
 * [DFS/BFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
@@ -41,7 +47,11 @@
 **Backtracking Problems**
 * [Backtracking Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems) 
 
+**Greedy Problems**      
+* [Greedy Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Greedy-Problem)     
+ 
 **Dynamic Programming Problems**      
 * [DP Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Dynamic-Programming-Problems)     
  
 **Sorting Problems**
+* [Sorting knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Dynamic-Programming-Problems)     
