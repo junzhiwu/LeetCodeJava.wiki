@@ -25,8 +25,21 @@ _essence_: pick once for reservoir with value of target
 **method 1**: pool size k = 1, n is the count of target value [count]         
 since the distribution of index of target value is unknown         
 randomly select an int x from 0 to count - 1,         
-if x = 0, replace result with the current target index, (k = 1, prb < 1 / n, replace the index)            
+if x = 0, replace result with the current target index, (k = 1, prb < 1 / n, replace the index)     
+```
+int result = -1, count = 0;
+for int i = 0 up to len - 1
+   if (nums[i] == target && rand.nextInt(++count) == 0) result = i
+```        
 else no change, the probability is always 1/i for the ith appeared number = target         
+
+### 382. Linked List Random Node        
+_input_: a singly linked list                 
+_output_: a random node's value from the linked list.            
+_constraint_: Each node must have the same probability of being chosen.          
+_follow up_:         
+What if the linked list is extremely large and its length is unknown to you?          
+Could you solve this efficiently without using extra space?           
 
 ### Random pick a number between a and b, given a random generator between 0 and 1          
 _input_: number a and b, generator that can produce 0 and 1 with equal probability         
