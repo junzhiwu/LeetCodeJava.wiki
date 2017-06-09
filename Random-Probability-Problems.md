@@ -15,6 +15,28 @@ k = n, 在 1- n 中生成一个0～1(n)之间的随机数,若小于k/n(k)，替�
 n <= k：         此时每个元素留下的概率均为1。                            
 n = k + 1，  k/k * (1 - k/(k+1) * 1/k) = k/(k+1)      k/(k+1)               
 n = m + 1，  k/m * (1 - k/(m+1) * 1/k) = k/(m+1)      k/(m+1)   （可能和池中k个元素中任何一个替换）
+```       
+### check test case      
+```  
+There are 7 test cases. The answer is YES for the last three test cases (they do judge by the statistics) and NO for the first four.
+
+One thing interesting is that no matter how wrong you are with your sampling algorithm, the code can always pass test cases #1-#4. It is because the first four cases only test if the value you return is in the given list. e.g.:
+
+Test 1:
+["Solution","getRandom"]
+[[[1,2,3]],[]]
+
+If your solution returns 1, 2 or 3, then you are good. To be specific, there is equal probability you'll return any one of these three. But the test case only call getRandom once so it might get any one of them. However, if your code returns -1 then there is no need to run the rest of the test cases.
+
+The last three test cases call getRandom many many times. Test #4 calls getRandom 5000 times on [10,1,10,20,100]
+
+So it is quite clear the statistics should look like this:
+1 -> ~1000 times
+10 -> ~2000 times
+20 -> ~1000 times
+100 -> ~1000 times
+
+There must be a threshold for deviation, and it is totally possible that your correct code generate a result that is out of boundary (shit happens :o), but the probability of that happening might be even smaller than you get a job offer without Leetcode :)           
 ```
 ### 398. Random Pick Index       
 _input_: Given an array of integers with possible duplicates,            
