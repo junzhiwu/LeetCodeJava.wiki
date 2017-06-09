@@ -81,4 +81,23 @@ _essence_: find two closest factors l and w whose product is the input area, l >
 l = area / w, if l * w = area and l - w < minDiff (intial value is area)              
 **method 2**: w decrease from (int) sqrt(area) until l = area / w satisfies that l * w = area            
 
+### 319. Bulb Switcher         
+There are n bulbs that are initially off. You first turn on all the bulbs. Then, you turn off every second bulb. On the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the ith round, you toggle every i bulb. For the nth round, you only toggle the last bulb. Find how many bulbs are on after n rounds.         
+_input_: integer n       
+_output_: from 1 to n find the count of perfect square number => (int) sqrt(n)          
+**method 1**: from 1 to n count how many numbers have odd factors           
+**method 2**: from 1 to n count how many numbers have integer squareroot (the number is a square root)          
+**method 3**: 1 4 9 16 => 1, 2, 3, 4, so there are (int) sqrt(n) perfect square numbers: return (int) sqrt(n)                         
+    
+```         
+    1  2  3  4   5  
+1   ✔️ ✔️ ✔️  ✔️  ✔️
+2   ✔️ ❌ ✔️  ❌  ✔️ 
+3   ✔️ ❌ ❌  ❌  ✔️
+4   ✔️ ❌ ❌  ✔️  ✔️
+5   ✔️ ❌ ❌  ✔️  ❌
+```
+if ith light is still on after ith round, i has even factors that is >= 2 => i has odd factors (including 1)      
+=> i's square root is an integer (e.g. 4 = 2* 2) => i is a perfect square root         
+
 
