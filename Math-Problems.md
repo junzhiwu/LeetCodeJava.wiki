@@ -33,8 +33,18 @@ for i = m - 1 down to 0, j = n - 1 down to 0
   result[i + j + 1] = digit % 10
   result[i + j] = digit / 10
 ```
-
-### LeetCode 204. Count Primes
+### 172. Factorial Trailing Zeroes          
+_input_: an integer n           
+_output_: the number of trailing zeroes in n!.        
+_constranitns_: Your solution should be in logarithmic time complexity.         
+_method_:
+10 is the product of 2 and 5, all trailing 0 is from factors 5 * 2. We need to know how many 2 and 5, and the number of zeros is the minimum of the number of 2 and the number of 5. Since multiple of 2 is more than multiple of 5, the number of zeros is dominant by the number of 5.        
+Multiple of 5 provides one 5, multiple of 25 provides two 5 and so on.          
+Note the duplication: multiple of 25 is also multiple of 5, so a multiple of 25 only provides one extra 5.         
+**method 1**: so the basic solution: n/5 + n/5^2 + n/5^3 + n/5^4 + n/5^5 +...         
+**method 2**: return n == 0? 0 : n / 5 + f(n / 5)      
+         
+### 204. Count Primes
 _input_: a non-negative number               
 _output_: the number of prime numbers less than n.        
 _essence_: check prime    
