@@ -68,6 +68,8 @@ _essence_: check if the count of each character is same, or each character of so
 **method 2**: count the number of each character, check if each char has same count     
 > use HashMap O(n) time and O(n) space      
   use countTable (26) O(n) time and O(1) space          
+_follow up_: What if the inputs contain unicode characters? How would you adapt your solution to such case?
+use countTable[256] instead         
 
 ###  266. Palindrome Permutation          
 _input_:  a string                  
