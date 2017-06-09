@@ -1,13 +1,25 @@
+>  Example Questions Candidate Might Ask for string:
+What about an empty string? Is it a valid palindrome?
+
 ### 9 Palindrome Number         
 _input_: an integer num         
 _output_: whether the integer is a palindrome                  
 _constraintes_: Do this without extra space.              
-_corner case_: negative or 10's multiples -> false 
+_corner case_: negative or 10's multiples -> false          
 **method 1**: get the MSB and LSB, reversely check digits at the two ends         
 msbMask = pow(10, floor(log10(input)), x %= msbMask, x /= 10, msbMask /= 100       
 **method 2**: reverse the second half of the input, then check if 1stHalf = r2ndHalf or r2ndHalf / 10         
 get the reverse of the second half until first half <= reversed second half
 **method 3**: reverse the input and check if the reversed number is same as input O(n) time and O(1) space                     
+
+### 125. Valid Palindrome
+_input_:  a string          
+_output_: if it is a palindrome,        
+_constraint_: considering only alphanumeric characters and ignoring cases.         
+_assumption_: an empty string is a valid palindrome.         
+**method**: use two pointers, skip the nonalphanumeric char and compare two ends O(N) time and O(1)space         
+isValid: Character.isLetterOrDigit(c) or (c >= 'a' && c <= 'z') || (c >= 'A' && c <='Z') || (c >= '0' && c <= '9')            
+isSame: Character.toLowerCase(), compare two chars using ==         
 
 ### 5 Longest Palindromic Substring   
 _input_: String s      
