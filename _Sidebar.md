@@ -10,7 +10,7 @@
 * [nested problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-Problems-with-nested-index)      
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
 * [frequency, median & majority](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
-* [conversion among String and Numbers](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-Problems)         
+* [conversion and Encode/Decode Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems)         
 * [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)          
 * [remove, find  & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
 * [rearrange, reverse & rotate](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)          
