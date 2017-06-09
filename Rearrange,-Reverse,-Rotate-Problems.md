@@ -142,12 +142,12 @@ _corner case_: if the array is null or empty return
 shift the array by 1 step for k times           
 **method 2**: Using Extra Array O(n) time and O(k % n) space     
 every element at index i in the original array is placed at the index (i+k)   
-1st pass: copy the last k numbers into the new array. 
+1st pass: copy the last k numbers into the new array.          
 2nd pass: shift the remaining n - k numbers right to the rotated position, then copy the stored k numbers      
-**method 3**: Using Extra Array O(n) time and O(k % n) space     
-store the last k elements, and shift the first n - k items k steps, then copy the stored k numbers             
-**method 4**: **Cyclic Replacements**  O(n) time and O(1) space     
-**every element at index i in the** original array is placed at the index (i+k)   
+**method 3**: Using Extra Array O(n) time and O(k % n) space          
+copy nums[(i + k) % len] to another array, then copy back         
+**method 4**: **Cyclic Replacements**  O(n) time and O(1) space          
+**every element at index i in the** original array is placed at the index (i+k)       
 1st pass: put the numbers in the new array. 
 2nd pass: copy the new array to the original one.      
 **method 5**: Reverse  O(n) time and O(1) space     
