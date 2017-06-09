@@ -61,7 +61,8 @@ checkPalindromeExtendFrom(s, l, r)
 
 ### 242 Valid Anagram    
 _input_: two String s and t      
-_output_: whether t is an anagram of s      
+_output_: whether t is an anagram of s        
+_assumption_: the string contains only lowercase alphabets.          
 _essence_: check if the count of each character is same, or each character of sorted String is the same      
 **method 1**: sort two string and check if the iteration is equal, O(nlogn) time and O(1) space             
 **method 2**: count the number of each character, check if each char has same count     
