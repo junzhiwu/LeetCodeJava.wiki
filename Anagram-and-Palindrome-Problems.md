@@ -54,4 +54,13 @@ _essence_: check if the count of each character is same, or each character of so
 **method 1**: sort two string and check if the iteration is equal, O(nlogn) time and O(1) space             
 **method 2**: count the number of each character, check if each char has same count     
 > use HashMap O(n) time and O(n) space      
-  use countTable (26) O(n) time and O(1) space
+  use countTable (26) O(n) time and O(1) space          
+
+###  266. Palindrome Permutation          
+_input_:  a string                  
+_output_: if a permutation of the string could form a palindrome.      
+_essence_: check if the number of odd count character is 0 or 1      
+**method 1**: use hashSet to add and remove duplicate, check if the size <= 1 O(n) time and O(n) space              
+**method 2**: use hashMap to count each char then iterate the k-v to check if <= 1 char has odd count         
+**method 3**: use countMap[256] to replace hashMap, improve space in method 2 to O(1)    
+
