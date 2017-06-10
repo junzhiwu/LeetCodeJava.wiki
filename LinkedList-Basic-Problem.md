@@ -1,3 +1,468 @@
+[related link 1](http://leetcodesummary.blogspot.com/2013/09/leetcode-linkedlist-i.html),
+[2](http://blog.csdn.net/fightforyourdream/article/details/16353519)      
+
+> bug:    
+i. 忘记更新next, 忘记return in recursive method          
+ii. 如果用recursion 逆序，void function, if node == null return;         
+iii. delete a node, we should get the previous node -> use dummy node: dummy.next = head;不需要考虑head corner case             
+iv. 使用dummy node 把代码unify,解决Corner case        
+v. recursion: recursive call and termination: first head.next = … return head or head.next         
+
+- [get the property of list](#b1)          
+- [reverse and reorder problems](#b2)            
+- [get the specific node in the list](#b3)
+- [merge list](#b4)
+- [check cycle](#b5)
+- [check intersection](#b6)
+- [remove problem](#b7)
+- [copy list](#b8)
+
+<a name="b1" />    
+     
+## Get the property of the linked list                     
+1. 求单链表中结点的个数: getListLength 
+while (cur != null) len++ cur = cur.next
+return head == null: 0: 1 + getListLength(head.next);        
+
+<a name="b2" />    
+ 
+## reverse problem                    
+### 206 reverse linked list 
+_input_:                  ListNode head           given an single linked list
+output                 ListNode                  reverse the linked list
+Corner Case      null or one node single linked list return head
+solution: one pass
+method 1. copy each value of the list and new a reversed list O(n) time and O(n) space
+method 2 improvement: in place, directly reverse, in place and one pass
+iterative method 从第一个节点开始，一个一个翻转 O(n) time and O(1) space
+* initialize cur and pre (use three pointers, pre, head, and next)
+* in the while loop
+    * only use two updated pre and cur pointers and one local next pointer
+        * save the next, reverse the link: cur.next = pre, update cur and pre 
+    * keep pre position, update cur and pre
+        * save next = cur.next,  cur.next = next.next (update next),
+        * next.next = pre.next (reverse), pre.next = next (update cur)
+recursion: 翻转该节点之后的所有节点,将该节点拼接到翻转后的节点上 O(n) time and O(n) space
+recursive method:
+* base case (end case): null or one node, return the node (new head)
+* recursive call  save the current next
+    *  get the new head (to return)
+    *  reverse 
+        *  next.next = head
+        *  next.next.next = null //         head.next=nul
+* return newHead 
+test case: null, 1-> null, 1->2-> null, 1->2->4->null
+
+2.2. 从尾到头打印单链表:） 
+solutions:
+method 1. use stack: LIFO
+method 2. use recursion, when go to the end then print
+
+92 Reverse Linked List II
+input                   ListNode head int m, n           given an single linked list and two position
+output                 ListNode                                 the linked list after reverse from position m to n
+Corner Case      null or one node single linked list return head
+Assumption and Constraint Given m, n satisfy the following condition: 1 ≤ m ≤ n ≤ length of list.
+思路： 子问题拆解，找到reverse part的边界，记录reverse两端的节点preHead和nextEnd
+dummy.next = head, pre = dummy,经过n-1步到preHead, record 此时的pre 作为preHead, tail = cur = pre.next (第一个点）
+有n-m+1次reverse, save next, cur.next = pre, pre = cur, cur = next 循环结束后 pre = newHead (nth node), cur = nextEnd
+reverse 结束后 把结果接入原来的list中，tail.next = cur, preHead.next = pre
+solution:              
+method 1. use dummy node find preHead, record preHead and tail node, reverse, then combine reversed part to the original
+save next, cur.next = pre, update cur and pre, only use two updated pre and cur pointers and one local next pointer
+method 2. use dummy node find preHead, reverse n-m+1times, cur = pre.next keep pre position, update cur and pre
+save next = cur.next,  cur.next = next.next (update next), next.next = pre.next (reverse), pre.next = next (update cur)
+0->1-> 2-> 3 -> 4 -> 5
+0     1-> 3
+    2  
+24 Swap Nodes in Pairs  k = 2 in reverse nodes in k group
+input                   ListNode head           given an single linked list
+output                 ListNode                   the linked list after swap every two adjacent nodes and return its head.
+Corner Case      null or one node single linked list return head
+Assumption and Constraint Your algorithm should use only constant space. You may not modify the values in the list, only nodes itself can be changed.
+思路：  每次找到连续2个nodes to swap, reverse the nodes: 走到 下个sublist的头部
+                     c  n
+solution:  d1  1  2  3  4  5   =>  2  1  3  4  5
+                         d2                  d2 d1 c  n
+method 1. fail: use two dummy node, d1.next = head, d2.next = head.next, then use d1 to iterate (using next and cur), use
+               d2 to return => bug, first iteration corner case, d1 will result in a loop, not use 
+method 2: use dummy.next = head,  cur = dummy
+while (连续2个非null): local variable: next1 = cur.next, next2 = cur.next.next
+ exchange the node   * next1.next = next2.next,  next2.next = next1 
+ update the newHead after swap and combine the front part: * cur.next  = next2
+ update the cursor point and keep the tail of the swapped front part: * cur = next1
+method 3:  use recursion: repeat operation
+* base case: if head = null or head.next = null return head
+* recursive call: assume the remaining nodes are swapped and returned, swap the nodes, then return the new head
+    * next = head.next, head.next = recurFun(next.next)
+    * next.next = head, return next
+25 Reverse nodes in k group
+input                   ListNode head           given an single linked list
+output                 ListNode                   the linked list after  reverse the nodes of a linked list k .
+Corner Case       If the number of nodes is not a multiple of k then left-out nodes in the end should remain as it is.
+Assumption and Constraint 
+You may not alter the values in the nodes, only nodes itself may be changed.
+Only constant memory is allowed. (in place O(1) 原地 前提：可以原地更改输入）
+Example: Given this linked list: 1->2->3->4->5
+For k = 2, you should return: 2->1->4->3->5
+For k = 3, you should return: 3->2->1->4->5
+思路：  每次找到sublist to reverse, reverse the sublist: 走到 下个sublist的头部
+子问题拆解： 
+1： 找到sublist,每隔k个数，有一个sublist,用counter
+2: 找到sublist以后 reverse sublist dummy = pre = preHead
+     reverse 需要save next, reverse current node, cur.next = pre,  pre = cur, cur = next
+     每次reverse需要 范围外两个node, preHead, nextHead
+     preHead 用于 reverse中的pre, 同时用于得到尾结点 tail = preHead.next (also original first node)
+     nextHead 用于 iteration的terminate 条件（类似null）while (cur !=  nextHead)
+                    也用于reverse结束后list的合并 tail.next = nextHead
+     返回 tail node，同时作为下个sublist的preHead
+     由于preHead.next（tail node) 需要用来合并list, 从tail.next这个node开始reverse
+3: 上一个sublist的tail (原来的head）需要作为下一个sublists的preHead
+solution: 
+method 1. 2 pointers 分别指向两个sublist的头部(区间), dummy node
+method 2. use recursion: 
+* base case: find the k+1th node, if not found return head
+* recursive call:
+    * reverse list with k+1 node as head and get the returned new head (newNext)
+    * reverse the current k nodes with newNext
+    * return the newHead
+143 reorder list
+input                   ListNode head           given an single linked list
+output                 ListNode                   the linked list after  reverse the nodes of a linked list k .
+Corner Case       If the number of nodes is not a multiple of k then left-out nodes in the end should remain as it is.
+Assumption and Constraint 
+You may not alter the values in the nodes, only nodes itself may be changed.
+Only constant memory is allowed. (in place O(1) 原地 前提：可以原地更改输入）
+Example: Given this linked list: 1->2->3->4->5
+For k = 2, you should return: 2->1->4->3->5
+For k = 3, you should return: 3->2->1->4->5
+思路：  每次找到sublist to reverse, reverse the sublist: 走到 下个sublist的头部
+子问题拆解： 
+1： 找到sublist,每隔k个数，有一个sublist,用counter
+2: 找到sublist以后 reverse sublist dummy = pre = preHead
+     reverse 需要save next, reverse current node, cur.next = pre,  pre = cur, cur = next
+     每次reverse需要 范围外两个node, preHead, nextHead
+     preHead 用于 reverse中的pre, 同时用于得到尾结点 tail = preHead.next (also original first node)
+     nextHead 用于 iteration的terminate 条件（类似null）while (cur !=  nextHead)
+                    也用于reverse结束后list的合并 tail.next = nextHead
+     返回 tail node，同时作为下个sublist的preHead
+     由于preHead.next（tail node) 需要用来合并list, 从tail.next这个node开始reverse
+3: 上一个sublist的tail (原来的head）需要作为下一个sublists的preHead
+solution: 
+method 1. 2 pointers 分别指向两个sublist的头部(区间), dummy node
+
+Reverse Second Half of Linked List (Amazon)
+input                        ListNode head,                   head of the linked list
+output                      ListNode   newHead           head of the linked list after reversing the second half
+Assumption            k is non-negative.
+Corner Case           null input or one node return head,
+example:  Given 2->1->3->4->5->6->7->8 变成 2->1->3->4->8->7->6->5 ；
+如果总是为奇数，中间的也要变 5->7->8->6->3->4->2 变成 5->7->8->2->4->3->6,
+solution：find and save the previous point of head of second half list, then reverse the second half, append the new head of reversed list to the origin middle point 
+
+先分开再合并 
+61 rotate list
+input                        ListNode head, int k                  head of the linked list
+output                      ListNode   newHead               head of the linked list after rotating the list to the right by k places
+Assumption            k is non-negative.
+Corner Case           null input or one node or  k % len(list) = 0 return head, else rotate
+example:  Given 1->2->3->4->5->NULL and k = 2,
+return 4->5->1->2->3->NULL.
+思路：需要考虑k > len情况，所以需要先计算长度
+1. find the nth to the last node, then partition the list into two parts, make the second part the first section 
+* k = k mod len,
+* 找到链表倒数第k+1个节点作为新链表的tail node,
+* 把链表分成两部分，倒数第k个结点为新链表的head node, 重新组合两个链表
+2. first reverse all nodes, then reverse the first (k % len)th nodes, then reverse the remaining nodes, then combine them
+3. link the tail of the list with the head, make it a cycle. Then count to the rotate point and cut it.
+* get the length and the tail node
+* iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
+
+
+86 Partition List
+input                   ListNode head           given an single linked list
+output                 ListNode                    partition it such that all nodes less than x come before nodes greater than or equal to x.
+Corner Case      null or one node single linked list return head
+Assumption and Constraint preserve the original relative order of the nodes in each of the two partitions.
+solution: one pass, 先分开再合并 分开分别copy到两个linear structure
+method 1. copy each value of the list into two lists, then append the smaller list to the larger list  O(n) time and O(n) space
+method 2 improvement: save space: in place, directly change the arrow direction  O(n) time and O(1) space
+使用dummy node 把代码unify,解决Corner case
+iterative method 从第一个节点开始，一个一个翻转 O(n) time and O(1) space
+* initialize two dummyNode, two cur pointer, head node as pointer
+* in the while loop
+    * check if val < x, append to smaller list else append to large list
+* append the large list to the smaller list, set the last node.next = null, return smallDummy.next
+
+328 odd even linked list
+input             ListNode head, int k     head of the linked list
+output          ListNode   newHead     head of the linked list after grouping all odd nodes together followed by the even nodes.
+Assumption           
+odd/even is the node number and not the value in the nodes.
+try to do it in place. The program should run in O(1) space complexity and O(nodes) time complexity.
+The relative order inside both the even and odd groups should remain as it was in the input.
+The first node is considered odd, the second node even and so on ...
+Corner Case           null input or one node or two node return head
+example: 
+Given 1->2->3->4->5->NULL,
+return 1->3->5->2->4->NULL
+solution: one pass, 先分开再合并 分开分别copy到两个linear structure
+method 1. copy each value of the list into two lists, then append the smaller list to the larger list  O(n) time and O(n) space
+method 2 improvement: save space: in place, directly change the arrow direction  O(n) time and O(1) space
+1) 使用dummy node 把代码unify,解决Corner case
+iterative method 从第一个节点开始，一个一个翻转 O(n) time and O(1) space
+* initialize two dummyNode, two cur pointer, head node as pointer
+* in the while loop
+    * check if count % 2 == 1, append to odd list else append to even list
+* append the even list to the odd list, set the last node.next = null, return oddlDummy.next
+method 3: use odd and even are both  2 nodes apart for consecutive odd/even nodes
+* keep oddCur = head, evenCur = evenHead = head.next, 
+* while (even not null and even.next not null)
+    * odd.next = odd.next.next, odd = odd.next, 
+    * even.next = even.next.next (or even.next = (updated)odd.next), even = even.next)
+* combine odd and even lists, oddCur.next = evenHead, return head
+2) 使用双指针， odd = head, even = head.next
+* first check the corner case return head (head = null, head.next = null, head.next.next = null)
+* odd = head, even = head.next, evenHead = even, while (even != null and even.next !=null)
+3) condition check: use count or boolean isOdd, each time update isOdd = false when after odd
+* use dummy node for odd and even list, in the end, set even.next = null, return odd.next
+234  Palindrome Linked List
+empty string?  case sensitive? white space is significant? other characters or just alphanumeric characters(letter or digit)?
+input: singly linked list, output: whether it is a palindrome
+constraint and assumption: do it in O(n) time and O(1) space
+corner case:null or one node -> true
+question: can we modify the data structure, O(1) space includes the stack space
+思路：
+1) definition: find the middle point, then use stack or recursion to reverse the first or half list and check if the number is the same O(n) time and O(n) space
+2) reverse the first/second half, then compare the two half sublists O(n) time and O(1) space
+my solution:
+method 01/2: use a stack to reverse the front/second half of the list and compare the second/first half O(n) time and O(n) space (find the head of the second half)
+method 1: reverse and clone the list and compare the clone one with the original one O(n) time and O(n) space (reverse with new nodes)
+method2/3:(modified list) reverse the first/second half then compare with the first/second half O(n) time and O(1) space  (find the node, reverse in place)
+method 4: recursive method O(n) time and O(n) space
+*   base case: the middle element
+    *  how to be at center: reduce length by 2 each time, when length = 0/1 we are at the center
+*  recursive to itself: compare node i to node n- i (rewind the stack)
+    *  each call compare its head to returned node, and then passes returned node.next up the stack, if the value do not match, return false
+    * how to return node and boolean value: wrapper class
+
+3. 查找单链表中的第n个点
+3.1 倒数第K个结点（k > 0）
+19 Remove Nth Node From End of List
+input                   ListNode head, int n          head of the linked list, number 
+output                 ListNode   newHead          head of the linked list after 
+Assumption        n is always valid (n >0 and n在list 长度范围之内, do this in one pass.
+Corner Case      null input return null
+思路:
+* 1. ask 是否 n > len or n <= 0
+* 2. 翻转链表再数
+* 3. 先得到size, 只能从左向右数
+solutions:
+method 1. Primitive Idea: 1st pass count length 2nd pass reach (len - n - 1) th  & remove nth node
+return dummy.next: use dummy node in case of remove the head node
+improvement: access nth node from end in one pass
+follow up 真正的局限在哪里-> 从左边开始一次数到 solution: use another pointer start from nth
+method 2. target node is k nodes apart from the end node. use two pointers, one is k nodes apart from the slower point, then they move at the same speed
+print the Nth Node From End of List
+思路: 除了上述两种方法，还可以用recursion,先到end 节点开始计数，数到n时打印
+
+3.2. 查找单链表的中间结点: getMiddleNode 
+input                   ListNode head, int n          head of the linked list, number 
+output                 ListNode   middle              middle of the linked list  
+Corner Case      null or one node input return null
+思路:
+* get length, then go to the half length position
+* two pointers
+    * slow = fast = dummy, while (fast != null && fast.next != null) slow=slow.next, fast = fast.next.next
+    * slow = head, fast = head.next, while (fast != null && fast.next != null) slow=slow.next, fast = fast.next.next
+        * even: slow -> middle, fast -> last node
+        * odd: slow -> middle, fast -> null
+    * slow = head, fast = head, while (fast != null and fast.next != null) slow = slow.next fast = fast.next.next
+        * slow  is head of second half
+        * even:  fast is null
+        * odd:   fast ->last node (next is null)
+    * slow = head, fast = head, while (fast.next != null and fast.next.next != null) slow = slow.next fast = fast.next.next
+        * slow.next is always head of second half
+        * even:  slow -> middle point (last node of first half), fast (fast.next.next = null)
+        * odd:   slow -> middle point, fast ->last node (next is null)
+
+4. merge k sorted lists:
+21 merge two sorted list  已知两个单链表pHead1 和pHead2 各自有序，把它们合并成一个链表依然有序:
+input                   two  ListNode head            head of the linked list
+output                 ListNode   newHead           newHeader of the linked list  
+Corner Case      one or more is null or empty if (head1 = null) return head2, if (head 2 = null) return head1
+思路:
+1. new node, choose the smaller number to create new node O(n) time and O(n) space
+2. 不需要创建新的节点空间，只需要修改原有节点next。辅助dummy node，比较p1 和p2 的第一个元素那个大，地址赋给dummy node的next 然后递增。最后把剩下的接上即可。注意判断空指针 O(n) time and O(1) space
+3. recursive: O(n) time and O(n) space
+
+23 merge k sorted list 
+input                   k 个  ListNode head            head of the linked list
+output                 ListNode   newHead           newHeader of the merged linked list  
+Corner Case     
+思路:
+1. 每次只merge two list node, O(k^2n) time and O(kn) space (not good especially for the late merge, with one much longer than the other
+2.use heap：first insert the k smallest numbers into the heap,把K sorted List想象成k个柱子，最顶上的是最小值。然后从空中俯瞰，是k个最小值。把这k个最小值排入heap，并作以下一些处理： heap的第一个元素（k个最小值里的最小值，也就是全局最小值）加入新建list；pop_heap, 把heap第一个元素所在的柱子放到heap的末尾；再把这根柱子第一个元素弹出，剩下的元素重新组成这个柱子；再把这根柱子push_back回heap。这样每次能保证没跟柱子的最小值中的最小值可以被选走。
+3. recursive
+5. hasCycle and begin node
+5.1. 判断一个单链表中是否有环: hasCycle 
+5.2. 已知一个单链表中存在环，求进入环中的第一个节点
+input: linked list head node, output: boolean that whether the linked list has cycle
+corner case: null or empty list => null
+思路：when no cycle: pointer in the end is always null, when there is a cycle: node will be repeatedly visited after entering the cycle
+when we check a number or object 是否遍历 ->查重用的data structure  hash set/map O(n) time and O(n) space
+my solution:
+     1. use hash set/map to record the node iterated and this simulate a acyclic linked list, if found a node met before (address), the value of the node is true (hash map<ListNode, Boolean> or just return
+follow up: do this without extra data structure 
+     2. slow/fast pointer 同时出发， move fastPointer at a rate of 2 steps and slowPointer at rate of 1 step 
+* no cycle: fast point will point to null,
+* has cycle: fast and slow point will both enter the cycle, the fast point will chase the slow point
+会不会出现fast 和slow point永不相遇的情况1) f 1 -> s 2 -> meet 3 2) f 1 ->  2 -> s 3 -> 4
+     3. if we can change the data, we set every node we visited point to header, if we met a pointer which is header, we know it’s a loop
+follow up: find the position where the loop begins
+1) use hashMap or hashSet O(n) space and O(n) time
+2) 找到快慢指针的相遇node, 2) check if has cycle 3) 相遇点距离起点距离即链表头到起点距离，把慢指针放在链表头，快指针保持在相遇点， 同速前进再次相遇点即loop起点 O(n) time and O(1) space
+if the Linked List has a cycle, slow and fast pointer will meet at some point.
+when slow pointer enters the loop, after k nodes, fast pointer is in the loop, they are loopsize - k%loopsize nodes away from each other
+if fast node moves two nodes for each node slow moves, they move one node closer to each other on each turn, finaly they will meet after loopsize - k truns. 
+Both will be k nodes to before the front of the loop. set slow point to head, move them at same speed, the next meeting point is the begin point of the loop
+方法一， Floyd 环判断法
+方法二， 遍历链表A ，将元素存入 Set 或者 Hash 中，判断当前节点是否在 Set 或者 Hash 中 
+6. intersection and begin node
+6.1. 判断两个单链表是否相交: isIntersect  
+6.2 求两个单链表相交的第一个节点
+思路: 如果两个链表相交于某一节点，那么在这个相交节点之后的所有节点都是两个链表所共有的。 也就是说，如果两个链表相交，那么最后一个节点肯定是共有的
+solution: 1. iterate the first list and record the end node, then iterate the 2nd list and check if the end node equals to the recorded node (use equals means the same reference)
+O(n+m) time and O(1) space
+160 Intersection of Two Linked lists
+思路: 如果两个链表相交于某一节点，那么在这个相交节点之后的所有节点都是两个链表所共有的。 也就是说，如果两个链表相交，那么最后一个节点肯定是共有的
+input:   two  ListNode head            head of the linked list
+output: the intersection node of the two lists
+assumption and constraint:
+* If the two linked lists have no intersection at all, return null.
+* The linked lists must retain their original structure after the function returns.
+* You may assume there are no cycles anywhere in the entire linked structure.
+* Your code should preferably run in O(n) time and use only O(1) memory.
+corner case:  check if the node’s next is null
+my solution:  
+1. iterate the two lists and record the length and the last node. if end node are and equal, not intersect, else if l1 < l2, iterate l1 and l2 -l1 th node until the same nodes O(n + m) time and O(n) space 
+* Get the length of the two lists.
+* Align them to the same start point.
+* Move them together until finding the intersection point, or the end null
+2. use two iterations: O(n) time and O(1) space
+* 1st iteration: reset the pointer of one linkedlist to the head of another linkedlist after it reaches the tail node.
+* 2nd iteration: we will move two pointers until they points to the same node. Our operations in first iteration will help us counteract the difference.
+* if two linkedlist intersects, the meeting point in second iteration must be the intersection point.
+* If the two linked lists have no intersection at all, then the meeting pointer in second iteration must be the tail node of both lists, which is null
+
+Floyd 环 可以用来解决很多链表相关的问题，链表环路相关的问题是面试和笔试经常考的。具体可以从如下几个方面出题:
+1. 如果判断两个链表是否相交，并找到相交节点
+* 方法一，暴力法: 链表 A 与 链表B 中的每个节点都比较，如果有相等的元素则证明有环
+* 方法二，只需要判断两个链表的尾节点是否相等就行了，因为相交的链表的尾节点一定相等(@Kee 提供的思路)
+* 方法三，使用两个stack， 将两个链表的节点分别存入 stack A 和 stack B，然后分别从 stack A 和 B 的栈顶弹出节点比较，当两个节点的值不相等时，则上一个节点就是相交的节点，也证明了两条链表是相交的
+* 方法四，将链表A的节点存入 Set A 中，然后依次遍历 链表B ，判断B的节点是否可以加入 Set A 中（也可以将其存入 Hash 中)
+* 方法五， 将链表A和B 的所有节点的 后继节点 存入数组C中，然后求数组C中第一个重复的元素(这其实就是不改变原数组，求重复元素的方案)。
+* 方法六，分别求出链表A 和 B 的长度，假设 A 链表比 B 链表长 d 个节点，然后 从 A 链表的表头开始先动 d 次，然后同时移动 A , B的指针，判断节点是否相等。
+
+7. delete node
+7.1 给出一单链表头节点pHead和一节点pToBeDeleted，O(1)时间复杂度删除节点pToBeDeleted: delete 
+input: head node of a single linked list and access to the node to be deleted 
+assumption and constraint: O(1)时间复杂度删除节点tBeDeleted
+corner case:  check if the node’s next is null 
+思路：
+1. primitive idea: 用dummy node, 遍历找到该节点的前一个节点让节点的前一个节点指向该节点的下一个节点O(n) time
+2. 链表中的每个节点结构都是一样的，把该节点的下一个节点的数据复制到该节点 然后删除下一个节点。note the tail node只能用常见的方法来操作，先找到前一个节点，但总体的平均时间复杂度还是O(1)
+
+7.2 给出一单链表和节点to be deleted
+237 delete node in linked list
+input: access to the node to be deleted 
+assumption and constraint: delete a node (except the tail) in a singly linked list
+corner case:  check if the node’s next is null
+my solution:  if node’s next is null, node = null, else node.val = node.next.val, node.next = node.next.next;
+
+7.3 remove elements of the same value
+203 remove linked list elements
+input:    ListNode head , int val           head of the linked list, the target number
+output:  the linked list after removal of the nodes of value val
+corner case:  if head is null return null
+my solution:  note the corner case of head node
+1. primitive idea: first check head and consecutive target nodes and update head, then check the next values
+2. first check the null case and next nodes of head node, return head.next when head node is target node, otherwise just return head node 
+3. use dummy node to avoid the corner case of header
+3. use recursion
+* base case: if head == null return head
+* recursive call, first get the remaining list begin at next node of head, head.next = f(head.next)
+* termination: if head is target node, return head.next, else return head
+
+7.3 remove duplicates from sorted linked list
+83 remove duplicates from sorted linked list
+input:    ListNode head            head of the linked list, the target number
+output:  the linked list after removal of the duplicate value
+corner case:  if head is null return null
+my solution:  
+0. use hashSet
+1. use dummy node, while (head.next != null), return dummy.next
+* if (head.val == head.next.val) head = head.next.next, else head = head.next
+2. recursion: 
+* base case: if head = null or head.next = null return head (<=1 head)
+* recursive call:
+    * head.next = f(head.next)
+* return head.val == head.next.val? head.next: head;
+82 remove duplicates from sorted linked list II
+input:    ListNode head            head of the linked list, the target number
+output:  the linked list after removal of the values that have duplicates
+corner case:  if head is null return null
+my solution:  
+1. use dummy node, and two pointers -pre and cur
+* pre pointer to trace the last non duplicate node, cur pointer to iterate the duplicates and find  the end node 
+* initial: pre = dummy, cur = head
+* if met duplicate 【while( cur.next != null and cur.val = cur.next.val)】, move cur to the end node: 【cur = cur.next】
+* if no duplicate found, i.e.【 if (pre = cur) 】just move pre pointer one step【pre = pre.next】
+* after met duplicate and move cur to the end node, i.e. 【if (pre.next != cur)】remove duplicates 【pre.next = cur.next】
+* update cur node: cur = cur.next
+2. recursion: 
+* base case: if head = null or head.next = null return head (<=1 head)
+* recursive cal and terminationl:
+    * if current node is not unique, return deleteDuplicates with head.next. 
+        * if (head.next != null && head.val = head.next.val)
+            * while  (head.next != null && head.val = head.next.val) head = head.next
+            * return deleteDuplicates (head.next)
+    * If current node is unique, link it to the result of next list made by recursive call. 
+        * else head.next = deleteDuplicates (head.next) return head
+8. Copy Linked List
+138 Copy List with Random Pointer 
+A linked list is given such that each node contains an additional random pointer which could point to any node in the list or null.
+input                   single ListNode head,                 old head of the linked list 
+output                 RandomListNode   newHead     new head of the deep  copied linked list l
+Corner Case      null input return null
+question: can we change input?
+
+思路: deep copy:创建额外与之相同的链表
+1. Primitive idea: first copy all the nodes with next nodes O(n), second copy all the random nodes
+*  use hashMap to map the node to its index, then use the index to get the node
+    * find with O(1) time using hash map<RandNode, index>
+*  how to find linked nodes in second pass?
+    * 以最快的方式建立从上到下（原来的2指向新的2）对应关系, 并以最快的方式找到新创建的点 在second pass
+* O(n^2) time: 进行2次扫描， 每次对每个节点扫描一次,查找node O(n) time, 
+* O(n) space: 存了每个节点的对应关系，
+2.  improvement:  map original node to copied node, avoid traversing index to find the copied node(O(1))
+* O(n) time and O(n) space
+3.  improvement:  one pass: next pointer 和random pointer 本质没有区别
+* map original node to new copied node, map “next” and “random” to new copied node (if not mapped yet)
+3.  space complexity improvement
+* not use extra space to keep track of the new nodes, associate the original node with its copy node in a single linked list.
+* assumption: can change input, or after change then restore the input
+solutions:
+1.first pass 先copy 所有的node和next pointer , second pass: copy 所有的random pointer, use hash map
+* index and copy each node following “next” sequence, map the index to the copy node, second pass use index
+* copy each node following “next” sequence, map the origin node to copied node, second pass use node
+* copy and map, one pass, map original node, next and random node (if not mapped yet)
+2. use pointers instead of using hashMap
+* Iterate the original list and duplicate each node. The duplicate of each node follows its original immediately.
+* Iterate the new list and assign the random pointer for each duplicated node.
+* Restore the original list and extract the duplicated nodes.
+
+
 ### Remove, Reorder, Reverse     
 ### 138 Copy List with Random Pointer      
 input: head node of a single random LinkedList     
@@ -36,4 +501,7 @@ get(k,v): use hash table to get the node
 ```
 **method 2**: use LinkedHashMap(initialCapacity, loadFactor, accessOrder)        
 In the constructor, set the [access order mode](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html#LinkedHashMap-int-float-boolean-): true for access-order, false for insertion-order         
-[Override removeEldestEntry](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html#removeEldestEntry-java.util.Map.Entry-): automatically remove the least recent one when the size of map exceeds the capacity.
+[Override removeEldestEntry](https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html#removeEldestEntry-java.util.Map.Entry-): automatically remove the least recent one when the size of map exceeds the capacity.          
+
+
+
