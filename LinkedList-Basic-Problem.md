@@ -384,28 +384,25 @@ assumption and constraint: O(1) time-complexity
 corner case:  check if the node’s next is null 
 **method 1**. primitive idea: 用dummy node, 遍历找到该节点的前一个节点让节点的前一个节点指向该节点的下一个节点O(n) time         
 **method 2**. 链表中的每个节点结构都是一样的，把该节点的下一个节点的数据复制到该节点 然后删除下一个节点。                
-exception: the tail node only applicable for method 1，amortized time: O(1)
+exception: the tail node only applicable for method 1，amortized time: O(1)       
 
-7.2 给出一单链表和节点to be deleted
-237 delete node in linked list
-input: access to the node to be deleted 
-assumption and constraint: delete a node (except the tail) in a singly linked list
-corner case:  check if the node’s next is null
-my solution:  if node’s next is null, node = null, else node.val = node.next.val, node.next = node.next.next;
+### 237. Delete Node in a Linked List       
+_input_: access to the node in a singly linked list to be deleted         
+_assumption_: the node to be removed is not the tail of the singly linked list         
+_corner case_:  check if the node’s next is null          
+**method**: 把该节点的下一个节点的数据复制到该节点 然后删除下一个节点     
+if node’s next is null, node = null         
+else node.val = node.next.val, node.next = node.next.next;
 
-7.3 remove elements of the same value
-203 remove linked list elements
-input:    ListNode head , int val           head of the linked list, the target number
-output:  the linked list after removal of the nodes of value val
-corner case:  if head is null return null
-my solution:  note the corner case of head node
-1. primitive idea: first check head and consecutive target nodes and update head, then check the next values
-2. first check the null case and next nodes of head node, return head.next when head node is target node, otherwise just return head node 
-3. use dummy node to avoid the corner case of header
-3. use recursion
-* base case: if head == null return head
-* recursive call, first get the remaining list begin at next node of head, head.next = f(head.next)
-* termination: if head is target node, return head.next, else return head
+### 203 remove linked list elements
+_input_:   the head of input singly linked list and the target value val           
+_output_:  the head of the linked list after removing all elements that have value val.          
+_corner case_:  the list is empty: head = null => return null
+**method 1**: use dummy node, just check next node value                   
+**method 2**: head recursion:          
+remove element for current node's next        
+check current node's value, if it is target return head.next, else return the head
+**method 3**: avoid using dummy node, check next node's value since the second node, check head when return         
 
 7.3 remove duplicates from sorted linked list
 83 remove duplicates from sorted linked list
