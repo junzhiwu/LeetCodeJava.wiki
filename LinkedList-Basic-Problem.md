@@ -26,7 +26,7 @@ return head == null: 0: 1 + getListLength(head.next);
 
 <a name="b2" />    
  
-## reverse problem                    
+## reverse and reorder problems                         
 ### 206 reverse linked list 
 _input_:                  ListNode head           given an single linked list
 output                 ListNode                  reverse the linked list
@@ -246,6 +246,9 @@ method 4: recursive method O(n) time and O(n) space
     *  each call compare its head to returned node, and then passes returned node.next up the stack, if the value do not match, return false
     * how to return node and boolean value: wrapper class
 
+<a name="b3" />    
+     
+## Get the specific node of the linked list          
 3. 查找单链表中的第n个点
 3.1 倒数第K个结点（k > 0）
 19 Remove Nth Node From End of List
@@ -285,7 +288,9 @@ Corner Case      null or one node input return null
         * slow.next is always head of second half
         * even:  slow -> middle point (last node of first half), fast (fast.next.next = null)
         * odd:   slow -> middle point, fast ->last node (next is null)
-
+<a name="b4" />    
+     
+## merge list          
 4. merge k sorted lists:
 21 merge two sorted list  已知两个单链表pHead1 和pHead2 各自有序，把它们合并成一个链表依然有序:
 input                   two  ListNode head            head of the linked list
@@ -303,7 +308,10 @@ Corner Case
 思路:
 1. 每次只merge two list node, O(k^2n) time and O(kn) space (not good especially for the late merge, with one much longer than the other
 2.use heap：first insert the k smallest numbers into the heap,把K sorted List想象成k个柱子，最顶上的是最小值。然后从空中俯瞰，是k个最小值。把这k个最小值排入heap，并作以下一些处理： heap的第一个元素（k个最小值里的最小值，也就是全局最小值）加入新建list；pop_heap, 把heap第一个元素所在的柱子放到heap的末尾；再把这根柱子第一个元素弹出，剩下的元素重新组成这个柱子；再把这根柱子push_back回heap。这样每次能保证没跟柱子的最小值中的最小值可以被选走。
-3. recursive
+3. recursive       
+<a name="b5" />    
+     
+## Check cycle                    
 5. hasCycle and begin node
 5.1. 判断一个单链表中是否有环: hasCycle 
 5.2. 已知一个单链表中存在环，求进入环中的第一个节点
@@ -328,6 +336,9 @@ if fast node moves two nodes for each node slow moves, they move one node closer
 Both will be k nodes to before the front of the loop. set slow point to head, move them at same speed, the next meeting point is the begin point of the loop
 方法一， Floyd 环判断法
 方法二， 遍历链表A ，将元素存入 Set 或者 Hash 中，判断当前节点是否在 Set 或者 Hash 中 
+<a name="b6" />    
+     
+## Check intersection                        
 6. intersection and begin node
 6.1. 判断两个单链表是否相交: isIntersect  
 6.2 求两个单链表相交的第一个节点
@@ -363,7 +374,9 @@ Floyd 环 可以用来解决很多链表相关的问题，链表环路相关的�
 * 方法四，将链表A的节点存入 Set A 中，然后依次遍历 链表B ，判断B的节点是否可以加入 Set A 中（也可以将其存入 Hash 中)
 * 方法五， 将链表A和B 的所有节点的 后继节点 存入数组C中，然后求数组C中第一个重复的元素(这其实就是不改变原数组，求重复元素的方案)。
 * 方法六，分别求出链表A 和 B 的长度，假设 A 链表比 B 链表长 d 个节点，然后 从 A 链表的表头开始先动 d 次，然后同时移动 A , B的指针，判断节点是否相等。
-
+<a name="b7" />    
+     
+## remove problem           
 7. delete node
 7.1 给出一单链表头节点pHead和一节点pToBeDeleted，O(1)时间复杂度删除节点pToBeDeleted: delete 
 input: head node of a single linked list and access to the node to be deleted 
@@ -429,6 +442,9 @@ my solution:
             * return deleteDuplicates (head.next)
     * If current node is unique, link it to the result of next list made by recursive call. 
         * else head.next = deleteDuplicates (head.next) return head
+<a name="b8" />    
+     
+## copy problem                     
 8. Copy Linked List
 138 Copy List with Random Pointer 
 A linked list is given such that each node contains an additional random pointer which could point to any node in the list or null.
