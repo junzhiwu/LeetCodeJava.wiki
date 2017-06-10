@@ -58,6 +58,19 @@ ii If both nums1 and nums2 are so huge that neither fit into the memory, sort th
  read (let's say) 2G of each into memory using the 2 pointer technique, then read 2G more from the array that has been exhausted. Repeat this until no more data to read from disk.external sorting: http://faculty.simpson.edu/lydia.sinapova/www/cmsc250/LN250_Weiss/L17-ExternalSortEX2.htm         
 iii using Map-Reduce paradigm.          
 
+###  360. Sort Transformed Array          
+_input_: a sorted array of integers nums and integer values a, b and c.        
+_output_: Apply a function of the form f(x) = ax2 + bx + c to each element x in the array, return the array in sorted order.          
+_constraints_: Expected time complexity: O(n)          
+**method 1**: apply function then sort the result array         
+**method 2**: two pointers O(n) time + property of quadratic function curve           
+if a > 0, parabolic is opening up, the mapped value at two ends are larger than that in the middle          
+compare the mapped two ends, write the larger one to the right                 
+if a = 0, linear function, compare the mapped value at two ends, write the large one to the right       
+if a < 0, parabolic curve opens down, the mapped value at two ends are smaller than that in the middle       
+compare the mapped two ends, write the smaller one to the left         
+
+
 ### 252. Meeting Rooms       
 _input_:  an array of array [si, ei] start and end time of meetings                  
 _output_: wether a person can attend all meetings              
