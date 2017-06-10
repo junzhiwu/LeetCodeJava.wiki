@@ -3,6 +3,13 @@ multiplication: if one factor is 0, return 0
 division: avoid the case where the divisor is 0          
 power: exponent = 0 or base is 1: return 1          
 
+### 412 FizzBuzz
+_essence_： 被3 整除”Fizz”,被5整除“Buzz”, 被15整除”FizzBuzz"
+if i % 3 = 0 and i % 5 = 0 list.add(fizzBuzz)
+else if i % 3=0 list.add(fizz)
+else if i % 5 =0 list.add(buzz)
+else list.add(Integer.toString(i))
+
 ### LeetCode 2 Add Two Numbers           
 
 ### LeetCode 66 Plus One        
