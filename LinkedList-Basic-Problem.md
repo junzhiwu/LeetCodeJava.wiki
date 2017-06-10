@@ -377,14 +377,14 @@ Floyd 环 可以用来解决很多链表相关的问题，链表环路相关的�
 <a name="b7" />    
      
 ## remove problem           
-7. delete node
-7.1 给出一单链表头节点pHead和一节点pToBeDeleted，O(1)时间复杂度删除节点pToBeDeleted: delete 
-input: head node of a single linked list and access to the node to be deleted 
-assumption and constraint: O(1)时间复杂度删除节点tBeDeleted
+i.已知单链表的头节点pHead和待删除的节点pToBeDeleted，删掉该节点             
+_input_: head node of a single linked list and access to the node to be deleted        
+_output_: the head of the result list after removing that node       
+assumption and constraint: O(1) time-complexity          
 corner case:  check if the node’s next is null 
-思路：
-1. primitive idea: 用dummy node, 遍历找到该节点的前一个节点让节点的前一个节点指向该节点的下一个节点O(n) time
-2. 链表中的每个节点结构都是一样的，把该节点的下一个节点的数据复制到该节点 然后删除下一个节点。note the tail node只能用常见的方法来操作，先找到前一个节点，但总体的平均时间复杂度还是O(1)
+**method 1**. primitive idea: 用dummy node, 遍历找到该节点的前一个节点让节点的前一个节点指向该节点的下一个节点O(n) time         
+**method 2**. 链表中的每个节点结构都是一样的，把该节点的下一个节点的数据复制到该节点 然后删除下一个节点。                
+exception: the tail node only applicable for method 1，amortized time: O(1)
 
 7.2 给出一单链表和节点to be deleted
 237 delete node in linked list
