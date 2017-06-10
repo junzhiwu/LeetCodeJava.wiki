@@ -1,3 +1,13 @@
+> recursion is the key in the backtracking programming: we backtrack to find the solution        
+```
+pick a starting point        
+while (problem is not solved)    
+     for each path from the starting point 
+         if the selected path is safe 
+            select it and make recursive call to rest of the problem           
+            if recursive calls return true, return true
+            else undo the current move 
+     if none of the move works out, return false
 ### BackTracking general idea: solve the problem to find all possible valid cases       
    【brute force】: draw a tree to represent the solution space, use dfs (bfs)iteration to track all the nodes     
     ~ ending condition: check if we reach down to the leaf node     
