@@ -59,11 +59,27 @@ requirement: can change the input? order needs to remain? only care the satisfie
 
 ### 27. remove element          
 _input_: int array          
-_output_:new array length after the value removed         
+_output_: new array length after the value removed         
 _assumption:_ the order can be changed, constraint: remove in place with constant memory        
 _subproblems:_ find element, remove the element: overwrite or swap it with non-targeted value          
 **method 1**. iterate the array and overwrite the array (removing the target element and keep the order) O(n) time and O(1) space         
 **method 2**. iterate the array and swap the value indexed by increasing index (result) with the "last non-target element" and shrink the range of array O(n) time and O(1) space        
+
+### 283 move zeroes
+input: int array, move the zeros to the end (no output)            
+constraint:          
+in-place without making a copy          
+minimize the total number of operation           
+maintaining the relative order of the non-zero elements.         
+**method 0**. create another array, write the non-zero number of the original array into the new array           
+O(n) time and O(n) space        
+**method 1**. rewrite the non-zero numbers in order, then set the remaining position to 0         
+O(n) time O(1) space           
+improve:  A simple realization is for a non-0 number, the correct position can be its current position or an earlier position. to avoid writing zero in the second for loop        
+All elements before the slow pointer (lastNonZeroFoundAt) are non-zeroes.       
+All elements between the current and slow pointer are zeroes            
+**method 2**. iterate the array, when we met a non-zero number, we swap it with the next ordered position.           O(n) time and O(1) space           
+**method 3**. iterate the array, when met zero, reverse the array, then reverse the array again (without the zero), shrink the array ( left nonzero, right zero) O(kn) time and O(1) space               
 
 ### 26. Remove Duplicates from Sorted Array          
 _input_: a sorted integer array  
