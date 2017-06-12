@@ -31,23 +31,27 @@ _input_: a digit string
 _output_: all possible letter combinations that the number could represent.         
 _assumption and constraints_: Although the above answer is in lexicographical order, your answer could be in any order you want.           
 _corner case_: null input -> empty list        
-_essence_: build and traverse the solution tree, return the list of the leaves nodes       
+_essence_: build and traverse the solution tree, return the list of the leaves nodes        
+for each index of input, there are mapping[digits.charAt(index)].length() possibilities             
 **method 1**: backTracking with recursion + private static final mapping list       
-backtrack(input, output, tempResult, recIndex)           
+backtrack(input, output, tempResult, recIndex), recIndex is current digit index                   
 ```  
- if recIndex = digits.length result.add(tempResult) and return   //base case  
- for each letter of all mapping[digits[recIndex] - '0']  //recursive call
-     tempResult[recIndex] = letter
-     backTrack(input, output, tempResult, recIndex + 1)         
+if recIndex = digits.length  
+  result.add(tempResult) and return   //base case  
+for each letter of all mapping[digits[recIndex] - '0']  //recursive call
+  tempResult[recIndex] = letter //update tempResult
+  backTrack(input, output, tempResult, recIndex + 1)         
 ```
-**method 2**: nested loops, for each iteration (index), use result list store the tempt all possibilities, then extract each string and add the new result after updating it              
+**method 2**: nested loops + FIFO                 
+for each iteration (index), extract the non-updated tempResult from last iteration (result.peek().length == i)         
+for the current digit, get the mapped all possibilities, add all possiblities of tempResult + currentLetter            
 ```
  for i = 0 up to digit.length - 1   
      int index = Character.getNumericValue(digits.charAt(i));
      while (result.peek().length() == i) {//when the tempResult is from last iteration     
-        String tmpString = result.remove();//extract the 
+        String tmpResult = result.remove();//extract the 
         for (char c : numbers[index].toCharArray())
-            result.add(tmpString + c);
+            result.add(tmpResult + c);
 ```   
 
 ### 93. Restore IP Addresses          
