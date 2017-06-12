@@ -8,6 +8,8 @@ while (problem is not solved)
             if recursive calls return true, return true
             else undo the current move 
      if none of the move works out, return false
+```
+
 ### BackTracking general idea: solve the problem to find all possible valid cases       
    【brute force】: draw a tree to represent the solution space, use dfs (bfs)iteration to track all the nodes     
     ~ ending condition: check if we reach down to the leaf node     
@@ -15,11 +17,103 @@ while (problem is not solved)
     ~ decision region: searching method and state definition         
     ~ parameters are used to indicate current position and solution set (list)       
     ~ pruning method: set, string, sort, map    
-   【recursion】: helper(input, pos, path, result), find the relation between nth and n+1 th level     
-    ~ the primitive parameter state is not stored in recursion      
-    ~ while the state of a global variable or a reference variable is stored    
-      ~~ if we need to add the current result List<> into result, we need to new ArrayList<>(list) to store the state    
+   【recursion】: backTrack(input,result, path, pos), find the relation between nth and n+1 th level          
+```
+    pos: recursion index, path: tempPartialResult          
+    if we need mapping list, we need to create a private static final variable outside of the backTrack function               
+    the primitive parameter state is not stored in recursion      
+    while the state of a global variable or a reference variable is stored    
+        if we need to add the current result List<> into result, we need to new ArrayList<>(list) to store the state    
+```
+## Combination Problems         
+### P17. Letter Combinations of a Phone Number           
+_input_: a digit string             
+_output_: all possible letter combinations that the number could represent.         
+_assumption and constraints_: Although the above answer is in lexicographical order, your answer could be in any order you want.           
+_corner case_: null input -> empty list        
+_essence_: build and traverse the solution tree, return the list of the leaves nodes       
+**method 1**: backTracking with recursion + private static final mapping list       
+backtrack(input, output, tempResult, recIndex)           
+```  
+ if recIndex = digits.length result.add(tempResult) and return   //base case  
+ for each letter of all mapping[digits[recIndex] - '0']  //recursive call
+     tempResult[recIndex] = letter
+     backTrack(input, output, tempResult, recIndex + 1)         
+```
+**method 2**: nested loops, for each iteration (index), use result list store the tempt all possibilities, then extract each string and add the new result after updating it              
+```
+ for i = 0 up to digit.length - 1   
+     int index = Character.getNumericValue(digits.charAt(i));
+     while (result.peek().length() == i) {//when the tempResult is from last iteration     
+        String tmpString = result.remove();//extract the 
+        for (char c : numbers[index].toCharArray())
+            result.add(tmpString + c);
+```   
 
+### 93. Restore IP Addresses          
+_input_: a string containing only digits            
+_output_: restore it by returning all possible valid IP address combinations.           
+_essence_: place the three "." among the digits, make the split numbers into 4 valid part with value in [0, 255]        
+**method 1**: backTracking with recursion(input, result, tempResult, recIndex)      
+each time we remove a part from input, if the part is valid, add it to tempResult + ".", recIndex <= 4 parts          
+```       
+if (recIndex = 4) //base case   
+   if s.length() = 0 //no remaining in input, all digits are partitioned     
+       result.add(tempResult.substring(0, tempResult.length - 1) //avoid the last "."
+   return 
+for i = 1 to 3 //recursive call 
+  extract = s.substring(0, k)  
+  if extract is valid
+     backTrack(s.substring(k), result, tempResult + extract + ".", recIndex + 1)
+```       
+**method 2**: backTracking with recursion(input, result, tempResult, int recIndex, startIndex)         
+recIndex <= 4, partition the input into 4 parts       
+each part we try different substring input.substring(startIndex, startIndex + i), i = 1 - 3     
+```
+if (recIndex = 4) //base case   
+   if s.length() = startIndex //no remaining in input, all digits are partitioned     
+       result.add(tempResult) 
+   return 
+for i = 1 up to 3 //recursive call 
+   extract = s.substring(startIndex, startIndex + i)  
+   if extract is valid
+      backTrack(s, result, tempResult + extract + (recIndex == 3? "": "."), recIndex + 1, startIndex + i)
+```
+**method 3**: nested loops, for each iteration (index) to add ".", we iterate at most 3 digits                       
+```
+for i = 1 to 4 and i < len - 2  
+  final String first = s.substring(0, i)
+  if isValid(first) //first is in [0, 255] (len <= 3, if s.startsWith("0") len == 1)       
+    for j = 1 to 4 and j + i < len - 1
+      final String second = s.substring(i, j)
+      if isValid(second)  
+        for k = 1 to 4 and k + j + i < len - 1
+          final String three = s.substring(j + i, k + j + i), four = s.substring(k + j + i)
+          if both three and four are valid 
+             result.add(first + "." + second + "." + three + "." + four)
+return result
+```   
+
+### 22. Generate Parentheses
+_input_: int n (n pairs of parentheses) + A mapping of digit to letters                       
+_output_: generate all combinations of well-formed parentheses         
+_assumption and constraints_: Although the above answer is in lexicographical order, your answer could be in any order you want.        
+_corner case_: null input -> empty list        
+_essence_: build and traverse the solution tree, return the list of the leaves nodes                
+**method 1**: based on the () for each position O(n*n!) time and O(n^2) space          
+for each String on the current level, there are (String.len + 1) possible String on next level, each with a () added at the position of from 0 to (String.len)th position in the current list.     
+adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
+_trick_: use set to avoid duplicate     
+**method 2**: based on the position for each element O(n*n!) time and O(n) space      
+brute force: dfs(recursion)         
+initial case: there are n ( and n ) left, each time we add a "(" (or ")") at the current position     
+check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if not, return  
+check if the end condition (0 ( and 0)) is satisfied, add into the result     
+StringBuilder/StringBuffer need to be reset the length after recursive call (since state is stored)     
+**method 3**: dfs recursion with pruning, check constraints before next recursive call    
+check if the end condition (0 ( and 0)) is satisfied, add into the result     
+check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if so, make recursive call 
+ 
 ### P46. Permutation
 _input_: int array num              
 _output_: permutation list     
@@ -64,26 +158,7 @@ use set to check if we met a duplicate number
 only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
 no need to add and remove in the iteration
 
-### P22. Generate Parentheses
-_input_: int n (n pairs of parentheses)             
-_output_: generate all combinations of well-formed parentheses     
-_assumption and constraints_: 1 number of ( >= number of ), 2 numbers <= 2* n, 3 the last parenthese is )      
-_corner case_: null input -> empty list        
-_essence_: build and traverse the solution tree, return the list of the leaves nodes       
-**method 1**: based on the () for each position O(n*n!) time and O(n^2) space          
-for each String on the current level, there are (String.len + 1) possible String on next level, each with a () added at the position of from 0 to (String.len)th position in the current list.     
-adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
-_trick_: use set to avoid duplicate     
-**method 2**: based on the position for each element O(n*n!) time and O(n) space      
-brute force: dfs(recursion)         
-initial case: there are n ( and n ) left, each time we add a "(" (or ")") at the current position     
-check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if not, return  
-check if the end condition (0 ( and 0)) is satisfied, add into the result     
-StringBuilder/StringBuffer need to be reset the length after recursive call (since state is stored)     
-**method 3**: dfs recursion with pruning, check constraints before next recursive call    
-check if the end condition (0 ( and 0)) is satisfied, add into the result     
-check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if so, make recursive call 
- 
+
 ### P254. Factor Combinations
 _input_: int number       
 _output_: all possible combinations of its factors     
