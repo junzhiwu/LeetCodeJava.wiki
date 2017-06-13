@@ -4,7 +4,10 @@ Bit manipulation reduces the need to loop over a data structure and speed up cal
 - [Arithmetic Operations](#b2)            
 - [Find specific number](#b3)
 - [count bits](#b4)
-- [bit mask](#b5)
+- [bit mask](#b5)         
+
+421, 411, 401, 393, 389, 320, 
+
 <a name="b1" />    
      
 ## Bit manipulation basics          
@@ -59,7 +62,7 @@ _output_:sum of a and b, you are not allowed to use the operator + and -.
 **method 1**: sum =  a ^ b, carry: a & b    
 return b = 0?  a : sum((a ^ b), (a & b) << 1)       
 
-** Multiplication of Two Integers**          
+**Multiplication of Two Integers**          
 _input_: two integers a and b,      
 _output_:product of a and b, you are not allowed to use the operator + and -,* and /        
 **method 1**: calculate sum(a, result) b times       
@@ -272,7 +275,6 @@ for (int i = 0; i <= s.length() - 10; i++)
      if (!sequences.add(sequence) && repeatSequences.add(sequence)) 
          result.add(sequence);
 ```
-
 
 ### 338. Counting Bits     
 _input_: a non-negative integer number num     
