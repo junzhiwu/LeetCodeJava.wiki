@@ -28,6 +28,47 @@ iii. leading zeros(default result = 0)
 iv. if the number > maxdivide10 or (number = maxdivide10 and current digit = 8) return min/max       
 return sigh * number                    
 
+### 13. Roman to Integer           
+_input_: a Roman numeral         
+_output_: convert it to an integer.           
+_constraints and assumptions_: Input is guaranteed to be within the range from 1 to 3999.       
+_essence_: 1. map char to integer: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1,000          
+**method 1**: result += map.get(s.charAt(i)) except 6 cases:          
+I placed before V or X indicates 1 less, so 4 is IV (1 less than 5) and nine is IX (1 less than 10)         
+X placed before L or C indicates 10 less, so 40 is XL (10 less than 50) and ninety is XC (10 less than a 100)         
+C placed before D or M indicates a 100 less, so 400 is CD (100 less than 500) and 900 is CM (100 less than 1000)          
+**method 2**: solve the rule, check if the continuing two chars are in the below situation          
+s.charAt[i] < s.charAt[i+1] if so result should MINUS a[s.charAt[i] -‘A’]          
+else result should add a[s.charAt[i] -‘A’]          
+solutions:  O(n) time and O(c) space         
+use hash map or char array        
+
+### 12 Integer to Roman           
+_input_: an integer          
+_output_: convert it to a roman numeral          
+_constraints and assumptions_: Input is guaranteed to be within the range from 1 to 3999.        
+_essence_: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1,000                   
+**method 1**: every digit 1,10,100,1000 has a mapping use array                     
+     String M[] = {"", "M", "MM", "MMM"};          
+     String C[] = {"", "C", "CC", "CCC", "CD", "D", "DC", "DCC", "DCCC", "CM"};          
+     String X[] = {"", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"};          
+     String I[] = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX”};          
+**method 2**:Map every different permutation of roman to number, I, IV, V, IX, X, XL, L, XC, C, CD, D, CM, M            
+decrease from largest to smallest           
+i. use array to map char to value         
+values = {1000,900,500,400,100,90,50,40,10,9,5,4,1};          
+strs = {"M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"};           
+ii. use enum        
+```
+public enum Type{
+    M(1000),CM(900),D(500),CD(400),C(100),XC(90),L(50),XL(40),X(10),IX(9),V(5),IV(4),I(1);
+    private final int value;
+    Type(int value){
+        this.value = value;
+    }
+};
+```      
+
 ### 168. Excel Sheet Column Title         
 _input_: a positive integer              
 _output_: its corresponding column title as appear in an Excel sheet (A -> 1)                       
