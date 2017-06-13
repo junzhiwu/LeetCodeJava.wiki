@@ -6,7 +6,7 @@ Bit manipulation reduces the need to loop over a data structure and speed up cal
 - [count bits](#b4)
 - [bit mask](#b5)         
 
-421, 411, 401, 393, 389, 320, 
+421, 411, 401, 393, 320, 
 
 <a name="b1" />    
      
@@ -125,6 +125,22 @@ the method is only applid for prime number num,
 <a name="b3" />    
 
 ## Find specific number          
+### 169. Majority Element       
+_input_: an integer array of size n        
+_output_: the majority element that appears more than ⌊ n/2 ⌋ times.      
+_corner case_: the array is null (return 0) or the length <= 2 (return the length)          
+**method 1**: sort the array and return the middle element O(nlogn) time  and O(1) space    
+**method 2**: use hashMap to count each number and return if its count > n/2  O(n) time and O(m) space    
+**method 3**: Linear Time Majority Vote Algorithm O(n) time and O(1) space       
+**case1**: meet a number = candidate, increment count by 1      
+**case2**: count = 0, set the current number as candidate, and increment count by 1,        
+**case3**: meet a number not the same as candidate, decrement count by 1      
+**method 4**: Monte Carlo method: O(n) - O(n^2) time and O(1) space     
+repeatedly randomly pick an element and see if it is the majority one (probability is higher)        
+**method 5**: Bit manipulation: O(n) time and O(1) space           
+get the count of each bit appears for all the numbers into a "bitmap"     
+reconstruct the majority number using bits appear > len/2 times        
+
 ### 389. Find the Difference           
 _input_:  two strings s and t          
 _output_: find the letter that was added in t.             
