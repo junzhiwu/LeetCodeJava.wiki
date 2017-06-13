@@ -46,20 +46,36 @@ if we use hashmap in one pass, we return {map.get(target - nums[i]) + 1, i + 1}
 **method 3**: use two pointers at two ends O(n) time and O(1) space                       
 compare the sum of numbers two ends with the target and move one pointer           
 
+### 167. Two Sum II - Input array is sorted         
+_input_: int array       
+_output_: indices of the two numbers such that they add up to the target                     
+_assumption_: sorted in ascending order                      
+_constraint_: return index 1 < index 2, both are 1 based          
+**method 1**: we can still use the above methods O(n) time and O(n) space, but we didn’t use the sorted condition         
+note: index 1 < index2, if we use hashmap in two pass, we return {i + 1, map.get(target - nums[i]) + 1}          
+if we use hashmap in one pass, we return {map.get(target - nums[i]) + 1, i + 1}               
+**method 2**: iterate number and binary search its compliment O(nlogn) time and O(1) space          
+**method 3**: use two pointers at two ends O(n) time and O(1) space                       
+compare the sum of numbers two ends with the target and move one pointer           
+
 ### 15. 3 Sum
 _input_: integer array    
 _output_:  unique triplets in the array  
-_subproblems_: to remove duplicate (sort the array, then skip duplicate when iterating in one loop     
-_essence_: fix one number then solve the two sum problems           
-**method 1**: brute force, select 3 from n numbers, O(n^3) time and O(1) space    
-**method 2**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
-tricks: if nums[i] > 0  or i is the second to the last index break      
-if left pointer met new duplicate or sum < 0, move it one step right      
-if right pointer met new duplicate or sum > 0, move it one step left
-else add the new valid list to the result       
-similar questions: 
-LeetCode 1. Two Sum (brute force, if sorted, use bianry search or two pointers, else hash table)     
-
+_subproblems_: remove duplicate (sort the array, skip duplicate when iterating in one loop or adding to result           
+_essence_: fix one number then solve the two sum problems            
+**method 1**: sort the array then use brute force 3 loops, O(n^4) time and O(1) space        
+each time when found a valid triple, we check if result list contains the triple         
+**method 2**: sort the array, skip duplicate when iterating      
+if i == len - 2 || nums[i] > 0 break    
+if i > 0 and nums[i] =  nums[i - 1] continue        
+if j > i + 1 and nums[j] =  nums[j - 1] continue        
+if k > j + 1 and nums[k] =  nums[k - 1] continue        
+**method 3**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
+tricks: if nums[i] > 0  or i is the second to the last index break         
+if i > 0 and nums[i] =  nums[i - 1] continue        
+if left pointer (i + 1) met new duplicate or sum < 0, move it one step right      
+if right pointer (len - 1) met new duplicate or sum > 0, move it one step left
+else add the new valid list to the result                        
 
 ### P16. 3Sum Closest     
 _input_: integer array and a target value   
@@ -68,12 +84,45 @@ _assumption and constraints_: You may assume that each input would have exactly 
 _essence_: maintain a current closest sum, each time update when met a closer sum           
 **method 1**: brute force O(n^3) time and O(1) space     
 use 3 loops, select 3 from n numbers, update the sum when it's closer to target    
-**method 2**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
-tricks: we cannot return cloestSum when nums[0] > target, since there may be a closer sum    
-if sum < 0, move left index one step right      
-if else, move right index one step left
-update the cloestSum when met a number with smaller difference
-
+**method 2**: sort the array and use two pointers O(n^2) time and O(1) space        
+iterate the array, for each number use two pointers to iterate the rest of the array         
+tricks: we cannot return cloestSum when nums[0] > target, since there may be a closer sum         
+newTarget = target - nums[i], left = i + 1, right = len - 1                
+_**update closestSum method 1**_         
+```
+sum = nums[left] + nums[right]         
+if sum < newTarget left++
+else right--,         
+if abs(sum - newTarget) < minDiff
+   closesSum = sum + nums[i]      
+   minDiff = abs(sum - newTarget) 
+```
+_**update closestSum method 2**_
+```
+while (left < right) 
+    if nums[left] + nums[right] = newTarget: return target 
+    else if nums[left] + nums[right] < newTarget:
+        while (left < right and nums[left] + nums[right] < newTarget) left++
+        if (abs(nums[left - 1] + nums[right] - newTarget) < Math.abs(closest - target) closest = nums[i] + nums[left - 1] + nums[right];
+    else 
+        while (left < right and nums[left] + nums[right] > newTarget) right--
+        if (abs(nums[left] + nums[right + 1] - newTarget) < Math.abs(closest - target) closest = nums[i] + nums[left] + nums[right + 1];         
+```     
+**method 3**: sort the array and iterate the array in one loop O(n) time and O(1) space               
+find the closest smaller sum < target and update the begin index                 
+find the closest larger sum < target and update the end index       
+use two pointers to shrink the range       
+left =  begin + 1, right = end        
+```
+while (begin < end and nums[begin] < target / 3 and minDiff > 0) {
+    tmpSum = nums[begin] + nums[left] + nums[right]
+    if tmpSum > target l++
+    else r--
+    if (abs(tmpSum - target) < minDiff) 
+          cloestSum = tmpSum
+          minDiff = abs(tmpSum - target)
+    begin++
+```
 ### P259. 3Sum Smaller     
 _input_: integer array and a target value   
 _output_: the number of the index triplets with sum < target        
