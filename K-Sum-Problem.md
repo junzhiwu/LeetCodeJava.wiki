@@ -13,7 +13,40 @@
 2. Combine two or more arrays first to reduce the complexity
 3. If array is sorted, consider using modified binary search (range)
 
-### P15. 3 Sum
+### 1 Two Sum (unsorted)         
+_input_: an array of integers          
+_output_: whether there are  two numbers whose sum is a specific target                 
+**verify the variable**:           
+is the input null/empty? sorted array, unique number?                    
+**verify the assumption and condition**  no order for returned indices(0 based)                         
+**method 1**: 2 nested loops: select two number and check if sum = target? O(n^2) time and O(1) space       
+**method 2**: improved way: sort the array        
+use binary search the complimentary number or two pointers shrink the range  O(nlogn) time and O(1/n) space,         
+**method 3**: improved: use hash set record and check the complimentary number O(n) time and O(n) space 1/2 passes         
+**follow up**: return the indices of the two numbers such that they add up to a specific target         
+**verify the variables**:         
+what if the input array is null or empty, one element or no solution found?          
+Are return indices 0-based or 1-based? does the sequence care? i < j for [i,j]          
+**verify the constraints**: is the array is sorted? return indices, we cannot change input (sort)                    
+**method 1**: simplest method: use two for-loops O(n^2) time and O(1) space               
+select two indices from n, then check if the corresponding sum is the target           
+**method 2**: better way, use hash map store the numbers that are iterated        
+<K, V> -> <#, indice>, scan twice (skip the same indices)                        
+**method 3**: improved way: one pass O(n) time and O(n) space            
+
+### 167. Two Sum II - Input array is sorted         
+_input_: int array       
+_output_: indices of the two numbers such that they add up to the target                     
+_assumption_: sorted in ascending order                      
+_constraint_: return index 1 < index 2, both are 1 based          
+**method 1**: we can still use the above methods O(n) time and O(n) space, but we didn’t use the sorted condition         
+note: index 1 < index2, if we use hashmap in two pass, we return {i + 1, map.get(target - nums[i]) + 1}          
+if we use hashmap in one pass, we return {map.get(target - nums[i]) + 1, i + 1}               
+**method 2**: iterate number and binary search its compliment O(nlogn) time and O(1) space          
+**method 3**: use two pointers at two ends O(n) time and O(1) space                       
+compare the sum of numbers two ends with the target and move one pointer           
+
+### 15. 3 Sum
 _input_: integer array    
 _output_:  unique triplets in the array  
 _subproblems_: to remove duplicate (sort the array, then skip duplicate when iterating in one loop     
