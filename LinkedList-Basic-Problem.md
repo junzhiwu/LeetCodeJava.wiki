@@ -408,35 +408,31 @@ check current node's value, if it is target return head.next, else return the he
 _input_: the head of the linked list, the target number           
 _output_: the head of the linked list after removal of the duplicate value            
 _corner case_: if head is null return null           
-**method 1**: use hashSet to check duplicate O(n) time and O(n) space                   
-**method 2**: use two pointers pre and next, O(n) time and O(1) space           
-**method 3**: use one pointer to iterate the list                 
+**method 1**: use hashSet to check duplicate O(n) time and O(n) space                     
+**method 2**: use two pointers pre and next, O(n) time and O(1) space             
+**method 3**: use one pointer cur O(n) time and O(1) space           
+while (cur.next != null)          
+check if cur.next.val = cur.val cur.next = cur.next.next         
+else cur = cur.next                         
 **method 4**: recursion        
 base case: if head = null or head.next = null return head (<=1 head)          
 recursive call: head.next = f(head.next)         
 return head.val == head.next.val? head.next: head;          
 
-82 remove duplicates from sorted linked list II
-input:    ListNode head            head of the linked list, the target number
-output:  the linked list after removal of the values that have duplicates
-corner case:  if head is null return null
-my solution:  
-1. use dummy node, and two pointers -pre and cur
-* pre pointer to trace the last non duplicate node, cur pointer to iterate the duplicates and find  the end node 
-* initial: pre = dummy, cur = head
-* if met duplicate 【while( cur.next != null and cur.val = cur.next.val)】, move cur to the end node: 【cur = cur.next】
-* if no duplicate found, i.e.【 if (pre = cur) 】just move pre pointer one step【pre = pre.next】
-* after met duplicate and move cur to the end node, i.e. 【if (pre.next != cur)】remove duplicates 【pre.next = cur.next】
-* update cur node: cur = cur.next
-2. recursion: 
-* base case: if head = null or head.next = null return head (<=1 head)
-* recursive cal and terminationl:
-    * if current node is not unique, return deleteDuplicates with head.next. 
-        * if (head.next != null && head.val = head.next.val)
-            * while  (head.next != null && head.val = head.next.val) head = head.next
-            * return deleteDuplicates (head.next)
-    * If current node is unique, link it to the result of next list made by recursive call. 
-        * else head.next = deleteDuplicates (head.next) return head
+### 82 remove duplicates from sorted linked list II          
+_input_: the head of the linked list, the target number           
+_output_: the head of the linked list after removal of all the nodes with the duplicate value                    
+_corner case_: if head is null return null            
+**method 1**. use dummy node, and two pointers 【pre and cur】O(n) time and O(1) space                      
+pre pointer to trace the last nonduplicate node, cur pointer to iterate the duplicates and get the end node              
+if no duplicate found, pre.next = cur: just move pre pointer one step【pre = pre.next】          
+if met duplicate and move cur to the end node, remove duplicates 【pre.next = cur.next】         
+update cur node: cur = cur.next          
+**method 2**.  recursion           
+base case: if head = null or head.next = null return head (<=1 head)           
+recursive call and termination:           
+if cur node has duplicate, iterate to the first node after the duplicate node and return rec(head.next).         
+else (cur node is unique) link it to the rec(cur.next) head.next = deleteDuplicates (head.next) and return head                     
 
 <a name="b8" />    
      
