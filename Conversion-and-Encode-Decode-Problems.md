@@ -54,7 +54,13 @@ _essence_: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1,000
      String X[] = {"", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"};          
      String I[] = {"", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX”};          
 **method 2**:Map every different permutation of roman to number, I, IV, V, IX, X, XL, L, XC, C, CD, D, CM, M            
-decrease from largest to smallest           
+decrease from largest to smallest      
+···
+for int i = 0 up to len - 1 // Type t:Type.values()
+   while (nums >= value[i]) // nums >= t.value
+        nums -= value[i];   // nums -= t.value
+        sb.append(strs[i])  // sb.append(t)  
+```   
 i. use array to map char to value         
 values = {1000,900,500,400,100,90,50,40,10,9,5,4,1};          
 strs = {"M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"};           
