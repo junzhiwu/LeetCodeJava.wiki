@@ -7,6 +7,9 @@ Is the array sorted?
 3. sort the array and binary search         
 4. rewrite from right to left to avoid shifting      
 
+169
+268
+
 ### P442. Find All Duplicates in an Array    
 _input_: array with 1 <= number <= size, all the elements appear once or twice    
 _output_: the number that appears twice  
