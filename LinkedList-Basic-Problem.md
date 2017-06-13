@@ -249,25 +249,23 @@ method 4: recursive method O(n) time and O(n) space
 <a name="b3" />    
      
 ## Get the specific node of the linked list          
-3. 查找单链表中的第n个点
-3.1 倒数第K个结点（k > 0）
-19 Remove Nth Node From End of List
-input                   ListNode head, int n          head of the linked list, number 
-output                 ListNode   newHead          head of the linked list after 
-Assumption        n is always valid (n >0 and n在list 长度范围之内, do this in one pass.
-Corner Case      null input return null
-思路:
-* 1. ask 是否 n > len or n <= 0
-* 2. 翻转链表再数
-* 3. 先得到size, 只能从左向右数
-solutions:
-method 1. Primitive Idea: 1st pass count length 2nd pass reach (len - n - 1) th  & remove nth node
-return dummy.next: use dummy node in case of remove the head node
-improvement: access nth node from end in one pass
-follow up 真正的局限在哪里-> 从左边开始一次数到 solution: use another pointer start from nth
-method 2. target node is k nodes apart from the end node. use two pointers, one is k nodes apart from the slower point, then they move at the same speed
-print the Nth Node From End of List
-思路: 除了上述两种方法，还可以用recursion,先到end 节点开始计数，数到n时打印
+### 19 Remove Nth Node From End of List            
+_input_: head of the linked list, integer k             
+_output_: head of the linked list after removing the kth node from end of input         
+_Assumption_: k is always valid (k > 0 and k < length, do this in one pass.            
+_Corner Case_: null input return null            
+**Problem to ask**:
+* 1. the valid definition for k: k > len or k <= 0 ?            
+* 2. size is known?            
+**method 1**. Primitive Idea: 2 pass                    
+1st pass: count length, 2nd pass reach (len - n - 1) th node and remove nth node            
+use dummy node in case of removing the head node          
+**improvement**: access nth node from the end in one pass            
+**follow up** 真正的局限在哪里-> 从左边开始一次数到 solution: use another pointer start from nth            
+**method 2**: the target node is k nodes apart from the end node. one pass                    
+use two pointers, one is k nodes apart from the slower point, then move them at the same speed            
+print the Nth Node From End of List            
+**method 3**: recursion,先到end 节点开始计数，数到n时打印
 
 3.2. 查找单链表的中间结点: getMiddleNode 
 input                   ListNode head, int n          head of the linked list, number 
