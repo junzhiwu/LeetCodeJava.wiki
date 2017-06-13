@@ -7,8 +7,13 @@ Is the array sorted?
 3. sort the array and binary search         
 4. rewrite from right to left to avoid shifting      
 
-169
-268
+### 268. Missing Number     
+_input_: an array containing n distinct numbers taken from 0, 1, 2, ..., n      
+_output_: the missing number        
+**method 1**: O(n) time and O(1) space xor result of [0, n] with every number in array      
+**method 2**: O(n) time and O(1) space: sum of [0, n] - every number in array        
+**method 3**: if the array is sorted, use binary search O(log n) time and O(1) space               
+
 ### 389. Find the Difference           
 _input_:  two strings s and t          
 _output_: find the letter that was added in t.             
