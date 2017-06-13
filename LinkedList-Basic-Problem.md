@@ -394,30 +394,28 @@ _corner case_:  check if the node’s next is null
 if node’s next is null, node = null         
 else node.val = node.next.val, node.next = node.next.next;
 
-### 203 remove linked list elements
+### 203 remove linked list elements           
 _input_:   the head of input singly linked list and the target value val           
-_output_:  the head of the linked list after removing all elements that have value val.          
-_corner case_:  the list is empty: head = null => return null
+_output_:  the head of the linked list after removing all elements that have value val.           
+_corner case_:  the list is empty: head = null => return null       
 **method 1**: use dummy node, just check next node value                   
-**method 2**: head recursion:          
-remove element for current node's next        
-check current node's value, if it is target return head.next, else return the head
-**method 3**: avoid using dummy node, check next node's value since the second node, check head when return         
+**method 2**: head recursion:           
+remove element for current node's next         
+check current node's value, if it is target return head.next, else return the head           
+**method 3**: avoid using dummy node, check next node's value since the second node, check head when return          
 
-7.3 remove duplicates from sorted linked list
-83 remove duplicates from sorted linked list
-input:    ListNode head            head of the linked list, the target number
-output:  the linked list after removal of the duplicate value
-corner case:  if head is null return null
-my solution:  
-0. use hashSet
-1. use dummy node, while (head.next != null), return dummy.next
-* if (head.val == head.next.val) head = head.next.next, else head = head.next
-2. recursion: 
-* base case: if head = null or head.next = null return head (<=1 head)
-* recursive call:
-    * head.next = f(head.next)
-* return head.val == head.next.val? head.next: head;
+### 83 remove duplicates from sorted linked list
+_input_: the head of the linked list, the target number           
+_output_: the head of the linked list after removal of the duplicate value            
+_corner case_: if head is null return null           
+**method 1**: use hashSet to check duplicate O(n) time and O(n) space                   
+**method 2**: use two pointers pre and next, O(n) time and O(1) space           
+**method 3**: use one pointer to iterate the list                 
+**method 4**: recursion        
+base case: if head = null or head.next = null return head (<=1 head)          
+recursive call: head.next = f(head.next)         
+return head.val == head.next.val? head.next: head;          
+
 82 remove duplicates from sorted linked list II
 input:    ListNode head            head of the linked list, the target number
 output:  the linked list after removal of the values that have duplicates
@@ -439,6 +437,7 @@ my solution:
             * return deleteDuplicates (head.next)
     * If current node is unique, link it to the result of next list made by recursive call. 
         * else head.next = deleteDuplicates (head.next) return head
+
 <a name="b8" />    
      
 ## copy problem                     
