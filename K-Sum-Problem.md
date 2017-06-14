@@ -66,10 +66,10 @@ _essence_: fix one number then solve the two sum problems
 **method 1**: sort the array then use brute force 3 loops, O(n^4) time and O(1) space        
 each time when found a valid triple, we check if result list contains the triple         
 **method 2**: sort the array, skip duplicate when iterating      
-if i == len - 2 || nums[i] > 0 break    
-if i > 0 and nums[i] =  nums[i - 1] continue        
-if j > i + 1 and nums[j] =  nums[j - 1] continue        
-if k > j + 1 and nums[k] =  nums[k - 1] continue        
+if i == len - 2 || nums[i] > 0 break        
+if i > 0 and nums[i] =  nums[i - 1] continue         
+if j > i + 1 and nums[j] =  nums[j - 1] continue         
+if k > j + 1 and nums[k] =  nums[k - 1] continue         
 **method 3**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
 tricks: if nums[i] > 0  or i is the second to the last index break         
 if i > 0 and nums[i] =  nums[i - 1] continue        
@@ -108,7 +108,7 @@ while (left < right)
         while (left < right and nums[left] + nums[right] > newTarget) right--
         if (abs(nums[left] + nums[right + 1] - newTarget) < Math.abs(closest - target) closest = nums[i] + nums[left] + nums[right + 1];         
 ```     
-**method 3**: sort the array and iterate the array in one loop O(n) time and O(1) space               
+**method 3**: improve method 2 by skipping invalid numbers                             
 find the closest smaller sum < target and update the begin index                 
 find the closest larger sum < target and update the end index       
 use two pointers to shrink the range       
@@ -126,7 +126,7 @@ while (begin < end and nums[begin] < target / 3 and minDiff > 0) {
 ```
 ### P259. 3Sum Smaller     
 _input_: integer array and a target value   
-_output_: the number of the index triplets with sum < target        
+_output_: the number of the **index** triplets with sum < target        
 _constraints_: index triplets i, j, k with 0 <= i < j < k < n that nums[i] + nums[j] + nums[k] < target         
 _assumption_: the numbers can be duplicate       
 **method 1**: brute force nested 3 loops O(n^3) time and O(1) space     
@@ -136,6 +136,22 @@ trick: if triple (i, left, right) is valid, all the triples (i, left, [left + 1,
 if nums[i] + nums[left] + nums[right] < sum: count += right - left, left++         
 else right is large, right--              
    
+### 18. 4Sum        
+_input_: an array S of n integers and target                
+_output_: all unique quadruplets in the array which gives the sum of target.        
+_constraints_:         
+elements a, b, c, and d in S such that a + b + c + d = target                     
+The solution set must not contain duplicate quadruplets.         
+**trick**: sort the array first to avoid permutation of duplicates     
+**method 1**: brute force nested 4 loops O(n^4) time and O(n^4) space     
+check the sum of all quadruplets and if the sum = target, check duplicate using hashSet                               
+**method 2**: improve method 1 by skipping duplicate during iteration O(n^4) time and O(1) space            
+if i == len - 2 || nums[i] > target / 4  break    
+if i > 0 and nums[i] =  nums[i - 1] continue         
+if j > i + 1 and nums[j] =  nums[j - 1] continue        
+if k > j + 1 and nums[k] =  nums[k - 1] continue          
+if l > k + 1 and nums[l] =  nums[l - 1] continue         
+**method 3**: improve method 2 using two pointers for the inner two loops O(n^3) time and O(1) space           
 
 ### 560. Subarray Sum Equals K       
 _input_: an array of integers and an integer k                
