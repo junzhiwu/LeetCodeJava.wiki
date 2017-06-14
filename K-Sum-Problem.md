@@ -181,6 +181,24 @@ if we have many repeated elements, in extreme case: k ∝ n^2, [we already get r
 On average k will be some constant between 1 and n for normal elements distribution in the original 1D array.          
 So on average, our algorithm will go in O(n^2) but with the worst case of O(n^3).            
 
+### 454 4SumII        
+_input_: four lists A, B, C, D of integer values         
+_output_: how many tuples (i, j, k, l) that A[i] + B[j] + C[k] + D[l] is zero        
+_assumption and constraints_:        
+all A, B, C, D have **the same length** of N where 0 ≤ N ≤ 500.         
+All integers are in the range of -2^28 to 2^28 - 1 and the result are guaranteed to be at most 2^31 - 1.        
+**method 1**: brute force nested 4 loops O(n^4) time and O(n^4) space           
+check the sum of all quadruplets and if the sum = target, result++                                       
+**method 2**: pre sum two arrays of A + B and C + D O(n ^ 2) space         
+store all n^2 possibilities of A[i] + B[j] in aPlusB and C[i] + D[j] in cPlusD                           
+iterate all 2sums in two arrays and if aPlusB[i] == cPlusD[j] result++                           
+**method 3**: two maps O(n^2) time and O(n^2) space        
+store A[i] + B[j] and C[i] + D[j] with its count in abmap and cdmap                
+iterate key in absum check if cdmap contains -key, result *= absum[key] * cdsum[-key]         
+**method 4**: use one hash table O(n^2) time and O(n^2) space         
+store all possibilities of A[i] + B[j] with its count in the abmap             
+iterate all possibilities of C[i] + D[j] if its complement sum is already in map, result += map.get(complementSum)  
+   
 ### 560. Subarray Sum Equals K       
 _input_: an array of integers and an integer k                
 _output_: the total number of continuous subarrays whose sum equals to k.         
