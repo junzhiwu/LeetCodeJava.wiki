@@ -1,17 +1,89 @@
 > corner cases        
 multiplication: if one factor is 0, return 0       
 division: avoid the case where the divisor is 0          
-power: exponent = 0 or base is 1: return 1          
+power: exponent = 0 or base is 1: return 1         
+sum: initialize carrier = 0, update sum = sum % 10, carrier = sum /10              
 
-### 412 FizzBuzz
-_essence_： 被3 整除”Fizz”,被5整除“Buzz”, 被15整除”FizzBuzz"
-if i % 3 = 0 and i % 5 = 0 list.add(fizzBuzz)
-else if i % 3=0 list.add(fizz)
-else if i % 5 =0 list.add(buzz)
-else list.add(Integer.toString(i))
-
-### LeetCode 2 Add Two Numbers           
-
+      
+**【linked list】**: dummy node, check corner case of null          
+### 369. Plus One Linked List        
+_input_:  a non-negative integer represented as non-empty a singly linked list of digits.           
+_output_: plus one to the integer and return it as a linked list.           
+**assumption**: The digits are stored such that the most significant digit is at the head of the list.        
+**essence**: from right to left: if digit < 9, digit++ and break, if digit = 9, set it 0 then plus1(next left)                                       
+**method 1**. plus 1 and convert it into the linked list: 如果超过最大值 Integer.MAX_VALUE，overflow          
+**method 2**. use stack to reverse digit, then each time plus 1 O(n) time and O(n) space                 
+```
+while (stack is not empty) 
+   newNode ListNode(if popped digit < 9 digit + 1, else 0)
+   append the newTail and udpate newTail = newNode
+   if digit < 9 break
+if stack is empty and newTail.val = 0 (all digits are 9), insert 1 before newTail and return     
+else add all digits reversely then return 
+```   
+**method 3**. recursion O(n) time and O(n) space          
+recursively get the carry, if carry(head) = 0, return head, else insert node of value 1 then return (all 9 digits)          
+carry(node)recursion:         
+basecase: if node is null return 1 (initially)        
+recursive call 1: carry = carry(node.next), if carry = 0, return 0            
+recursive call 2: (carry = 1), plus 1 then update carry and return carry         
+**method 4**: recursion without using carry O(n) time and space        
+base case if head is null return new ListNode(1)       
+newNode plus1 = f(head.next)
+recursive call 1: if head.next != plus1 head.val++, if head.val <= 9 (after plus 1) return head         
+recursive call 2: head.val = 0 (origial digit = 9), plus1.next = head return plus1         
+**trick**: initially plus1 = node(1), if digit is 9, return node(1)-> node(0), else return same node(digit + 1)         
+**trick**: use reference equality, change the value not affect            
+**method 5**. two pointers O(n) time and O(1) space        
+use dummy node, set value dummy node 0 initially, firstNon9 = dummy, cur = dummy          
+use 2 pointers to find the first non-9 digit node, if its next is not null, set all the next node's value 0         
+increment firstNon9 node's value, if all digits are 9, firstNon9 node = dummy node, which is now 1         
+return dummy.val = 0? dummy.next: dummy          
+### 2 Add Two Numbers        
+_input_: two **non-empty** linked lists representing two non-negative integers.           
+_output_: Add the two numbers and return it as a linked list.           
+**assumption and constraint**:           
+The digits are stored in reverse order and each of their nodes contain a single digit.            
+assume the two numbers do not contain any leading zero, except the number 0 itself.           
+_corner case_:           
+1) both null and carrier = 0 return null, 2) one is null, return the other           
+2) at least one is not null: sum and mod, update the carrier                        
+**method 1**. calculate the sum and convert it into the linked list: 如果超过最大值 Integer.MAX_VALUE，overflow          
+**method 2**. as long as one list is not null or carrier != 0, get the sum, new node and update the carrier           
+use iteration  
+use tail recursion method, base case: both lists are null, else update the node and repeat operation in next node           
+        
+### 445 add two numbers II        
+_input_: two **non-empty** linked lists representing two non-negative integers.           
+_output_: Add the two numbers and return it as a linked list.           
+**assumption and constraint**:           
+The most significant digit comes first and each of their nodes contains a single digit.            
+assume the two numbers do not contain any leading zero, except the number 0 itself.               
+_corner case_:           
+1) both null and carrier = 0 return null, 2) one is null, return the other           
+2) at least one is not null: sum and mod, update the carrier                        
+**method 1**. reverse the two lists, add them (like add two numbers) reverse the result O(n) time and O(n) space                    
+**Follow up**: What if you cannot modify the input lists? In other words, reversing the lists is not allowed.                        
+**idea**：we cannot modify the input, but we can reversely add the digits: add from right to right          
+**method 2**: use two hashMaps to store <index, value> of two lists         
+record <index, value> and increment index       
+add from right right to left (decrement index) then update the new tail pointer         
+**method 3**: use two stacks to store the value of each node (without index), then reversely add the nodes.           
+**method 4**: use recursive method, first both go to the last node, then do the sum, consider the different length
+```
+helper (longList l1, shortList l2, lenDiff)
+  【base case】if l1 = null return null 
+  【recursive call】
+   newNode = lenDiff = 0 ? l1.val + l2.val: l1.val 
+   nextNode = lenDiff = 0 ? helper(l1.next, l2.next, 0): helper(l1.next, l2, lenDiff - 1)
+  【handle the carry】if nextNode.val > 9 newNode.val++; nextNode.val = nextNode.val % 10 
+  【combine the nodes】newNode.next = nextNode; 
+  【terminate】return newNode;
+```
+**method 5**: use one stack, first get the larger length
+then from left to end, add at each digit, then add the digit sum to the stack
+then use carry, pop from the stack, and new list node 
+       
 ### LeetCode 66 Plus One        
 _input_: a non-empty array of digits         
 _outpu_: plus one to the integer.         
@@ -41,7 +113,14 @@ for i = m - 1 down to 0, j = n - 1 down to 0
   digit = ith digit in num1 * jth digit in num2 + result[i + j + 1]    
   result[i + j + 1] = digit % 10
   result[i + j] = digit / 10
-```
+```  
+### 412 FizzBuzz
+_essence_： 被3 整除”Fizz”,被5整除“Buzz”, 被15整除”FizzBuzz"
+if i % 3 = 0 and i % 5 = 0 list.add(fizzBuzz)
+else if i % 3=0 list.add(fizz)
+else if i % 5 =0 list.add(buzz)
+else list.add(Integer.toString(i))
+
 ### 172. Factorial Trailing Zeroes          
 _input_: an integer n           
 _output_: the number of trailing zeroes in n!.        
