@@ -1,4 +1,5 @@
 * [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/Concepts:-data-structure-and-time-analysis)     
+* [Design Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Problems)          
 
 **Primitive Problems**
 * [Primitive Type Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Primitive-Types-Basics)      
