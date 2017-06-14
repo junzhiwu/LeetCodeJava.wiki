@@ -151,8 +151,27 @@ if i > 0 and nums[i] =  nums[i - 1] continue
 if j > i + 1 and nums[j] =  nums[j - 1] continue        
 if k > j + 1 and nums[k] =  nums[k - 1] continue          
 if l > k + 1 and nums[l] =  nums[l - 1] continue         
-**method 3**: improve method 2 using two pointers for the inner two loops O(n^3) time and O(1) space           
-**method 4**: 2 nested for loops + HashMap<sum, pair of indices>       
+**method 3**: improve method 2 using two pointers for the inner two loops O(n^3) time and O(1) space       
+**method 4**: use two pointers for outer and inner two loops          
+```        
+i = 0 up to len - 3: 
+    if nums[i] > target / 4: return result list  
+    for j = len - 1 down to i + 3  
+       if nums[j] < target / 4: break //too large 
+       complementSum = target - nums[i] - nums[j]
+       l = i + 1, r = j - 1
+       while (l < r)  
+           if sum of nums[l] and nums[r] > complementSum r--
+           else if the sum < complementSum l++
+           else: 
+               add the four numbers [i,l,r,j] into the result list // l++, r--
+               while(++l < r && nums[l] == nums[l - 1]) continue; //while (l < r &&) l++
+               while(l < --r && nums[r] == nums[r + 1]) continue; //while (l < r &&) r--
+      while (j >= 1 && nums[j] == nums[j - 1]) j--; //skip duplicate
+   while (i < len - 1 && nums[i] == nums[i + 1]) i++; //skip duplicate
+return result
+```     
+**method 5**: 2 nested for loops + HashMap<sum, pair of indices>       
 get all the pairs O(n^2), For each pair, check each pair of sum = target - pairSum to skip duplicated indices    
 [ia, ib], [ic, id]: ia < ib and ic < id => check duplicate: ia = ic or ia = id or ib = ic or ib = id         
 O(k*n^2) time and space, where k is the maximum size of the lists holding pairs with complemented pair sum.         
