@@ -112,26 +112,30 @@ while (left < right)
 find the closest smaller sum < target and update the begin index                 
 find the closest larger sum < target and update the end index       
 use two pointers to shrink the range       
-left =  begin + 1, right = end        
 ```
 while (begin < end and nums[begin] < target / 3 and minDiff > 0) {
-    tmpSum = nums[begin] + nums[left] + nums[right]
-    if tmpSum > target l++
-    else r--
-    if (abs(tmpSum - target) < minDiff) 
-          cloestSum = tmpSum
-          minDiff = abs(tmpSum - target)
-    begin++
+    left =  begin + 1, right = end 
+    while (left < right and minDiff > 0)
+        tmpSum = nums[begin] + nums[left] + nums[right]
+        if tmpSum > target left++
+        else right--
+        if (abs(tmpSum - target) < minDiff) 
+            cloestSum = tmpSum
+            minDiff = abs(tmpSum - target)
+     begin++
 ```
 ### P259. 3Sum Smaller     
 _input_: integer array and a target value   
 _output_: the number of the index triplets with sum < target        
-**method 1**: brute force O(n^3) time and O(1) space     
-use 3 loops, select 3 from n numbers, increment the count when the sum is smaller than target    
+_constraints_: index triplets i, j, k with 0 <= i < j < k < n that nums[i] + nums[j] + nums[k] < target         
+_assumption_: the numbers can be duplicate       
+**method 1**: brute force nested 3 loops O(n^3) time and O(1) space     
+check the sum of all triplets and if the sum < target, increment result by 1                        
 **method 2**: sort the array, fix one number then use two pointers O(n^2) time and O(1) space     
-trick: if triple (i,left, right) is valid, all the triples (i,left, m) with left < m < right are also valid 
-if found left and right satisfying (i, left, right), count += right - left, increase left by 1    
-else right is large, decrease right by 1        
+trick: if triple (i, left, right) is valid, all the triples (i, left, [left + 1, right]) are also valid 
+if nums[i] + nums[left] + nums[right] < sum: count += right - left, left++         
+else right is large, right--              
+   
 
 ### 560. Subarray Sum Equals K       
 _input_: an array of integers and an integer k                
