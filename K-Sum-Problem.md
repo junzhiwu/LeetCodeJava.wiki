@@ -152,12 +152,21 @@ if j > i + 1 and nums[j] =  nums[j - 1] continue
 if k > j + 1 and nums[k] =  nums[k - 1] continue          
 if l > k + 1 and nums[l] =  nums[l - 1] continue         
 **method 3**: improve method 2 using two pointers for the inner two loops O(n^3) time and O(1) space           
+**method 4**: 2 nested for loops + HashMap<sum, pair of indices>       
+get all the pairs O(n^2), For each pair, check each pair of sum = target - pairSum to skip duplicated indices    
+[ia, ib], [ic, id]: ia < ib and ic < id => check duplicate: ia = ic or ia = id or ib = ic or ib = id         
+O(k*n^2) time and space, where k is the maximum size of the lists holding pairs with complemented pair sum.         
+ the range of k: Basically the more distinct pair sums we get, the smaller k will be.         
+if all the pair sums are different from each other, k will just be 1.          
+if we have many repeated elements, in extreme case: k ∝ n^2, [we already get rid of many of them during iteration]                 
+On average k will be some constant between 1 and n for normal elements distribution in the original 1D array.          
+So on average, our algorithm will go in O(n^2) but with the worst case of O(n^3).            
 
 ### 560. Subarray Sum Equals K       
 _input_: an array of integers and an integer k                
 _output_: the total number of continuous subarrays whose sum equals to k.         
 _assumption_:          
-The length of the array is in range [1, 20,000].        
+The length of the array is in the range [1, 20,000].        
 The range of numbers in the array is [-1000, 1000] and the range of the integer k is [-1e7, 1e7].               
 **method 1**: brute force: check sum of every subarray and count those whose sum = k O(n^3) time and O(1) space                           
 **improve**: use cumulative sum: O(n^2) time and O(1) space       
