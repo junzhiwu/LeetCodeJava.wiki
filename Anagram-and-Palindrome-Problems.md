@@ -71,7 +71,20 @@ _essence_: check if the count of each character is same, or each character of so
 _follow up_: What if the inputs contain unicode characters? How would you adapt your solution to such case?
 use countTable[256] instead         
 
-###  266. Palindrome Permutation          
+### 246. Strobogrammatic Number           
+_input_: a string of number       
+_output_: check if the string is strobogrammatic         
+_definition_: A strobogrammatic number looks the same when rotated 180 degrees (looked at upside down).         
+**essence**: "69","018" are  strobogrammatic number         
+**method**: two pointers, while (s <= e) if !isStrobogrammatic (str[s], str[e]) return false         
+the check function(char a, char b) can be:       
+use definition: if (a = b and a = 0, 1, 8) or (a = 6 and b = 9) or (a = 9 or b = 6) return true               
+use hashmap: if !map.contains(a) or map.get(a) != map.get(b) return false         
+use string contains: if "00 11 88 69 96".contains(a + "" + b) return true          
+use string indexOf: if "00 11 88 69 96".indexOf(a + "" + b) >= 0 return true          
+
+**method 2**: 
+###  266. Palindrome Permutation                    
 _input_:  a string                  
 _output_: if a permutation of the string could form a palindrome.      
 _essence_: check if the number of odd count character is 0 or 1      
