@@ -39,6 +39,7 @@ use dummy node, set value dummy node 0 initially, firstNon9 = dummy, cur = dummy
 use 2 pointers to find the first non-9 digit node, if its next is not null, set all the next node's value 0         
 increment firstNon9 node's value, if all digits are 9, firstNon9 node = dummy node, which is now 1         
 return dummy.val = 0? dummy.next: dummy          
+
 ### 2 Add Two Numbers        
 _input_: two **non-empty** linked lists representing two non-negative integers.           
 _output_: Add the two numbers and return it as a linked list.           
@@ -50,7 +51,7 @@ _corner case_:
 2) at least one is not null: sum and mod, update the carrier                        
 **method 1**. calculate the sum and convert it into the linked list: 如果超过最大值 Integer.MAX_VALUE，overflow          
 **method 2**. as long as one list is not null or carrier != 0, get the sum, new node and update the carrier           
-use iteration  
+use iteration (can change one input, if that list is longer reduce space)          
 use tail recursion method, base case: both lists are null, else update the node and repeat operation in next node           
         
 ### 445 add two numbers II        
@@ -80,9 +81,26 @@ helper (longList l1, shortList l2, lenDiff)
   【combine the nodes】newNode.next = nextNode; 
   【terminate】return newNode;
 ```
-**method 5**: use one stack, first get the larger length
-then from left to end, add at each digit, then add the digit sum to the stack
-then use carry, pop from the stack, and new list node 
+**method 5**: use two pointers (plus one)            
+get difference (diff) of length of two lists and make l1 the longer list, l2 the shorter list (swap)         
+append the first diff nodes of l1 to a dummy node (initial value 0)         
+make **tail** point to the last suplus node and **lastNot9Node** point to the last not 9 digit in the diff nodes       
+l1 + l2: get the sum of two nodes from left to right         
+```
+while (l1cur != null)
+   sum  = l1.val + l2.val
+   if (sum >= 10)
+      sum -= 10;  lastnot9node.val++; 
+      set the value of nodes after lastnot9node (all 9 digits) to 0
+      lastnot9node = tail; 
+   end if    
+   tail.next = new ListNode(sum); //append new node
+   update lastnot9node to the new node if sum != 9 // lastnot9node = tail.next;
+   tail = tail.next;
+   l1 = l1.next;
+   l2 = l2.next;
+```
+return dummy.val = 0 ? dummy.next : dummy (now dummy.val = 1)           
        
 ### LeetCode 66 Plus One        
 _input_: a non-empty array of digits         
