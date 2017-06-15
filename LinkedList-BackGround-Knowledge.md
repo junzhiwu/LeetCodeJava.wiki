@@ -25,5 +25,12 @@ pollLast() return the last element of this list, or null if this list is empty
 removeFirst() is the same as remove()        
 stack.push = deque.offerFirst()    
 stack.pop = deque.pollFirst()      
-addFirst vs offerFirst vs push vs add     
+addFirst vs offerFirst vs push vs add          
 
+## java library        
+### ArrayList        
+boolean addAll(Collection<? extends E> c)         
+Adds all of the elements in the specified collection to this collection (optional operation).        
+e.g. arrlist.addAll(arrlist2);              
+### LinkedList (not List, declare)          
+    
