@@ -1,9 +1,14 @@
+- [Arithmetic using different data structure](#m1)
+- [find the rule](#m1)
+
+<a name="m1" />
+
+# Arithmetic using different data structure
 > corner cases        
 multiplication: if one factor is 0, return 0       
 division: avoid the case where the divisor is 0          
 power: exponent = 0 or base is 1: return 1         
 sum: initialize carrier = 0, update sum = sum % 10, carrier = sum /10              
-
       
 **【linked list】**: dummy node, check corner case of null          
 ### 369. Plus One Linked List        
@@ -166,6 +171,9 @@ ii. Starting with an odd prime-candidate above 2 (3), increment by to skip evens
 iii. i * i is composite, i * i + i is still composite since it has common factor of i,          
 iv. i is a odd, i * i + odd * i = even, which is already removed, so we just consider i * i + even * i          
  
+<a name="m2" />
+
+# Find the rule          
 
 ### 319. Bulb Switcher         
 There are n bulbs that are initially off. You first turn on all the bulbs. Then, you turn off every second bulb. On the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the ith round, you toggle every i bulb. For the nth round, you only toggle the last bulb. Find how many bulbs are on after n rounds.         
