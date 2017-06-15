@@ -174,8 +174,10 @@ if tmpResult.len in [lowLen, highLen]
 if tmpResult.len > high.len - 2 return (no need to update)       
 findValid(low, high, result, "0/1/6/8/9" + tmpResult + "0/1/9/8/6")         
 ``` 
-**method 5**: improve method 4 by skipping all invalid cases, use char array instead of string concatenation               
-combination of char[len], len in [lowlen, highlen], result[1], to fill the char array, use two pointers                  
+**method 5**: improve method 4 by avoid adding invalid cases, use char array instead of string concatenation                      
+Construct char arrays from low.length() to high.length()         
+Add stro pairs from outside to inside at two ends (two pointers)         
+When left > right, add eligible result(use result[0] to store and update result)          
 ```     
 private static char[][] pairs = {{00},{11},{69},{88},{96}} 
 ~~~~~~~~~~~~~~~~~~~~~~~~   
