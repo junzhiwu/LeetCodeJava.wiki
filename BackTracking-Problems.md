@@ -117,7 +117,82 @@ for each iteration (index), extract the non-updated tempResult from last iterati
         result.add("8" + str + "8");
         result.add("9" + str + "6");
  return result
+```   
+### 248. Strobogrammatic Number III         
+_input_: two strings represented low and high bound numbers         
+**output**: **count** the total strobogrammatic numbers that exist in the range of low <= num <= high.   
+**note**: based on 247, we just count the valid number without storing them          
+**method 1**: nested loop + new temp list and update  
+```
+tempResult  = {"","1","0","8"}, result = 0 
+for (i = 0: 2: highlen) 
+   new list<String>
+   for (string s: tmpResult) 
+      if (valid(s, low, high)) result++
+      if slen < highlen - 2 list.add("0 + s + 0")
+      if slen > highlen - 2 or (slen = highlen - 2 and high[0] < 1/6/8/9) continue
+      list.add("1/6/8/9 + s + 1/9/8/6")
+   tempResult = list
+```   
+**method 2**: nested loop + extract un updated element  
+```
+LinkedList tempResult  = {"","1","0","8"}, result = 0 
+for (i = 0: 2: highlen) 
+   while (tempResult is not empty and (tempResult.peek.length = i or tempResult.peek.length = i + 1)) 
+      if (valid(tempResult.peek, low, high)) result++
+      s = tempResult.remove()
+      if slen < highlen - 2 list.add("0 + s + 0")
+      if slen > highlen - 2 or (slen = highlen - 2 and high[0] < 1/6/8/9) continue
+      list.add("1/6/8/9 + s + 1/9/8/6")
+```   
+**method 3**: recursion: check length of tmpResult in [low.length, high.length]                
+start from n = 0 and n = 1 {"", "0", "1", "8"}         
+```      
+result = {0} //用数组保存参数并可以更新，不能用int  
+for len = lowLen to highLen 
+    findValid(low, high, result, ""/"0"/"1"/"8", len)】
+findValid(low, high, result, tmpResult, len) 
+if tmpResult.len = len 
+   if tmpResult is not Valid return 
+   else increment result[0]  
+if tmpResult.len > max(len, high.length - 2) return         
+findValid(low, high, result, "0/1/6/8/9" + tmpResult + "0/1/9/8/6", len)
+
+notValid function            
+tmpResult.startsWith("0") and length > 1,         
+tmpResult.length = low and tmpResult.compareTo(low) < 0         
+tmpResult.length = high and tmpResult.compareTo(high) < 0  
+```          
+**method 4**: improve method 3 without iterate each possible length          
+since length increase, we only check if the tmpResult's length in [low, high]         
+```
+findValid(low, high, result, tmpResult)         
+if tmpResult.len in [lowLen, highLen] 
+   if tmpResult.len = low and tmpResult.compareTo(low) < 0  or tmpResult.len = high and tmpResult.compareTo(high) < 0   return //没有必要再更新了
+   //单独提出"0x0"情况是因为虽然不满足要求，但更新后的可能是满足要求的          
+   if not the case that 【tmpResult.startsWith("0") and length > 1】result[0]++ 
+if tmpResult.len > high.len - 2 return (no need to update)       
+findValid(low, high, result, "0/1/6/8/9" + tmpResult + "0/1/9/8/6")         
+``` 
+**method 5**: improve method 4 by skipping all invalid cases, use char array instead of string concatenation               
+combination of char[len], len in [lowlen, highlen], result[1], to fill the char array, use two pointers                  
 ```     
+private static char[][] pairs = {{00},{11},{69},{88},{96}} 
+~~~~~~~~~~~~~~~~~~~~~~~~   
+for len = lowlen to highlen 
+    findValid(low, high, result, char[len], left, right)
+~~~~~~~~~~~~~~~~~~~~~~~~
+find(low, high, result, tmpResult, left(index), right(index)) 
+String s = new String(tempResult)
+if (left > right) 
+     if (slen = lowlen and s.compareTo(low) < 0) or (slen = highlen and s.compareTo(high) > 0) return
+     return[0]++, return
+for (char[] pair: pairs) {
+     if (left == right and pair[left] != pair[right]) continue        
+     tempResult[left] = pair[0], tempResult[right] = pair[1] 
+     if (tempResult[0] = '0' and tempResult.len > 1) continue
+     findValid(low, high, result, tmpResult, left + 1, right - 1)         
+``` 
 
 ### 93. Restore IP Addresses          
 _input_: a string containing only digits            
