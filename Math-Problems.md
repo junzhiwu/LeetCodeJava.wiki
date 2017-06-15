@@ -1,5 +1,5 @@
 - [Arithmetic using different data structure](#m1)
-- [find the rule](#m1)
+- [find the rule](#m2)
 
 <a name="m1" />
 
@@ -174,6 +174,32 @@ iv. i is a odd, i * i + odd * i = even, which is already removed, so we just con
 <a name="m2" />
 
 # Find the rule          
+### 258. Add Digits         
+_input_: a **non-negative** integer num       
+_output_: repeatedly add all its digits until the result has only one digit, return the result            
+*hint*:        
+A naive implementation of the above process is trivial. Could you come up with other methods?             
+What are all the possible results?             
+How do they occur, periodically or randomly?             
+You may find this Wikipedia article useful.          
+*essence**: 找树根，将大于10的数的各个位上的数字相加，若结果还大于0的话，则继续相加，直到数字小于10为止          
+**method 1**: use the definition of finding the root of number                  
+while (num / 10 > 10) 
+    int sum = 0
+    while (num > 0) 
+        sum += num % 10
+        num /= 10 
+    num = sum
+return num
+**method 2**: find the rule     
+```    
+0            1     2     3     4     5     6     7     8     9      
+            10     11    12    13    14    15    16    17   18
+    %9 =     1     2     3     4     5     6     7     8     0 (num != 0)      
+```
+the rule: the result repeat every 9, when num > 9, result = num % 9         
+corner case: num % 9 = 0, if num = 0, return 0, else return 9        
+return (num - 1) % 9 + 1           
 
 ### 319. Bulb Switcher         
 There are n bulbs that are initially off. You first turn on all the bulbs. Then, you turn off every second bulb. On the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the ith round, you toggle every i bulb. For the nth round, you only toggle the last bulb. Find how many bulbs are on after n rounds.         
