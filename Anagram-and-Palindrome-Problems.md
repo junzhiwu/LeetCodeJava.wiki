@@ -79,7 +79,7 @@ _definition_: A strobogrammatic number looks the same when rotated 180 degrees (
 **method**: two pointers, while (s <= e) if !isStrobogrammatic (str[s], str[e]) return false         
 the check function(char a, char b) can be:       
 use definition: if (a = b and a = 0, 1, 8) or (a = 6 and b = 9) or (a = 9 or b = 6) return true               
-use hashmap: if !map.contains(a) or map.get(a) != map.get(b) return false         
+use hashmap: if !map.contains(a) or map.get(a) != map.get(b) return false (满足题意的数字不多)                  
 use string contains: if "00 11 88 69 96".contains(a + "" + b) return true          
 use string indexOf: if "00 11 88 69 96".indexOf(a + "" + b) >= 0 return true          
 
