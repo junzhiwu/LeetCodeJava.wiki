@@ -42,17 +42,82 @@ for each letter of all mapping[digits[recIndex] - '0']  //recursive call
   tempResult[recIndex] = letter //update tempResult
   backTrack(input, output, tempResult, recIndex + 1)         
 ```
-**method 2**: nested loops + FIFO                 
+**method 2**: nested loops + FIFO + new tmpResult each time         
+```
+List<String> odd = Arrays.asList("1", "8", "0"), even = Arrays.asList("");
+List<String> result = (n & 1) == 1 ? odd : even;
+for i = (n & 1) : 2 : n - 2 
+    List<String> tmpResult = new ArrayList<>();
+    for (String str: result) 
+         if (i != n - 2) tmpResult.add("0" + str + "0");
+         tmpResult.add("1" + str + "1");
+         tmpResult.add("6" + str + "9");
+         tmpResult.add("8" + str + "8");
+         tmpResult.add("9" + str + "6");
+     result = tmpResult;
+return result;
+```        
+**method 3**: nested loops + FIFO without new tmpResult list each time                      
 for each iteration (index), extract the non-updated tempResult from last iteration (result.peek().length == i)         
 for the current digit, get the mapped all possibilities, add all possiblities of tempResult + currentLetter            
 ```
  for i = 0 up to digit.length - 1   
      int index = Character.getNumericValue(digits.charAt(i));
      while (result.peek().length() == i) {//when the tempResult is from last iteration     
-        String tmpResult = result.remove();//extract the 
+        String tmpResult = result.remove();//extract the non-updated element
         for (char c : numbers[index].toCharArray())
             result.add(tmpResult + c);
-```   
+``` 
+### 247. Strobogrammatic Number II        
+_input_: an integer                    
+_output_: all possible letter combinations that the number could represent.         
+_definition_: A strobogrammatic number looks the same when rotated 180 degrees (looked at upside down).         
+_essence_: from ""(even) or "0/1/8"(odd), each time add two strobogrammatic letter at two ends                  
+**tric**: for odd length string, middle number can be "0", "1", "8", outer two numbers cannot be "0""0"            
+**method 1**: backTracking with recursion                 
+backtrack(input, output, tempResult, recIndex), recIndex is leftSize of substrings to add        
+**trick**: if each iteration the current result depend on last result, we can use local list in recursion function         
+backTrack(size, curSize), each time return updated tmpResult for next iteration use                               
+```  
+if recIndex = 0 return list("")
+if recIndex = 1 return list("1", "0", "8") 
+lastTmpResult = backTrack(size, curSize - 2), result = new list 
+for each string s in backTrack(size, curSize - 2)  //recursive call
+      if (curSize != size) result.add("0" + s + "0")
+      result.add("1/6/8/9" + s + "1/9/8/6") 
+return result    
+```
+**method 2**: nested loops + FIFO + new tmpResult each time         
+```
+List<String> odd = Arrays.asList("1", "8", "0"), even = Arrays.asList("");
+List<String> result = (n & 1) == 1 ? odd : even;
+for i = (n & 1) : 2 : n - 2 
+    List<String> tmpResult = new ArrayList<>();
+    for (String str: result) 
+         if (i != n - 2) tmpResult.add("0" + str + "0");
+         tmpResult.add("1" + str + "1");
+         tmpResult.add("6" + str + "9");
+         tmpResult.add("8" + str + "8");
+         tmpResult.add("9" + str + "6");
+     result = tmpResult;
+return result;
+``` 
+**method 3**: nested loops + FIFO                 
+for each iteration (index), extract the non-updated tempResult from last iteration (result.peek().length == i)       
+**trick**: need to make result a linked list, declare and initialize (extinc conversion) to linkedList       
+```
+ LinkedList<String> odd = new LinkedList(Arrays.asList("1", "8", "0")), even = new LinkedList(Arrays.asList(""));
+ LinkedList<String> result = (n & 1) == 1 ? odd : even;
+ for i = (n & 1) up to n- 2   
+     while (result.peek().length() == i) {//when the tempResult is from last iteration     
+        String str = result.remove();//extract the last non updated element
+        if (i != n - 2) result.add("0" + str + "0");
+        result.add("1" + str + "1");
+        result.add("6" + str + "9");
+        result.add("8" + str + "8");
+        result.add("9" + str + "6");
+ return result
+```     
 
 ### 93. Restore IP Addresses          
 _input_: a string containing only digits            
