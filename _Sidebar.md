@@ -29,7 +29,7 @@
 
 **Stack and Queue Problems**
 * [Stack Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem)         
-* [Heap Problems]()     
+* [Heap Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Heap-Problems)     
 
 **Tree Problems**
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
