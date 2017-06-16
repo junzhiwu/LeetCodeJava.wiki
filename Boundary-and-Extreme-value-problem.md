@@ -16,6 +16,43 @@ redundant work: no need to sort the middle number (no need to sort the whole arr
 **method 3**. improved solution: O(n) time and O(1) space       
 just maintain max1,max2,max3,min1,min2 5 variables
 
+###  215. Kth Largest Element in an Array           
+**method 1**: selection sort O(kn) time  and O(1) space                           
+repeat k times to find the largest element in the remaining array of size n - i, swap it with nums[i]       
+return nums[k - 1]        
+**method 2**: sort return the last but kth element O(nlogn) time and O(1) space             
+**method 3**: use minHeap(pq) O(nlogk) time       
+iterate the array and add each number into the heap, if the heap.size > k, remove the min number       
+**method 4**: quick select       
+partition the array into two parts (>= pivot) and (< pivot)  
+if the partition (> pivot) size = k, return pivot        
+if size < k find (k -size) largest for the other partition        
+else  find kth largest number in the left partition (size)         
+
+### 414. Third Maximum Number       
+_input_: an unsorted array.          
+_output_: the third maximum number in this array. If it does not exist, return the maximum number.        
+**assumption**: Note that it is the kth largest element in the sorted order, not the kth distinct element.         
+The time complexity must be in O(n).         
+**method 1**: first sort the array O(nlogn) time and O(1) space                    
+if len < 3 return max
+iterate from right to left and count the unique number, if count = 3 during iteration return         
+after iteration return max       
+**method 2**: use priority queue and hashset O(nlogi = n) time and O(1) space       
+use minHeap(pq) of size 3 to store ith max numbers, if size > k, pq.remove         
+if pq.size < 3 remove element until thre remains one element (largest) return pq.remove (poll)                      
+**method 3**: use treeSet O(nlogk) time       
+iterate the array and add each number to the treeset, if size > 3, treeset.remove(treeset.first())       
+return treeset.size() == 3 ? treeset.first() : treeset.last()        
+**method 4**: use 3 variales O(n) time and O(1) space        
+max1, max2, max3 (avoid infinity => null)      
+if num repeat continue, 
+if max1 is null or met a number > num1  update max1 after store max1's original number to max2 after max3 = max2           
+else (num < max1) if max2 is null or num > num2: update max2 = num after store max2's original number to max3          
+else (num < max2) updae max3         
+return max3 = null? max : max3         
+**trick**: check is null use ==, not equals  
+   
 ### P11. Container With Most Water    
 _input_:  non-negative integer array, each is a point (i, ai) with vertical lines intersect with x-axis  
 _output_: the max volume of container constrained by two end pointer and x-axis.     
