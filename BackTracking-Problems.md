@@ -9,6 +9,11 @@ while (problem is not solved)
             else undo the current move 
      if none of the move works out, return false
 ```
+**note**: to undo the last move,        
+if we add an element in a list, we need to remove that element (list.size() - 1)           
+if we add an element in an array, we can change value at that position in next iteration (loop）        
+if we concatenate a letter in a string [immutable] we keep the original one before appending for next use                   
+dfs in tree uses backTrack         
 
 ### BackTracking general idea: solve the problem to find all possible valid cases       
    【brute force】: draw a tree to represent the solution space, use dfs (bfs)iteration to track all the nodes     
@@ -17,16 +22,46 @@ while (problem is not solved)
     ~ decision region: searching method and state definition         
     ~ parameters are used to indicate current position and solution set (list)       
     ~ pruning method: set, string, sort, map    
-   【recursion】: backTrack(input,result, path, pos), find the relation between nth and n+1 th level          
+   【recursion】: backTrack(input, result, path, pos), find the relation between nth and n+1 th level          
 ```
     pos: recursion index, path: tempPartialResult          
     if we need mapping list, we need to create a private static final variable outside of the backTrack function               
     the primitive parameter state is not stored in recursion      
     while the state of a global variable or a reference variable is stored    
-        if we need to add the current result List<> into result, we need to new ArrayList<>(list) to store the state    
+        if we need to add the current result List<> into the result, we need to new ArrayList<>(list) to store the state    
 ```
-## Combination Problems         
-### P17. Letter Combinations of a Phone Number           
+## Combination Problems        
+求出所有结果的集合，一般都是用DFS调用递归来解(backTrack)              
+        
+### 77. Combinations  【杨辉三角】                      
+_input_: two integers n and k           
+_output_:  all possible combinations of k numbers out of 1 ... n.         
+_assumption: k >= 0 and k <= n           
+_essence_: 1 2 3 4   12 13 14  23 24 34              
+**method 1**: backTracking with recursion          
+backtrack(input, result, tempResult, start)          
+to avoid duplicate, we keep start number increase in order, recIndex is tempResult.size and start       
+in each combination, former number is smaller than the following number.                
+```
+basecase: if tempResult.size = k, add current tempResult into result and return        
+for (int i = start; i <= n; i++) // i <= n is a condition to break case that start > n         
+    tempResult.add(i)
+    backTrack(n, k, result, tempResult, start + 1)
+    tempResult.remove(size - 1)
+```    
+**method 2**: use the mathematical formula C(n,k)=C(n-1,k-1)+C(n-1,k).          
+C(n,k) is divided into two situations.       
+i. number n is selected, we only need to select k-1 from n-1 next numbers.          
+ii. number n is not selected, and the rest job is selecting k from n-1.         
+```
+result = new ArrayList<List<Integer>>()
+if (k < 0 or k > n) return result
+if k = 0 reuslt.add(new empty arraylist)
+result = combine(n - 1, k - 1)
+for (list: result) list.add(n) //choose n in k th         
+result.addAll(combine(n - 1, k))//add situation not choose n in kth
+``` 
+### 17. Letter Combinations of a Phone Number           
 _input_: a digit string             
 _output_: all possible letter combinations that the number could represent.         
 _assumption and constraints_: Although the above answer is in lexicographical order, your answer could be in any order you want.           
@@ -72,7 +107,15 @@ for the current digit, get the mapped all possibilities, add all possiblities of
 _input_: an integer                    
 _output_: all possible letter combinations that the number could represent.         
 _definition_: A strobogrammatic number looks the same when rotated 180 degrees (looked at upside down).         
-_essence_: from ""(even) or "0/1/8"(odd), each time add two strobogrammatic letter at two ends                  
+找出长度为n的所有的对称数:肯定不能一个数一个数的来判断(不高效)
+**hint**: Try to use recursion and notice that it should recurse with n - 2 instead of n - 1.
+n = 0:   none
+n = 1:   0, 1, 8
+n = 2:   11, 69, 88, 96
+n = 3:   101, 609, 808, 906, 111, 619, 818, 916, 181, 689, 888, 986
+n = 4:   1001, 6009, 8008, 9006, 1111, 6119, 8118, 9116, 1691, 6699, 8698, 9696, 1881, 6889, 8888, 9886, 1961, 6969, 8968, 9966
+observation: n = k based on n = k - 2, 后者是在前者的基础上每个数字的左右增加了[1 1], [6 9], [8 8], [9 6]，      
+note: 当加到了第n层的时候，左右两边不能加[0 0]，因为0不能出现在两位数及多位数的开头，在中间递归的过程中可以在数字左右两边各加上_essence_: from ""(even) or "0/1/8"(odd), each time add two strobogrammatic letter at two ends                  
 **tric**: for odd length string, middle number can be "0", "1", "8", outer two numbers cannot be "0""0"            
 **method 1**: backTracking with recursion                 
 backtrack(input, output, tempResult, recIndex), recIndex is leftSize of substrings to add        
