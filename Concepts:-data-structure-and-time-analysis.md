@@ -25,15 +25,19 @@ Best, worst and expected cases describe the time for particular inputs or scenar
 Big O, Ω and Θ describe the upper, lower, and tight bounds for the runtime       
 
 **calculate runtime:**           
-1 recursive pattern: when you have a recursive function that makes multiple calls, the runtime will often (but not always) look like O(branches^depth), where branches is the number of times each recursive call branches.        
-(the base of log doesn't matter for big O since logs of different bases are only different by a constant factor,  the base of exponent does matter, they are different by a factor of 2^n)        
-2 log n run time: when you see a problem where the number of elements in the problem space get halved each time, that will likely be O(log n) time. With each comparison, we go either left or right. Half the nodes are on each side, so we cut the problem space in half each time.           
-3 what the code does: e.g. iterate through the array twice       
-4 visualize what the code does: walk through the code and draw the recursion tree (e.g. recursion problems)        
-5 what the code means: what the code is supposed to do, e.g. print all pairs        
-6 count the iterations: the first time through j runs n - 1 steps, the second time n - 2 steps ...       
+**1 recursive pattern**:       
+when you have a recursive function that makes multiple calls, the runtime will often (but not always) look like O(branches^depth), where branches is the number of times each recursive call branches.        
+**trick**: the base of log doesn't matter for big O since logs of different bases are only different by a constant factor,  the base of exponent does matter, they are different by a factor of 2^n        
+**2 log n run time**:         
+when you see a problem where the number of elements in the problem space get halved each time, that will likely be O(log n) time. With each comparison, we go either left or right. Half the nodes are on each side, so we cut the problem space in half each time.           
+**3 what the code does**: e.g. iterate through the array twice       
+**4 visualize what the code does**: walk through the code and draw the recursion tree (e.g. recursion problems)        
+**5 what the code means**: what the code is supposed to do, e.g. print all pairs        
+**6 count the iterations**:       
+the first time through j runs n - 1 steps, the second time n - 2 steps ...       
 n - 1 + n - 2  + ... 2 + 1 = n(n - 1) / 2        
-7 average work: the work of inner loop varies across iterations, but we can think about the average iteration    
+**7 average work**: the work of inner loop varies across iterations, but we can think about the average iteration    
+
 # Space Analysis       
 break up the analysis and add all the time  
 number of calls that exist simultaneously on the call stack        
