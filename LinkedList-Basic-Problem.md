@@ -1,5 +1,6 @@
 [related link 1](http://leetcodesummary.blogspot.com/2013/09/leetcode-linkedlist-i.html),
 [2](http://blog.csdn.net/fightforyourdream/article/details/16353519)      
+dummy node applications: iterate and change list, may update the head node         
 
 > bug:    
 i. 忘记更新next, 忘记return in recursive method          
@@ -315,8 +316,11 @@ l2.next = merge(l2.next, l1)
 _input_: array of ListNode[lists], each element is a head node of a sorted singly linked list
 _output_:  ListNode  newHeader of the merged linked list  
 **method 1**. each time merge two list node, O(k^2n) time and O(kn) space          
-not good especially for the late merge, with one much longer than the other 
-**method 2**: divide and conquer         
+not good especially for the late merge, with one much longer than the other         
+**method 2**: iterate the array O(nk^2)time and O(k) space                     
+go through k head element among the array and find the minimum element       
+update the min node to its next       
+**method 3**: divide and conquer         
 base case: if lists = null, lists.length = 0 return null, if lists.length = 1 return lists[0]        
 each time divide the array into two parts        
 DC1: l1 = merge(lists[left, mid])  and l2 = merge(lists[mid + 1, right])        
@@ -332,10 +336,18 @@ while (len > 1) {
 }
 return lists[0];
 ```
-**method 3**: use minHeap
+**method 4**: use minHeap O(nkLogk) time and O(k) space           
 each time insert the head node of k lists into the minHeap, if the list is null , skip                   
 extract the min node, insert back min.next (not null) into heap            
 until the heap is empty         
+each time we change a heap value using Log(k) time           
+1) A comparator used can be passed to Collections.sort(coll,comparator)           
+2) In Java, the heap is implemented as PriorityQueue. The constructor          
+PriorityQueue(int initialCapacity, Comparator<? super E> comparator)          
+the constructor is initialized with capacity and compare rule.          
+3) Java anonymous class is used to simply create and use this comparator           
+4) The node inside list could be null          
+5) PriorityQueue use poll() method to pop out its first element          
        
 <a name="b5" />    
      
