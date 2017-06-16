@@ -9,7 +9,23 @@ multiplication: if one factor is 0, return 0
 division: avoid the case where the divisor is 0          
 power: exponent = 0 or base is 1: return 1         
 sum: initialize carrier = 0, update sum = sum % 10, carrier = sum /10              
-      
+
+### compare two number strings          
+**method**: we cannot use str1.compareTo(str2)             
+counterexample: 1111111 vs 5
+The value 0 if the argument is a string lexicographically equal to this string;         
+a value less than 0 if the argument is a string lexicographically greater than this string;       
+a value greater than 0 if the argument is a string lexicographically less than this string.       
+```
+compare (string a, string b)
+if(a.length() != b.length()) return a.length() - b.length();
+return a.compareTo(b)
+~~~~~~~~~~~~~~~~~~~~~~~~~
+int i = 0;
+while(i < a.length() && a.charAt(i) == b.charAt(i)) i++;
+return i == a.length() ? 0: a.charAt(i) - b.charAt(i);
+~~~~~~~~~~~~~~~~~~~~~~~~~
+```
 **【linked list】**: dummy node, check corner case of null          
 ### 369. Plus One Linked List        
 _input_:  a non-negative integer represented as non-empty a singly linked list of digits.           
