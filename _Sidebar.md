@@ -18,7 +18,7 @@
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)   
 
 **LinkedList Problems**
-* [LinkedList Background Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-BackGround-Knowledge)         
+* [LinkedList Background Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/List-BackGround-Knowledge)         
 * [LinkedList Basic Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem)       
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
@@ -27,7 +27,8 @@
 * [Geometry Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Geometry-Problems)     
 * [Random Probability Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Random-Probability-Problems)
 
-**Stack and Queue Problems**
+**Stack and Queue Problems**         
+* [Stack Queue PQ BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/StackQueueHeapBackground)         
 * [Stack Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem)         
 * [Heap Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Heap-Problems)     
 
