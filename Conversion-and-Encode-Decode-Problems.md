@@ -149,7 +149,7 @@ r = 4
 rule: first and last row, each number is apart a pattern size;         
 minimum repeat pattern size: 2 * r - 2 if (r > 1)     
 The pattern has two columns, for the second column there is missing element on the first and last row        
-```
+```java
 if row# = 1 return s
 pattersize = 2 * row# - 2   
 for (i = 0 up to row#) {
