@@ -289,16 +289,28 @@ Corner Case      null or one node input return null
 <a name="b4" />    
      
 ## merge list          
-4. merge k sorted lists:
-21 merge two sorted list  已知两个单链表pHead1 和pHead2 各自有序，把它们合并成一个链表依然有序:
-input                   two  ListNode head            head of the linked list
-output                 ListNode   newHead           newHeader of the linked list  
-Corner Case      one or more is null or empty if (head1 = null) return head2, if (head 2 = null) return head1
-思路:
-1. new node, choose the smaller number to create new node O(n) time and O(n) space
-2. 不需要创建新的节点空间，只需要修改原有节点next。辅助dummy node，比较p1 和p2 的第一个元素那个大，地址赋给dummy node的next 然后递增。最后把剩下的接上即可。注意判断空指针 O(n) time and O(1) space
-3. recursive: O(n) time and O(n) space
-
+### 21 merge two sorted list  已知两个单链表pHead1 和pHead2 各自有序，把它们合并成一个链表依然有序:
+_input_: head node of two sorted singly linked list          
+_output_: newHeader of the merged linked list  
+**Corner Case** one is null return the other list           
+**trick**: use dummy node and cursor node, check null                
+**method 1**:. create new node of smaller one,  O(n) time and O(n) space
+**method 2**: modify input:  O(n) time and O(1) space   
+```
+while two lists are both not empty 
+    cur.next = smaller list
+    smaller list = smaller list.next  
+    cur = cur.next    
+if one list is not null cur.next = that list
+``` 
+**method 3**:recursion : O(n) time and O(n) space        
+if l1 = null return l2, if l2 = null return l1
+if l1.val < l2.val 
+     l1.next = merge(l1.next, l2)
+     return l1
+l2.next = merge(l2.next, l1)
+     return l2
+```
 23 merge k sorted list 
 input                   k 个  ListNode head            head of the linked list
 output                 ListNode   newHead           newHeader of the merged linked list  
