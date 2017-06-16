@@ -1,6 +1,9 @@
 The extreme value is calculated within a range by two ends, use two pointers (when to move)   
 search and check duplicate: use HashTable (additional space) to improve time complexity       
 Useful method: HashMap, Two pointers and Union find          
+
+### 485. Max Consecutive Ones        
+
 ### highest product of 3
 _input_: int array     
 _output_: find the highest product you can get from three of the integers
