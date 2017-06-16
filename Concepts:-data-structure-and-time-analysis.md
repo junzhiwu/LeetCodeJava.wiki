@@ -87,10 +87,12 @@ for(int i = 0; i < list.size(); i++){
               Collection                                Map
            /       |      \                      /             \
      Set         List    Queue            SortedMap       ConcurrentMap
-     ↑                /      \               |             |
+     |                /      \               |             |
   SortedSet   BlockingQueue  Deque     NavigableMap        |
-     ↑                    \  /                   \       /
-NavigableSet       BlockingDeque           cCncurrentNavigableMap
+     |                   \  /                   \       /
+NavigableSet       BlockingDeque           cCncurrentNavigableMap 
+                         |
+                   TransferQueue
 
 ```
 Map接口没有继承自Collection接口，因为Map表示的是关联式容器而不是集合。       
