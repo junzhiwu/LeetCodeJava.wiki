@@ -1,6 +1,8 @@
-1.Java7和Java8不太一样，Java8在传入comparator不再需要给定size。
-2、代码中写到了Collections.sort()，和在sort中写匿名类。
-4、Priority Queue 用Queue interface，用List－>LinkedList可以吗，是否要复习总结一下list，queue和它们的implementation? 如果对Object Oriented 不熟悉的，是否要再看看继承(Inheritence)和多态(Polymorphism)。那再往深处想一想，Abstract Class 和 Interface 的区别，优缺点呢？
+1.Java7和Java8不太一样，Java8在传入comparator不再需要给定size。              
+2、代码中写到了Collections.sort()，和在sort中写匿名类。              
+4、Priority Queue 用Queue interface，用List－>LinkedList可以吗，是否要复习总结一下list，queue和它们的implementation?
+如果对Object Oriented 不熟悉的，是否要再看看继承(Inheritence)和多态(Polymorphism)。                    
+那再往深处想一想，Abstract Class 和 Interface 的区别，优缺点呢？              
 ### 23. Merge k Sorted Lists         
 _input_: array of ListNode[lists], each element is a head node of a sorted singly linked list
 _output_:  ListNode  newHeader of the merged linked list          
