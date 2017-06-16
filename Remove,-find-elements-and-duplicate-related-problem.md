@@ -3,7 +3,8 @@ Is the array sorted?
 
 ## Find Problem ideas:      
 1. reorder the array, then count and write, swap, use two pointers at two ends to "shrink" the array     
-2. use hashTable or int[]count to record the count         
+2. use hashTable<char, count> or int[]count to record the count (mapping of char value to index)       
+**trick**: 通常字符都是255个ASCII编码之一，所以可以利用ASCII 索引作为其整数下标的映射, 可以与面试官进行沟通，作出字符串中仅含有a-z，A-Z的合理假设，这样可以缩小bitset的空间需求。         
 3. sort the array and binary search         
 4. rewrite from right to left to avoid shifting        
 5. [Boyer-Moore Majority Vote algorithm](http://goo.gl/64Nams)           
