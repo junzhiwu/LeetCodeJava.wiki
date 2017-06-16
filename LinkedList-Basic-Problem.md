@@ -312,13 +312,31 @@ l2.next = merge(l2.next, l1)
      return l2
 ```
 23 merge k sorted list 
-input                   k 个  ListNode head            head of the linked list
-output                 ListNode   newHead           newHeader of the merged linked list  
-Corner Case     
-思路:
-1. 每次只merge two list node, O(k^2n) time and O(kn) space (not good especially for the late merge, with one much longer than the other
-2.use heap：first insert the k smallest numbers into the heap,把K sorted List想象成k个柱子，最顶上的是最小值。然后从空中俯瞰，是k个最小值。把这k个最小值排入heap，并作以下一些处理： heap的第一个元素（k个最小值里的最小值，也就是全局最小值）加入新建list；pop_heap, 把heap第一个元素所在的柱子放到heap的末尾；再把这根柱子第一个元素弹出，剩下的元素重新组成这个柱子；再把这根柱子push_back回heap。这样每次能保证没跟柱子的最小值中的最小值可以被选走。
-3. recursive       
+_input_: array of ListNode[lists], each element is a head node of a sorted singly linked list
+_output_:  ListNode  newHeader of the merged linked list  
+**method 1**. each time merge two list node, O(k^2n) time and O(kn) space          
+not good especially for the late merge, with one much longer than the other 
+**method 2**: divide and conquer         
+base case: if lists = null, lists.length = 0 return null, if lists.length = 1 return lists[0]        
+each time divide the array into two parts        
+DC1: l1 = merge(lists[left, mid])  and l2 = merge(lists[mid + 1, right])        
+if left = right return lists[left], return mergeTwoList(l1, l2)          
+DC2: l1,l2,...ln r1,r2,...rn each time merge l1, r1, l2, r2, ... to first n position: 2n = lists.length
+```
+while (len > 1) {
+    int k = (len + 1) / 2;
+    for (int i = 0; i < len / 2; i++) {
+       lists[i] = mergeTwoLists(lists[i], lists[i + k]);
+    }
+    len = k; //shrink size    
+}
+return lists[0];
+```
+**method 3**: use minHeap
+each time insert the head node of k lists into the minHeap, if the list is null , skip                   
+extract the min node, insert back min.next (not null) into heap            
+until the heap is empty         
+       
 <a name="b5" />    
      
 ## Check cycle                    
