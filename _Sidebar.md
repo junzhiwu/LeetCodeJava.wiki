@@ -13,8 +13,9 @@
 * [frequency, median & majority](https://github.com/junzhiwu/LeetCodeJava/wiki/Frequency&Majority&Median)
 * [conversion and Encode/Decode Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems)         
 * [k-sum](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem)          
-* [remove, find  & duplicate](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
+* [remove/find specific element](https://github.com/junzhiwu/LeetCodeJava/wiki/Remove,-Find-elements-and-duplicate-related-problem)         
 * [rearrange, reverse & rotate](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)          
+* [string matching and seraching](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems)          
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)   
 
 **LinkedList Problems**
