@@ -1,3 +1,4 @@
+【抛出异常 编译 interpreter compile run error 】        
 # Stack and Queue
 Java里有一个叫做*Stack*的类，却没有叫做*Queue*的类（它是个接口名字）。        
 当需要使用栈时，Java已不推荐使用*Stack*，而是推荐使用更高效的*ArrayDeque*；        
