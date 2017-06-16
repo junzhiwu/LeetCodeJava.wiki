@@ -51,7 +51,7 @@ When designing an algorithm we use the behavior of the ADT without thinking of h
 We have different implementations of the ADT, so we can optimize for performance      
 list, stack, queue, priority queue, set, dictionary        
 
-# Vector        
+# 容器 Vector        
 容器，就是可以容纳其他Java对象的对象。Java Collections Framework（JCF）为Java开发者提供了通用的容器，Java容器里只能放对象，对于基本类型（int, long, float, double等），需要将其包装成对象类型后（Integer, Long, Float, Double等）才能放到容器里。很多时候拆包装和解包装能够自动完成。这虽然会导致额外的性能和空间开销，但简化了设计和编程。
 
 # 泛型（Generics）
@@ -74,7 +74,7 @@ for(int i = 0; i < list.size(); i++){
     String weekday = list.get(i);//隐式类型转换，编译器自动完成
     System.out.println(weekday.toUpperCase());
 }
-
+```
 # 内存管理
 跟C++复杂的内存管理机制不同，Java GC自动包揽了一切，Java程序并不需要处理令人头疼的内存问题，因此JCF并不像C++ STL那样需要专门的空间适配器（alloctor）。
 
@@ -88,22 +88,29 @@ for(int i = 0; i < list.size(); i++){
            /       |      \                      /             \
      Set         List    Queue            SortedMap       ConcurrentMap
      ↑                /      \               |             |
-  SortedSet   BlockingQueue  Deque     NavigableMap        /
+  SortedSet   BlockingQueue  Deque     NavigableMap        |
      ↑                    \  /                   \       /
 NavigableSet       BlockingDeque           cCncurrentNavigableMap
+
 ```
-Map接口没有继承自Collection接口，因为Map表示的是关联式容器而不是集合。但Java为我们提供了从Map转换到Collection的方法，可以方便的将Map切换到集合视图。
+Map接口没有继承自Collection接口，因为Map表示的是关联式容器而不是集合。       
+但Java为我们提供了从Map转换到Collection的方法，可以方便的将Map切换到集合视图。
+Java提供了Queue接口，却没有Stack，这是因为Stack的功能已被JDK 1.6引入的Deque取代。
 
-上图中提供了Queue接口，却没有Stack，这是因为Stack的功能已被JDK 1.6引入的Deque取代。
+# 实现         
+```
+                                        Implementation
+Interfaces       HashTable    Resizable Array     Balanced Tree      LinkedList     LinkedList + HashTable     
+  Set             HashSet                           TreeSet                             LinkedHashSet
+ List                          ArrayList                             LinkedList      
+ Deque                         ArrayDeque                            LinkedList
+  Map             HashMap                           TreeMap                              LinkedHashMap         
+```
 
-实现
-上述接口的通用实现见下表：
 
-
-接下来的篇幅，会逐个介绍上表中容器的数据结构以及用到的算法。
-
-迭代器（Iterator）
-跟C++ STL一样，JCF的迭代器（Iterator）为我们提供了遍历容器中元素的方法。只有容器本身清楚容器里元素的组织方式，因此迭代器只能通过容器本身得到。每个容器都会通过内部类的形式实现自己的迭代器。相比STL的迭代器，JCF的迭代器更容易使用。
+# 迭代器（Iterator）
+跟C++ STL一样，JCF的迭代器（Iterator）为我们提供了遍历容器中元素的方法。相比STL的迭代器，JCF的迭代器更容易使用。                  
+只有容器本身清楚容器里元素的组织方式，因此迭代器只能通过容器本身得到。每个容器都会通过内部类的形式实现自己的迭代器。          
 
 
 <a name="list" />
@@ -126,17 +133,14 @@ Map接口没有继承自Collection接口，因为Map表示的是关联式容器�
     + Iterator.remove(): O(n-index)
     + Iterator.add(element): O(n-index)
 
-  
-
 # List
 
 ## Iterator
 - if structural change is made(add, remove, clear), iterator is no longer valid
 - if iterator invokes its remove method, then iterator is still valid
-- main advantage of remove method from iterator is that Collection's remove method must first find the item to remove
+- the main advantage of remove method from iterator is that Collection's remove method must first find the item to remove
 
 ## ArrayList
-
 - advantage
   + calls to get and set take constant time
 - disadvantage
