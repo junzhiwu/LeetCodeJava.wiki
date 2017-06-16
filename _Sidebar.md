@@ -18,7 +18,7 @@
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems)   
 
 **LinkedList Problems**
-* [LinkedList Background Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/List-BackGround-Knowledge)         
+* [List Background Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/List-BackGround-Knowledge)         
 * [LinkedList Basic Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem)       
 * [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
