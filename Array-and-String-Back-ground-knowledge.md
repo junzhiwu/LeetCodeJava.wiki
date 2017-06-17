@@ -106,10 +106,34 @@ It supports location, substring, comparing operation.
 
 ### Java library   
 - **length**: String: s.length() (StringBuilder: s.length(), StringBuffer: s.length())     
-static utility methods:     
+static utility methods:        
+String.charAt(i)         
 String1.compareTo(String2) < 0 if String1 is smaller than String 2 in lexicographical order     
-for integers, we use Integer1.compare(Integer2) 
-   
+for integers, we use Integer1.compare(Integer2)       
+String.concat(str) return a new string not updating invoking string         
+String.contains(str)       
+String.indexOf(str) 
+String.indexOf(char) 
+String.indexOf(str, offset)
+String.indexOf(char, offset)    
+String.lastIndexOf(str)
+String.length()
+String.replace(char a, char b) 
+String.replace(str, str)
+String.split(str)
+String.startsWith(str)
+String.startsWith(char)
+String.endWith("str") 
+str.strip()        
+String.substring(start)
+str.substring(start, end) the substring of s.charAt(start) to s.charAt(end - 1)  
+String.toCharArray()
+String.toLowerCase()    
+str.split()    
+> String[] str = s.split(" |-|\t|\\.");// regex |or " |-|\\(|\\) "    
+String[] str = s.split("\\W");//regex "\W" matches any non-word character.     
+String[] words=s.split("\\s");//splits the string based on whitespace         
+ 
 _**transform char array to String**_      
 String.valueOf(charArray)     
 _**transform String to charArray**_    
@@ -121,12 +145,10 @@ _String.format("%d:%02d",h,m)
 clear or empty a current StringBuilder: sb.setLength(0) or sb.delete(0, sb.length())      
 Allocate a new one with new StringBuilder() instead of clearing the buffer: sb = new StringBuilder()     
 reverse a StringBuilder: sb.reverse()  
-
-String    
-str.split()    
-> String[] str = s.split(" |-|\t|\\.");// regex |or " |-|\\(|\\) "    
-String[] str = s.split("\\W");//regex "\W" matches any non-word character.     
-String[] words=s.split("\\s");//splits the string based on whitespace         
-
-str.strip()        
-str.substring(start, end) the substring of s.charAt(start) to s.charAt(end - 1)  
+StringBuilder.append()
+StringBuilder.charAt()
+StringBuilder.delete()
+StringBuilder.deleteCharAt()
+StringBuilder.insert()
+StringBuilder.replace()
+StringBuilder.toString()       
