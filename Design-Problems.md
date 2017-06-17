@@ -20,4 +20,27 @@ find: for each number in the map, check if the complement number is in the map
 **note**: O(1) time to find a key, but no order and no index, iteration need iterator interface, very slow    
 **optimize**: maintain a list of unique numbers for iteration in find to avoid iterating the map, still O(n) time                      
 
+###  225. Implement Stack using Queues        
+_request_: implement the following operations of a stack using queues.         
+_function_: It should support the following operations:            
+push(x) -- Push element x onto stack.            
+pop() -- Removes the element on top of the stack.           
+top() -- Get the top element.           
+empty() -- Return whether the stack is empty.           
+_constraints and assumption_:
+You must use only standard operations of a queue -- which means only push to back, peek/pop from front, size, and is empty operations are valid.           
+Depending on your language, queue may not be supported natively. You may simulate a queue by using a list or deque (double-ended queue), as long as you use only standard operations of a queue.           
+You may assume that all operations are valid (for example, no pop or top operations will be called on an empty stack).           
+**method 1**: use one queue q1 to store the last number (as top number), q2 to store all other numbers FIFO              
+push: if q1 is not empty, move that number to q2, add new number to q1 (O(1) time)                
+top: if q1 is not empty return that number, else, add the last number of q2 to q1 and return (O(N) time)       
+pop: result = top(), then remove the number in q1         
+empty: check if both q1 and q2 are empty          
+**method 2**: every time add the new number to the front, use q1 to store the number reversely (use q2 to reorder)       
+push: O(n), add all number of q1 to q2, add new number to q1, then add back number of q2 to q1  (O(N) time)       
+top: return q1.peek        
+pop: return q1.remove()        
+empty: return q1.isEmpty()        
+
+
 
