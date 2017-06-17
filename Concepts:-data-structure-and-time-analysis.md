@@ -101,7 +101,20 @@ NavigableSet       BlockingDeque           cCncurrentNavigableMap
 ```
 Map接口没有继承自Collection接口，因为Map表示的是关联式容器而不是集合。       
 但Java为我们提供了从Map转换到Collection的方法，可以方便的将Map切换到集合视图。
-Java提供了Queue接口，却没有Stack，这是因为Stack的功能已被JDK 1.6引入的Deque取代。
+Java提供了Queue接口，却没有Stack，这是因为Stack的功能已被JDK 1.6引入的Deque取代。          
+static method operate or return collections          
+Collections.addAll(C, 1, 2, 4)        
+Collections.binarySearch(list, 42)       
+Collections.fill(list, 'f')       
+Collections.swap(C, i, j)    
+Collections.min(C)
+Collections.min(C, cmp)
+Collections.max(C)
+Collections.max(C, cmp)
+Collections.reverse(list)
+Collections.rotate(list, offset)
+Collections.sort(C)
+Collections.sort(C, cmp)
 
 # 实现         
 ```
