@@ -33,7 +33,8 @@ boolean addAll(Collection<? extends E> c)
 Adds all of the elements in the specified collection to this collection (optional operation).        
 e.g. arrlist.addAll(arrlist2);              
 ### LinkedList (not List, declare)       
-add(element), add(index, element)        
+add(element),        
+add(index, element)        
 addAll(C), addAll(index, C)
 contains(element)
 get(index)
@@ -47,7 +48,9 @@ removeAll(C)
 retainAll(C)
 set(index, value)
 subList(i,j)
-toArray() 3333333
+toArray()
+**note** both add(element) and remove(index) are not supported by Arrays.asList()           
+
 
 # ArrayList
 
@@ -226,5 +229,7 @@ public E set(int index, E element) {
     return oldVal;
 }
 ```
-    
-    
+ArrayList vs LinkedList (implementations of the List interface)                     
+ArrayList is dynamicallly resized array, and LinkedList is a doubly linked list.              
+add(0, x) takes O(n) time on ArrayList, but O(1) time on LinkedList          
+  
