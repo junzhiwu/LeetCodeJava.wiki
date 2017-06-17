@@ -1,6 +1,8 @@
 [related link 1](http://leetcodesummary.blogspot.com/2013/09/leetcode-linkedlist-i.html),
 [2](http://blog.csdn.net/fightforyourdream/article/details/16353519)      
-dummy node applications: iterate and change list, may update the head node         
+dummy node is to avoid having to check for empty lists         
+easy to forget to update next node          
+problem of single list, benefit from using slow-faster pointers                  
 
 > bug:    
 i. 忘记更新next, 忘记return in recursive method          
