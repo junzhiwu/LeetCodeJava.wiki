@@ -33,6 +33,21 @@ boolean addAll(Collection<? extends E> c)
 Adds all of the elements in the specified collection to this collection (optional operation).        
 e.g. arrlist.addAll(arrlist2);              
 ### LinkedList (not List, declare)       
+add(element), add(index, element)        
+addAll(C), addAll(index, C)
+contains(element)
+get(index)
+indexOf(element),
+isEmpty()
+iterator()
+listIterator()
+remove(index)
+remove(element)
+removeAll(C)
+retainAll(C)
+set(index, value)
+subList(i,j)
+toArray() 3333333
 
 # ArrayList
 
