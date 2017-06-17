@@ -41,6 +41,12 @@ push: O(n), add all number of q1 to q2, add new number to q1, then add back numb
 top: return q1.peek        
 pop: return q1.remove()        
 empty: return q1.isEmpty()        
+**method 3**: improve method 2 using one queue               
+push: O(n), add the new number to q1, then move the previous numbers behind the new number           
+top: return q1.peek()               
+pop: return q1.remove()         
+empty: return q1.isEmpty()      
+ 
 
 
 
