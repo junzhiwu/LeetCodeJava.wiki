@@ -18,3 +18,5 @@ int RabinKarp(String s, String t, n, m) {
     return -1; //not found
 }
 ```   
+**KMP**:
+**Boyer-Moore**:
