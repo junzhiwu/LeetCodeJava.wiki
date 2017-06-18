@@ -288,7 +288,8 @@ Corner Case      null or one node input return null
     * slow = head, fast = head, while (fast.next != null and fast.next.next != null) slow = slow.next fast = fast.next.next
         * slow.next is always head of second half
         * even:  slow -> middle point (last node of first half), fast (fast.next.next = null)
-        * odd:   slow -> middle point, fast ->last node (next is null)
+        * odd:   slow -> middle point, fast ->last node (next is null)          
+
 <a name="b4" />    
      
 ## merge list          
@@ -377,7 +378,8 @@ when slow pointer enters the loop, after k nodes, fast pointer is in the loop, t
 if fast node moves two nodes for each node slow moves, they move one node closer to each other on each turn, finaly they will meet after loopsize - k truns. 
 Both will be k nodes to before the front of the loop. set slow point to head, move them at same speed, the next meeting point is the begin point of the loop
 方法一， Floyd 环判断法
-方法二， 遍历链表A ，将元素存入 Set 或者 Hash 中，判断当前节点是否在 Set 或者 Hash 中 
+方法二， 遍历链表A ，将元素存入 Set 或者 Hash 中，判断当前节点是否在 Set 或者 Hash 中           
+
 <a name="b6" />    
      
 ## Check intersection                        
@@ -478,7 +480,7 @@ if cur node has duplicate, iterate to the first node after the duplicate node an
 else (cur node is unique) link it to the rec(cur.next) head.next = deleteDuplicates (head.next) and return head                     
 
 <a name="b8" />    
-     
+
 ## copy problem                     
 8. Copy Linked List
 138 Copy List with Random Pointer 
