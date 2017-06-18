@@ -61,7 +61,10 @@ _essence_: bucket principle, the volume depends on the shortest line
 use 2 loops, select 2 from n numbers, update the max area when it's larger than the recorded maximum    
 **method 2**: two pointers O(n) time and O(1) space     
 tricks: from two ends, each time drops and update the shorter line and update the max area when needed    
-maxArea = max (maxArea, min(height[left], height[right]) * (right - left)
+maxArea = max (maxArea, min(height[left], height[right]) * (right - left)            
+**improve**: if the height keeps the same after moving one pointer, continue          
+while (i < j && h == height[i]) ++i;
+while (i < j && h == height[j]) --j;
 
 ### P209. Minimum Size Subarray Sum    
 _input_:  an array of n positive integers and a positive integer target
@@ -80,7 +83,7 @@ once the sum >= target, repeatedly move start right to decrease the length until
 if the subarray of midLen has sum >= target, endLen = midLen - 1, update minLen        
 else beginLen = midLen + 1
 
-### 3. longest substring without repeating characters 
+### P3. longest substring without repeating characters 
 _input_:  string     
 _output_: the length of the longest substring without repeating characters.     
 _corner case_: string is null or empty return 0            
@@ -110,30 +113,6 @@ update maxLen if j - i + 1 > maxLen              //maxLen = max(maxLen, i - left
 map.put(s.charAt(j), j + 1)                      //map[s.charAt(i)] = i;
 ```
 use constant space int[128] to improve the space complexity of HashMap     
-
-### 14. longest common prefix        
-_input_: an array of string     
-_output_: find the longest common prefix string amongst an array of strings.               
-_corner case_: string is null or empty return ""         
-**essence**: find the common substring with start index of 0              
-**method 1**: horizontal scanning: O(S = mn) time and O(1) space                   
-LCP(str1,str2,..strn) = LCP(LCP(LCP(str1,str2),str3)...strn),S is the sum of all characters in all strings                         
-compare each string str with the commonPrefix (initial strs[0]), update the common length                            
-if (str.len < commonPrefixLen)  commonPrefixLen = str.len
-iterate ith letter and if not match, commonPrefixLen =  i        
-**method 2**: vertical scanning: for ith letter in commonPrefix (strs[0]), check other strings in the array       
-Imagine a very short string is at the end of the array. best case: O(n∗minLen)time and O(S) worst case                         
-if i >= str.length or str[i] != commonPrefix[i] return commonPrefix.substring(0, i)        
-if finish iterating all strings, reutrn commonPrefix         
-**method 3**: sort the string array O(nlogn) time and O(1) space              
-get the min string length and return commonPrefix of first and last string                                          
-**method 4**: binary search the length O(Slogn) time and O(1) space   
-get the min length of all strings,        
-binary search the len and check if all strings have substring(strs[0].substring(0,len))(startsWith/indexOf)                                                        
-**method 5**: divide and conquer  O(S) time and (m∗log(n)) space      
-divide the input array into two partitions            
-find the commonPrefix of left and right partitions          
-conquer: get the common prefix of the two commonPrefix and return                    
 
 ### P76. Minimum Window SubString    
 _input_:  String s and String t
