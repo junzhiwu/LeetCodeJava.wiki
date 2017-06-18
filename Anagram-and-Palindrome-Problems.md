@@ -1,5 +1,7 @@
 >  Example Questions Candidate Might Ask for string:
-What about an empty string? Is it a valid palindrome?
+What about an empty string? Is it a valid palindrome?          
+
+**trick**: 从中间往两边check (palindrome 和 water container 题目思路类似）
 
 ### 9 Palindrome Number         
 _input_: an integer num         
