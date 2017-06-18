@@ -26,10 +26,10 @@ _input_: string haystack, string needle
 _output_: the index of the first occurrence of needle in haystack, or -1 if needle is not part of haystack. 
 _essence_: find the first index of substring in haystack that equals needle       
 _corner case_:if both strings are null, needle is empty or haystack.equals(needle) return 0              
-**method**: check every substring of haystack that has needle's length       
+**method 1**: check every substring of haystack that has needle's length       
 O(n^2) time and space  haystack.substring(i, i + nlen).equals(needle)        
 O(n^2) time and space: check each letter instead of comparing strings           
-**Rabin-Karp**: use BASE = 26, 
+**method 2**: **Rabin-Karp**: O(n) time and O(1) space use BASE = 26, 
 ```
 for (int i = 0 to nlen - 1)
    powerN = i > 0? powerN * BASE: 1;
