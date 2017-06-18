@@ -11,23 +11,23 @@ iii. delete a node, we should get the previous node -> use dummy node: dummy.nex
 iv. 使用dummy node 把代码unify,解决Corner case        
 v. recursion: recursive call and termination: first head.next = … return head or head.next         
 
-- [get the property of list](#b1)          
-- [reverse and reorder problems](#b2)            
-- [get the specific node in the list](#b3)
-- [merge list](#b4)
-- [check cycle](#b5)
-- [check intersection](#b6)
-- [remove problem](#b7)
-- [copy list](#b8)
+- [get the property of list](#l1)          
+- [reverse and reorder problems](#l2)            
+- [get the specific node in the list](#l3)
+- [merge list](#l4)
+- [check cycle](#l5)
+- [check intersection](#l6)
+- [remove problem](#l7)
+- [copy list](#l8)
 
-<a name="b1" />    
+<a name="l1" />    
      
 ## Get the property of the linked list                     
 1. 求单链表中结点的个数: getListLength 
 while (cur != null) len++ cur = cur.next
 return head == null: 0: 1 + getListLength(head.next);        
 
-<a name="b2" />    
+<a name="l2" />    
  
 ## reverse and reorder problems                         
 ### 206 reverse linked list 
@@ -127,8 +127,9 @@ method 2. use recursion:
 * base case: find the k+1th node, if not found return head
 * recursive call:
     * reverse list with k+1 node as head and get the returned new head (newNext)
-    * reverse the current k nodes with newNext
-    * return the newHead
+    * reverse the current k nodes with       
+    * return the newHead       
+
 143 reorder list
 input                   ListNode head           given an single linked list
 output                 ListNode                   the linked list after  reverse the nodes of a linked list k .
@@ -249,7 +250,7 @@ method 4: recursive method O(n) time and O(n) space
     *  each call compare its head to returned node, and then passes returned node.next up the stack, if the value do not match, return false
     * how to return node and boolean value: wrapper class
 
-<a name="b3" />    
+<a name="l3" />    
      
 ## Get the specific node of the linked list          
 ### 19 Remove Nth Node From End of List            
@@ -290,7 +291,7 @@ Corner Case      null or one node input return null
         * even:  slow -> middle point (last node of first half), fast (fast.next.next = null)
         * odd:   slow -> middle point, fast ->last node (next is null)          
 
-<a name="b4" />    
+<a name="l4" />    
      
 ## merge list          
 ### 21 merge two sorted list  已知两个单链表pHead1 和pHead2 各自有序，把它们合并成一个链表依然有序:
@@ -352,7 +353,7 @@ the constructor is initialized with capacity and compare rule.
 4) The node inside list could be null          
 5) PriorityQueue use poll() method to pop out its first element          
        
-<a name="b5" />    
+<a name="l5" />    
      
 ## Check cycle                    
 5. hasCycle and begin node
@@ -380,7 +381,7 @@ Both will be k nodes to before the front of the loop. set slow point to head, mo
 方法一， Floyd 环判断法
 方法二， 遍历链表A ，将元素存入 Set 或者 Hash 中，判断当前节点是否在 Set 或者 Hash 中           
 
-<a name="b6" />    
+<a name="l6" />    
      
 ## Check intersection                        
 6. intersection and begin node
@@ -419,7 +420,7 @@ Floyd 环 可以用来解决很多链表相关的问题，链表环路相关的�
 * 方法五， 将链表A和B 的所有节点的 后继节点 存入数组C中，然后求数组C中第一个重复的元素(这其实就是不改变原数组，求重复元素的方案)。
 * 方法六，分别求出链表A 和 B 的长度，假设 A 链表比 B 链表长 d 个节点，然后 从 A 链表的表头开始先动 d 次，然后同时移动 A , B的指针，判断节点是否相等。     
 
-<a name="b7" />    
+<a name="l7" />    
      
 ## remove problem           
 i.已知单链表的头节点pHead和待删除的节点pToBeDeleted，删掉该节点             
@@ -479,7 +480,7 @@ recursive call and termination:
 if cur node has duplicate, iterate to the first node after the duplicate node and return rec(head.next).         
 else (cur node is unique) link it to the rec(cur.next) head.next = deleteDuplicates (head.next) and return head                     
 
-<a name="b8" />    
+<a name="l8" />    
 
 ## copy problem                     
 8. Copy Linked List
