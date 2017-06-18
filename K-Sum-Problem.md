@@ -44,19 +44,7 @@ note: index 1 < index2, if we use hashmap in two pass, we return {i + 1, map.get
 if we use hashmap in one pass, we return {map.get(target - nums[i]) + 1, i + 1}               
 **method 2**: iterate number and binary search its compliment O(nlogn) time and O(1) space          
 **method 3**: use two pointers at two ends O(n) time and O(1) space                       
-compare the sum of numbers two ends with the target and move one pointer           
-
-### 167. Two Sum II - Input array is sorted         
-_input_: int array       
-_output_: indices of the two numbers such that they add up to the target                     
-_assumption_: sorted in ascending order                      
-_constraint_: return index 1 < index 2, both are 1 based          
-**method 1**: we can still use the above methods O(n) time and O(n) space, but we didn’t use the sorted condition         
-note: index 1 < index2, if we use hashmap in two pass, we return {i + 1, map.get(target - nums[i]) + 1}          
-if we use hashmap in one pass, we return {map.get(target - nums[i]) + 1, i + 1}               
-**method 2**: iterate number and binary search its compliment O(nlogn) time and O(1) space          
-**method 3**: use two pointers at two ends O(n) time and O(1) space                       
-compare the sum of numbers two ends with the target and move one pointer           
+compare the sum of numbers two ends with the target and move one pointer             
 
 ### 15. 3 Sum
 _input_: integer array    
