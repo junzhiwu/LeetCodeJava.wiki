@@ -159,8 +159,9 @@ i = 0 up to len - 3:
    while (i < len - 1 && nums[i] == nums[i + 1]) i++; //skip duplicate
 return result
 ```     
-**method 5**: 2 nested for loops + HashMap<sum, pair of indices>       
-get all the pairs O(n^2), For each pair, check each pair of sum = target - pairSum to skip duplicated indices    
+**method 5**: 2 nested for loops + HashMap<sum, pair of indices>              
+get all the pairs O(n^2), skip duplicate every two numbers if (j > i + 2 && num[j] == num[j - 2]) continue;           
+For each pair, check each pair of sum = target - pairSum and skip duplicated indices    
 [ia, ib], [ic, id]: ia < ib and ic < id => check duplicate: ia = ic or ia = id or ib = ic or ib = id         
 O(k*n^2) time and space, where k is the maximum size of the lists holding pairs with complemented pair sum.         
  the range of k: Basically the more distinct pair sums we get, the smaller k will be.         
