@@ -1,7 +1,7 @@
 - [conversion between different bases ](#b1)         
 - [change positions](#b2)         
 
-<a name="b2" />        
+<a name="b1" />        
 
 ## conversion between different bases            
 convert number in base b1 to integer using a sequence of multiply and adds        
@@ -168,4 +168,18 @@ for (i = 0 up to row#) {
       }
    }
 }
-```
+```           
+### 7. Reverse Integer                      
+_input_: an integer          
+_output_: Reverse digits of an integer.           
+**questions to ask before coding**:          
+If the integer's last digit is 0, what should the output be? ie, cases such as 10, 100.           
+Did you notice that the reversed integer might overflow? Assume the input is a 32-bit integer, then the reverse of 1000000003 overflows. How should you handle such cases?         
+**assumptions**: Assume that your function returns 0 when the reversed integer overflows.           
+**overflow**: Integer has 32 bits【-2147483648～2147483647】, if input is 1000000009, after reverse it overflow           
+**method 1**: use long to avoid overflow, each time after reversing a digit check if the value is overflow        
+**method 2**: each time before reversing next digit, check if abs(tempResult) > Integer.MAX_VALUE / 10         
+To check for overflow/underflow, we could check if result > 214748364 or ret < –214748364 before multiplying by 10. On the other hand, we do not need to check if ret == 214748364, why? （214748364 即为 INT_MAX / 10）          
+because the input is an integer [-2147483648～2147483647]，the first bit can only be 1 or 2，which means the last bit of result is 1 or 2，if input are 2147483641 or 2147483642, after reversing the results are 1463847412 and 2463847412 (overflow), when temp result if 214748364, the input can only be 1463847412 (won't cause overflow)               
+**method 3**: use long to get the reverse, check if the result is > MAX or < MIN          
+**method 4**: if appending another reverse bit, tempResult will overflow => check tmpResult / 10 = lastTmpResult              
