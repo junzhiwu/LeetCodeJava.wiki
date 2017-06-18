@@ -88,7 +88,7 @@ return b = 0?  a : sum((a ^ b), (a & b) << 1)
 **29 Division of Two Integers**        
 _input_: two integers a and b,      
 _output_: a / b         
-_corner case_: b == 0, a == negative infinity and b  = -1
+_corner case_: b == 0, a == negative infinity and b  = -1           
 **method 1**: subtract b from a until what remains is less than a, number of quotient is a / b           
 worst case: a = 2 ^ 31, b = 1, 2 ^ 31 - 1 time                  
 **method 2**: calculate the largest k that subtract 2^k*y <=x subtract 2^k*y from x, add 2^k to quotient   
@@ -112,7 +112,7 @@ while (n != 0)
 ```
 ### 231/326/342.Is power of n (2,3,4)              
 **method 1**: use definition (iteration and recursion) O(log n) time and O(1) space        
-num > 0 && num == 1 || (num % n == 0 && isPowerOfN(num))      
+num > 0 && num == 1 || (num % n == 0 && isPowerOfN(num))        
 **method 2**: use bitMask (2 or 4 or num that is power of 2)          
 for n = 2: only one bit set, so we just check num & (num - 1) == 0         
 for n = 4: only the bit at one of every two bits,not only power of 2, but follow pattern 01010101...     
