@@ -34,13 +34,21 @@ from l = len to 1 to find if there is a substring of size l that is a palindrome
 check substring of length from s.length to 0 is a palindrome              
 binary search the length of the substring and use a sliding window to check palindrome      
 not working, since if the substring of the current length is not a palindrome, we do not know len+/-1 is, no 1/2 choice           
-**method 3**: dynamic programming O(n^2) time and O(n^2) space         
+**method 3**: dynamic programming O(n^2) time and O(n^2) space        
+boolean[n][n] isPalindrome to record if boolean[start][end] is palindrome       
+initially all false              
+len = 1 isPalindrome[i][i] = true,      
+len = 2 if exist i in [0, len - 2] that isPalindrome[i][i + 1] = true maxLen = 2                   
+len >= 3
+  
 ```
-P(i,j) = true if S[i,j] is a palindrome       
-         false otherwise    
-P(i,j) = P(i + 1, j -1) and s[i] == s[j]  
-P(i,i) = true 
-P(i,i+1) = s[i] == s[i + 1]        
+for (len = 3 to n)       
+   for i = 0 to n - len        
+       j = i + len - 1
+       if isPalindrome(i - 1, j + 1) and s[i] = s[j]       
+            if len > maxLen 
+                 maxLen = len
+                 start = i        
 ```
 **method 4**: Expand Around Center, O(n^2) time and O(1) space   
 ```
