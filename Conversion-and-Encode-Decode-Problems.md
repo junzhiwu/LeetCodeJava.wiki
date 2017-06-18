@@ -44,9 +44,10 @@ X placed before L or C indicates 10 less, so 40 is XL (10 less than 50) and nine
 C placed before D or M indicates a 100 less, so 400 is CD (100 less than 500) and 900 is CM (100 less than 1000)          
 **method 2**: solve the rule, check if the continuing two chars are in the below situation          
 s.charAt[i] < s.charAt[i+1] if so result should MINUS a[s.charAt[i] -‘A’]          
-else result should add a[s.charAt[i] -‘A’]          
+else (including last digit) result should add a[s.charAt[i] -‘A’]          
 solutions:  O(n) time and O(c) space         
 use hash map or char array        
+**method 3**:  add the current number, if the number > it previous, reduce twice the current value           
 
 ### 12 Integer to Roman           
 _input_: an integer          
