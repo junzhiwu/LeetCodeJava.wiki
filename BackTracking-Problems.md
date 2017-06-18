@@ -77,27 +77,34 @@ for each letter of all mapping[digits[recIndex] - '0']  //recursive call
   tempResult[recIndex] = letter //update tempResult
   backTrack(input, output, tempResult, recIndex + 1)         
 ```
-**method 2**: nested loops + FIFO + new tmpResult each time         
+**method 2**: backTrack(input, result, map, tmpResult, index) 
+```
+if (index = input.length()) result.add(tmpResult.toString) and return 
+string number = numbers[digits.charAt(index))
+for char c: number.toCharArray()
+    tmpResult.add(c) //tmpResult[index] = c, each time change the digit at charArray[index] 
+    backTrack(input, result, map, tmpResult, index + 1) 
+    tmpResult.remove(c)  
+``` 
+**method 3**: nested loops + FIFO + new tmpResult each time         
 ```
 List<String> odd = Arrays.asList("1", "8", "0"), even = Arrays.asList("");
 List<String> result = (n & 1) == 1 ? odd : even;
-for i = (n & 1) : 2 : n - 2 
+for i = 0 up to digit.length - 1  
     List<String> tmpResult = new ArrayList<>();
     for (String str: result) 
-         if (i != n - 2) tmpResult.add("0" + str + "0");
-         tmpResult.add("1" + str + "1");
-         tmpResult.add("6" + str + "9");
-         tmpResult.add("8" + str + "8");
-         tmpResult.add("9" + str + "6");
-     result = tmpResult;
+         for (char c: numbers[digits.charAt(i) - '0'].toCharArray)
+             tmpResult.add(str + c)
+    result = tmpResult;
 return result;
 ```        
-**method 3**: nested loops + FIFO without new tmpResult list each time                      
+**method 4**: nested loops + FIFO without new tmpResult list each time                      
 for each iteration (index), extract the non-updated tempResult from last iteration (result.peek().length == i)         
 for the current digit, get the mapped all possibilities, add all possiblities of tempResult + currentLetter            
 ```
  for i = 0 up to digit.length - 1   
-     int index = Character.getNumericValue(digits.charAt(i));
+     int index = Character.getNumericValue(digits.charAt(i)); 
+     // size = result.size, for i = 0 to size, extract the element, check and update      
      while (result.peek().length() == i) {//when the tempResult is from last iteration     
         String tmpResult = result.remove();//extract the non-updated element
         for (char c : numbers[index].toCharArray())
@@ -152,6 +159,7 @@ for each iteration (index), extract the non-updated tempResult from last iterati
  LinkedList<String> odd = new LinkedList(Arrays.asList("1", "8", "0")), even = new LinkedList(Arrays.asList(""));
  LinkedList<String> result = (n & 1) == 1 ? odd : even;
  for i = (n & 1) up to n- 2   
+     // int size = result.size(), for (int i = 0 to size - 1) extract the one then check and update     
      while (result.peek().length() == i) {//when the tempResult is from last iteration     
         String str = result.remove();//extract the last non updated element
         if (i != n - 2) result.add("0" + str + "0");
