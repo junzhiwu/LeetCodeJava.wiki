@@ -116,19 +116,21 @@ _input_: an array of string
 _output_: find the longest common prefix string amongst an array of strings.               
 _corner case_: string is null or empty return ""         
 **essence**: find the common substring with start index of 0              
-**method 1**: brute force: O(n^2) time and O(1) space       
+**method 1**: horizontal scanning: O(S = mn) time and O(1) space                   
+LCP(str1,str2,..strn) = LCP(LCP(LCP(str1,str2),str3)...strn),S is the sum of all characters in all strings                         
 compare each string str with the commonPrefix (initial strs[0]), update the common length                            
 if (str.len < commonPrefixLen)  commonPrefixLen = str.len
 iterate ith letter and if not match, commonPrefixLen =  i        
-**method 2**: for ith letter in commonPrefix (strs[0]), check other strings in the array                       
+**method 2**: vertical scanning: for ith letter in commonPrefix (strs[0]), check other strings in the array       
+Imagine a very short string is at the end of the array. best case: O(n∗minLen)time and O(S) worst case                         
 if i >= str.length or str[i] != commonPrefix[i] return commonPrefix.substring(0, i)        
 if finish iterating all strings, reutrn commonPrefix         
 **method 3**: sort the string array O(nlogn) time and O(1) space              
 get the min string length and return commonPrefix of first and last string                                          
-**method 4**: binary search the length O(nlogn) time and O(1) space   
+**method 4**: binary search the length O(Slogn) time and O(1) space   
 get the min length of all strings,        
 binary search the len and check if all strings have substring(strs[0].substring(0,len))(startsWith/indexOf)                                                        
-**method 5**: divide and conquer        
+**method 5**: divide and conquer  O(S) time and (m∗log(n)) space      
 divide the input array into two partitions            
 find the commonPrefix of left and right partitions          
 conquer: get the common prefix of the two commonPrefix and return                    
