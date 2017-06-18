@@ -8,6 +8,10 @@ _input_: an integer num
 _output_: whether the integer is a palindrome                  
 _constraintes_: Do this without extra space.              
 _corner case_: negative or 10's multiples -> false          
+**thinking**:          
+Could **negative** integers be palindromes? (ie, -1)
+If you are thinking of converting the integer to string, note the restriction of using extra space.
+You could also try reversing an integer. However, if you have solved the problem "Reverse Integer", you know that the reversed integer might **overflow**. How would you handle such case?          
 **method 1**: get the MSB and LSB, reversely check digits at the two ends         
 msbMask = pow(10, floor(log10(input)) or msbMask = 1, while (x / msbMask >= 10) msbMask *= 10;         
 x %= msbMask, x /= 10, msbMask /= 100  
