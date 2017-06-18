@@ -4,7 +4,8 @@ Bit manipulation reduces the need to loop over a data structure and speed up cal
 - [Arithmetic Operations](#b2)            
 - [Find specific number](#b3)
 - [count bits](#b4)
-- [bit mask](#b5)         
+- [reverse and swap mask](#b5)         
+- [bit mask](#b6)         
 
 421, 411, 401, 393, 320, 
 
@@ -315,6 +316,8 @@ res[i + b] = res[i] + 1. b = 2 ^ m > x
 ### Find the largest Power of 2 for number n      
 changing all right bits to 1: N |= (N >> 1), N |= (N >> 2) ... N |= (N >> 16), return (N + 1) >> 1;
 
+<a name="b5" />    
+          
 ## reverse and swap bits          
 ### 190. Reverse Bits       
 _input_: 32 bits unsigned integer.       
@@ -406,7 +409,7 @@ return precomputedReverse[x & BIT_MASK] << (3 * MASK_SIZE)
       | precomputedReverse[(x >>> (3 * MASK_SIZE)) & BIT_MASK]; 
 ```
 
-<a name="b5" />    
+<a name="b6" />    
           
 ## bit mask         
 ### 201. Bitwise AND of Numbers Range         
