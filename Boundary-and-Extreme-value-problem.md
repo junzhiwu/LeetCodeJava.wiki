@@ -88,7 +88,7 @@ _corner case_: string is null or empty return 0
 for each number char as head, get the length of the longest non-repeating substring     
 update the max length if it is larger than the current length     
 each iteration, move only head or tail   
-**another bruteforce method:**
+**another brute force method:**
 for each number char as the tail (from right to left), get the length of the longest non-repeating substring        
 the start index is updated as the last duplicate index       
 case 1: all the chars before the tail is unique, the length is i + 1       
@@ -99,15 +99,15 @@ sliding window:
 1 use queue to store the current substring of unique characters O(n) space    
 2 use two pointers to represent the start and end index of the substring O(1) space      
 **method 3**: binary search the length O(nlogn) time and O(1) space   
-length is reduced by scale of 2, checking substring of length costs O(n) time      
-**method 4**: map the character to its index. each time we keep the start index of the substring of unqiue chars   
-We can skip the characters immediately when we found a repeated character: if s[j] have a duplicate in the range[i,j) with index j', we don't need to increase i little by little. We can skip all the elements in the range [i, j'] and let i to be j' + 1 directly     
+length is reduced by the scale of 2, checking substring of length costs O(n) time      
+**method 4**: improve method 2: map the character to its index. keep the start index of unique char-substring                       
+We can skip the characters immediately when we found a repeated character: if s[j] have a duplicate in the range[i,j) with index j', we don't need to increase i little by little. We can skip all the elements in the range [i, j'] and let i be j' + 1 directly     
 ```
-for i =0, j = 0, j < n, j++
-if map.containsKey(s.charAt(j)) 
-    i = Math.max(map.get(s.charAt(j)), i)
-update maxLen
-map.put(s.charAt(j), j + 1)
+for i = 0, j = 0, j < n, j++
+if map.containsKey(s.charAt(j))                  //left = max(left, m[s[i]]);            
+    i = Math.max(map.get(s.charAt(j)), i)        
+update maxLen if j - i + 1 > maxLen              //maxLen = max(maxLen, i - left);
+map.put(s.charAt(j), j + 1)                      //map[s.charAt(i)] = i;
 ```
 use constant space int[128] to improve the space complexity of HashMap     
 
