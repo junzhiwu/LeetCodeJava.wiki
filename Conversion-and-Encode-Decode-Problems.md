@@ -1,3 +1,8 @@
+- [conversion between different bases ](#b1)         
+- [change positions](#b2)         
+
+<a name="b2" />        
+
 ## conversion between different bases            
 convert number in base b1 to integer using a sequence of multiply and adds        
 convert integer to number in base b2 using a sequence of modulus and division operations          
@@ -123,9 +128,11 @@ You must not use any method provided by the library which converts/formats the n
 **method 2**: convert every four bits & 15 (0xf) and use conditional assignment           
 StringBuilder append, reverse and convert to string         
 StringBuilder insert in the first position           
+     
 
-## String encode       
-change positions      
+<a name="b2" />        
+
+## String encode-change positions         
 ### 6. ZigZag Conversion          
 _input_: a string          
 _output_: written in a zigzag pattern on a given number of rows         
