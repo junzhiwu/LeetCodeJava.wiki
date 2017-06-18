@@ -37,7 +37,12 @@ check substring of length from s.length to 0 is a palindrome
 binary search the length of the substring and use a sliding window to check palindrome      
 not working, since if the substring of the current length is not a palindrome, we do not know len+/-1 is, no 1/2 choice           
 **method 3**: dynamic programming O(n^2) time and O(n^2) space        
-boolean[n][n] isPalindrome to record if boolean[start][end] is palindrome       
+````
+dp[i, j] = 1                                   if i == j
+         = s[i] == s[j]                        if j = i + 1
+         = s[i] == s[j] && dp[i + 1][j - 1]    if j > i + 1 
+```
+boolean[n][n] isPalindrome to record if boolean[start][end] is palindrome        
 initially all false              
 len = 1 isPalindrome[i][i] = true,      
 len = 2 if exist i in [0, len - 2] that isPalindrome[i][i + 1] = true maxLen = 2                   
