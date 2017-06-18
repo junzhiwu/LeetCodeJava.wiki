@@ -9,7 +9,8 @@ _output_: whether the integer is a palindrome
 _constraintes_: Do this without extra space.              
 _corner case_: negative or 10's multiples -> false          
 **method 1**: get the MSB and LSB, reversely check digits at the two ends         
-msbMask = pow(10, floor(log10(input)), x %= msbMask, x /= 10, msbMask /= 100       
+msbMask = pow(10, floor(log10(input)) or msbMask = 1, while (x / msbMask >= 10) msbMask *= 10;         
+x %= msbMask, x /= 10, msbMask /= 100  
 **method 2**: reverse the second half of the input, then check if 1stHalf = r2ndHalf or r2ndHalf / 10         
 get the reverse of the second half until first half <= reversed second half
 **method 3**: reverse the input and check if the reversed number is same as input O(n) time and O(1) space                     
