@@ -4,6 +4,32 @@ dfs/bfs
 top-down      
 bottom up       
 
+### LeetCode 100 Symmetric Tree 
+_input_: TreeNode root, _output_: boolean true or false       
+_corner case:_ null input -> true       
+**method 1**: recursion O(n) time and O(n) space (considering skewed tree)        
+if both are null true, if only one is null false
+r1.val = r2.val and sameTree(r1.left, r2.left) and sameTree(r1.right, r2.right)         
+**method 2**: iteration using only one queue/stack       
+```
+initially pstack.offerFirst(p), qstack.offerFirst(q)      
+while both stack are not null   pollFirst pstack and qstack,  (or pollLast pqueue, qqueue)       
+     if both null continue       
+     if both not null and value are equal       
+        pstack.offerFirst(pn.right),(pn.left); qstack.offerFirst(qn.right),(qn.left)             
+        pqueue.offerFirst(pn.left),(pn.right); qqueue.offerFirst(qn.left),(qn.right)       
+     else return false  
+return true
+```  
+**method 3**: skip null node and if size not same return false      
+```
+if p != null pstack.offerFirst(p), if q != null qstack.offerFirst(q) 
+while both stack are not null   pollFirst pstack and qstack,         
+     pollFirst pstack and qstack check if values are not equal return false
+     pstack.offerFirst(pn.right); qstack.offerFirst(qn.right) check size              
+     pstack.offerFirst(pn.left); qstack.offerFirst(qn.left) check size   
+return pstack.size() = qstack.size()
+```  
 ### LeetCode 101 Symmetric Tree 
 _input_: TreeNode root, _output_: boolean true or false       
 _corner case:_ null input -> true       
