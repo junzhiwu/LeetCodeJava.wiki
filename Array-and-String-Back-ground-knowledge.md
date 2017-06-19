@@ -92,6 +92,9 @@ ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
 - **Arrays.toString(A)**          
     - (System.out.print(Arrays.toString(arr)))
     -  return a String representation of the array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
+- **Arrays.deepToString(A)**          
+    - (System.out.print(Arrays.deepToString(arr)))
+    -  return a String representation of a two dimensional array A, beginning with [, ending with ], and with elements of A displayed separated by string ", “.
 - **String.valueOf(A[i])**: the string representation of element A[i]
     - returns the string “null” for null reference and otherwise calls a[i].toString
 - **ArrayList A[Enum]**     
