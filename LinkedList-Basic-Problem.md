@@ -23,30 +23,35 @@ v. recursion: recursive call and termination: first head.next = … return head 
 <a name="l1" />    
      
 ## Get the property of the linked list                     
-1. 求单链表中结点的个数: getListLength 
-while (cur != null) len++ cur = cur.next
+### get the length of the list        
+```    
+iteration
+while (cur != null) {
+    len++;
+    cur = cur.next
+}
+recursion:
 return head == null: 0: 1 + getListLength(head.next);        
+```
 
 <a name="l2" />    
  
 ## reverse and reorder problems                         
 ### 206 reverse linked list 
-_input_:                  ListNode head           given an single linked list
-output                 ListNode                  reverse the linked list
-Corner Case      null or one node single linked list return head
-solution: one pass
-method 1. copy each value of the list and new a reversed list O(n) time and O(n) space
-method 2 improvement: in place, directly reverse, in place and one pass
-iterative method 从第一个节点开始，一个一个翻转 O(n) time and O(1) space
-* initialize cur and pre (use three pointers, pre, head, and next)
+_input_:  head node of a single linked list
+_output_: reverse the linked list
+**Corner Case**: null or one node single linked list return head          
+**method 1**. copy each value of the list and new a reversed list O(n) time and O(n) space
+**method 2**: in place, directly reverse, in place and one pass
+**iterative method** 从第一个节点开始，一个一个翻转 O(n) time and O(1) space
+* initialize cur and pre (use three-pointers, pre, head, and next)
 * in the while loop
     * only use two updated pre and cur pointers and one local next pointer
         * save the next, reverse the link: cur.next = pre, update cur and pre 
-    * keep pre position, update cur and pre
+    * keep a dummy node as pre pointer, update cur.next (not null) and pre.next (return)
         * save next = cur.next,  cur.next = next.next (update next),
         * next.next = pre.next (reverse), pre.next = next (update cur)
 recursion: 翻转该节点之后的所有节点,将该节点拼接到翻转后的节点上 O(n) time and O(n) space
-recursive method:
 * base case (end case): null or one node, return the node (new head)
 * recursive call  save the current next
     *  get the new head (to return)
@@ -56,10 +61,9 @@ recursive method:
 * return newHead 
 test case: null, 1-> null, 1->2-> null, 1->2->4->null
 
-2.2. 从尾到头打印单链表:） 
-solutions:
+### print a single list from tail to head          
 method 1. use stack: LIFO
-method 2. use recursion, when go to the end then print
+method 2. use recursion, when going to the end then print
 
 92 Reverse Linked List II
 input                   ListNode head int m, n           given an single linked list and two position
@@ -78,6 +82,7 @@ save next = cur.next,  cur.next = next.next (update next), next.next = pre.next 
 0->1-> 2-> 3 -> 4 -> 5
 0     1-> 3
     2  
+
 24 Swap Nodes in Pairs  k = 2 in reverse nodes in k group
 input                   ListNode head           given an single linked list
 output                 ListNode                   the linked list after swap every two adjacent nodes and return its head.
