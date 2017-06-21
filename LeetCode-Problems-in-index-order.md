@@ -22,7 +22,7 @@
 | [12](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Integer to Roman` | Medium |
 | [11](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Container With Most Water` | Easy |
 | `10` | `Regular Expression Matching` | Hard |
-| `9` | `Palindrome Number` | Easy |     
+| [9](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)| `Palindrome Number` | Easy |     
 | [8](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `String to Integer` | Easy |
 | [7](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Reverse Integer` | Easy |
 | [6](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `ZigZag Conversion` | Easy |
