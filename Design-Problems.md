@@ -20,6 +20,42 @@ find: for each number in the map, check if the complement number is in the map
 **note**: O(1) time to find a key, but no order and no index, iteration need iterator interface, very slow    
 **optimize**: maintain a list of unique numbers for iteration in find to avoid iterating the map, still O(n) time                      
 
+### 155. Min Stack         
+_reuest_: Design a stack that supports push, pop, top, and retrieving the minimum element in constant time.          
+_function_: It should support the following operations:           
+push(x) -- Push element x onto stack.          
+pop() -- Removes the element on top of the stack.          
+top() -- Get the top element.          
+getMin() -- Retrieve the minimum element in the stack.          
+**method 1**: use one stack, each time iterate the stack to find the min element                         
+top, pop, push: O(1) time    getMin: O(n) time           
+**improve**: use a heap or binary tree to find the min value O(nlogn) time and O(n) space                
+**method 2**: use a variable with two fields or two stacks  O(1) time and O(n) space                 
+var[min, element]: each time push a number num, set the var.element = num, var.min = min(num, peek.min)         
+getMin(): return peek.min, top return peek.element, pop peek          
+two stacks:        
+push: element.push(num), minstack.push(min(peek, num))         
+pop: minstack.pop(), element.pop()         
+peek: element.peek()        
+getMin(): minstack.peek()                        
+**method 3**: improve method 2                 
+element, cacheMinCount[min, count]:         
+push a number num: if the number = cacheMinCount.peek.min, cacheMinCount.peek.count++                 
+if num < cacheMinCount.peek.min or stack is empty, cacheMinCount.add(new (min, 1))                  
+getMin(): return cacheMinCount.peek.min, top return element.peek           
+pop: if the element.pop() = cacheMinCount.peek.min, cacheMinCount.peek.count-- (if 0 remove cacheMinCount.peek)                            
+two stacks: element, min                
+push: element.push(num), if min is empty or num <= min.peek(), minstack.push(num)           
+pop:  if element.pop() = min.peek, min.pop()                   
+peek: element.peek()        
+getMin(): minstack.peek()       
+**note**: pop() == peek()不能用于比较， 因为peek函数的返回值并不是int类型，而是一个Object类型，如果我们直接用==来比较的话，那么肯定不会返回true，因为是两个不同的对象，所以我们一定要先将一个转为int型，然后再和另一个进行比较，这样才能用于比较数值     
+**method 4**: use a variable min and a stack (not get)                
+push: if num <= min, element.push(min), min = num, else stack.push(num)           
+pop:  check if stack.pop() = min  update min as stack.pop()(新的栈顶元素）                         
+peek: stack.peek()        
+getMin(): min                
+              
 ###  225. Implement Stack using Queues        
 _request_: implement the following operations of a stack using queues.         
 _function_: It should support the following operations:            
