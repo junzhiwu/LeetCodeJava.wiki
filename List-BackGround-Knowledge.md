@@ -1,4 +1,7 @@
-Single Linked List Class    
+LinkedList        
+search O(n) time, insert/delete a node O(1) time       
+Single Linked List Class       
+each node has a field variable to store value and a next pointer to the next node         
 size(): Returns the number of elements in the list    
 isEmpty(): Return true if the list is empty and false otherwise     
 first(): Return (but not remove) the first element in the list      
@@ -7,7 +10,8 @@ addFirst(e): Adds a new element to the front of the list
 addLast(e): Adds a new element to the end of the list        
 removeFirst(): Removes and return the first element of the list     
 
-Double Linked List Class    
+Double Linked List Class       
+each node has a field variable to store value and a next/previous pointer to the next/previous node         
 size(): Returns the number of elements in the list    
 isEmpty(): Return true if the list is empty and false otherwise       
 first(): Return (but not remove) the first element in the list     
@@ -233,3 +237,86 @@ ArrayList vs LinkedList (implementations of the List interface)
 ArrayList is dynamicallly resized array, and LinkedList is a doubly linked list.              
 add(0, x) takes O(n) time on ArrayList, but O(1) time on LinkedList          
   
+## Tricks for solving problems of LinkedList            
+use dummy node in operations on the head node              
+use slow and fast pointers at a different speed to iterate a list to find a specific node             
+to reverse a list, when iterating a loop list, each time we just deal with the current node's next node        
+
+### Basic operation to modify the single linked list            
+modify the node whose next node will be affected           
+basic operation to modify the double linked list        
+consider the node whose previous node will be affected           
+
+举例如下：
+
+void delNode(ListNode *prev) {
+  ListNode *curr = prev->next;
+  // 删除curr节点只会使prev节点的next受到影响
+  prev->next = curr->next;    
+  delete curr;    // 清理trash指针
+}          
+注：操作链表时务必注意边界条件：curr == head, curr == tail 或者 curr == NULL
+
+两种存储方式
+顺序存储结构：随机读取，访问时是 O(1)
+链式存储结构：插入和删除 O(1)，访问时最坏是 O(n)
+分类（根据指针域）
+单向链表
+双向链表
+循环链表
+反转链表
+
+访问某个节点 curt.next 时，要检验 curt 是否为 null
+要把反转后的最后一个节点（即第一个节点）指向 null
+删除某个节点
+
+由于需要知道前继节点的信息，而前继节点可能会导致表头产生变化，所以需要一些技巧 Dummy Node
+链表指针的鲁棒性
+访问某个节点 curt.next 时，要检验 curt 是否为 null
+全部操作结束后，判断是否有环；若有，则置其中一端为 null
+Dummy Node
+
+是一个虚拟节点 dummy.next = head
+针对单向链表没有前向指针的问题，保证链表的 head 不会在删除操作中丢失
+也可以用来进行 head 节点（但比较少见）
+当链表的 head 可能有变化时，使用 dummy node 可以简化代码，最后返回 dummy.next 即可
+快慢指针
+
+快慢指的是指针向前移动的步长，一般来说，快指针每次移动 2，慢指针每次移动 1
+主要有两个应用
+快速找出未知长度单链表的中间节点
+设置两个指针 *fast 和 *slow 都指向头节点
+*fast 移动速度是 *slow 的两倍
+*fast 指向末尾节点时，*slow 正好就在中间
+判断单链表是否有环
+设置两个指针 *fast 和 *slow 都指向头节点
+*fast 移动速度是 *slow 的两倍
+如果 *fast == null 说明该单链表不是循环链表
+如果 *fast == *slow 说明该链表是循环链表
+其他应用
+找倒数第 N 个节点
+设置两个指针 *fast 和 *slow 都指向头节点
+*fast 先移动 N 步，然后两个指针一起前进
+*fast 到达末尾时，*slow 即为倒数第 N 个节点
+工具箱
+
+“对于利用链表解决问题，而非解构链表的问题，可以考虑使用标准库。
+
+对C++，
+
+双链表(Doubly linked list)的实现类是std::list<T>.
+
+常用iterator： begin(), end(), rbegin(), rend().
+
+常用函数:
+
+empty(), size(), push_back(T value), pop_back(T value);
+erase(iterator pos), insert(iterator pos, T value);
+对于Java,
+
+双链表的实现类是 LinkedList<E>
+
+常用函数：
+
+add(E e), add(int index, E element), remove(int index),
+addAll(Collection<? Extends E> c),  get(int index),          
