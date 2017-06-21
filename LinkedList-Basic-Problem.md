@@ -71,17 +71,19 @@ _output_ : head node of the linked list after reverse from position m to n
 **Corner Case**: null or one node single linked list return head         
 **Assumption and Constraint**: Given m, n satisfy the following condition: 1 ≤ m ≤ n ≤ length of list.         
 subproblesm：find the two boundary nodes of the reverse part，record them as preHead and nextEnd         
-dummy.next = head, pre = dummy,经过n-1步到preHead, record 此时的pre 作为preHead, tail = cur = pre.next (第一个点）
-有n-m+1次reverse, save next, cur.next = pre, pre = cur, cur = next 循环结束后 pre = newHead (nth node), cur = nextEnd
-reverse 结束后 把结果接入原来的list中，tail.next = cur, preHead.next = pre
-solution:              
-method 1. use dummy node find preHead, record preHead and tail node, reverse, then combine reversed part to the original
-save next, cur.next = pre, update cur and pre, only use two updated pre and cur pointers and one local next pointer
-method 2. use dummy node find preHead, reverse n-m+1times, cur = pre.next keep pre position, update cur and pre
-save next = cur.next,  cur.next = next.next (update next), next.next = pre.next (reverse), pre.next = next (update cur)
-0->1-> 2-> 3 -> 4 -> 5
-0     1-> 3
-    2  
+dummy.next = head, pre = dummy,经过m-1步到preHead, record 此时的pre 作为preHead, cur = pre.next (第一个点）         
+reverse n - m + 1 time then combine it with the two boundary nodes: tail.next = cur, preHead.next = pre
+**method 1**.      
+use dummy node to find preHead node, pre = preHead(m - 1) and save the first node tail = cur = pre.next               
+reverse: save next = cur.next, cur.next = pre, update cur and pre node             
+pre node should be initiated as null, or the node before the first node to be reversed (or dummy node)        
+combine reversed part to the original two end node: tail.next = cur, preHead.next = pre;        
+note that after reverse, the cur is the node of the third part, we connect new last node (tail) to cur              
+**method 2**.      
+use dummy node to find (m - 1)th node node as pre node, cur = pre.next              
+reverse method 2: save next = cur.next, cur.next = next.next, next.next = pre.next, pre.next = next           
+pre node should be initiated as the node before the first node to be reversed (or dummy node)            
+note that the reverse process update the preHead and new Tail node each time and keep three parts connected                               
 
 24 Swap Nodes in Pairs  k = 2 in reverse nodes in k group
 input                   ListNode head           given an single linked list
