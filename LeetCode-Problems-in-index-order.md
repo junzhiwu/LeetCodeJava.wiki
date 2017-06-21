@@ -24,7 +24,7 @@
 | `10` | `Regular Expression Matching` | Hard |
 | `9` | `Palindrome Number` | Easy |     
 | [8](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `String to Integer` | Easy |
-| `7` | `Reverse Integer` | Easy |
+| [7](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Reverse Integer` | Easy |
 | [6](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `ZigZag Conversion` | Easy |
 | `5` | `Longest Palindromic Substring` | Medium |
 | `4` | `Median of Two Sorted Arrays` | Hard |
