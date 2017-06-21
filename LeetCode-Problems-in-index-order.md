@@ -18,17 +18,17 @@
 | [16](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum Closest` | Medium |
 | [15](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum` | Medium |
 | `14` | `Longest Common Prefix` | Easy |
-| `13` | `Roman to Integer` | Easy |
-| `12` | `Integer to Roman` | Medium |
-| `11` | `Container With Most Water` | Easy |
+| [13](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Roman to Integer` | Easy |
+| [12](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Integer to Roman` | Medium |
+| [11](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Container With Most Water` | Easy |
 | `10` | `Regular Expression Matching` | Hard |
 | `9` | `Palindrome Number` | Easy |     
-| `8` | `String to Integer` | Easy |
+| [8](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `String to Integer` | Easy |
 | `7` | `Reverse Integer` | Easy |
-| `6` | `ZigZag Conversion` | Easy |
+| [6](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `ZigZag Conversion` | Easy |
 | `5` | `Longest Palindromic Substring` | Medium |
 | `4` | `Median of Two Sorted Arrays` | Hard |
-| `3` | `Longest Substring Without Repeating Characters` | Medium |
-| `2` | `Add Two Numbers` | Medium |
+| [3](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Longest Substring Without Repeating Characters` | Medium |
+| [2](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems) | `Add Two Numbers` | Medium |
 | [1](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `Two Sum` | Medium |
 
