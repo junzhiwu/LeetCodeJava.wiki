@@ -65,12 +65,12 @@ test case: null, 1-> null, 1->2-> null, 1->2->4->null
 method 1. use stack: LIFO
 method 2. use recursion, when going to the end then print
 
-92 Reverse Linked List II
-input                   ListNode head int m, n           given an single linked list and two position
-output                 ListNode                                 the linked list after reverse from position m to n
-Corner Case      null or one node single linked list return head
-Assumption and Constraint Given m, n satisfy the following condition: 1 ≤ m ≤ n ≤ length of list.
-思路： 子问题拆解，找到reverse part的边界，记录reverse两端的节点preHead和nextEnd
+### 92 Reverse Linked List II         
+_input_: head node of a single linked list and two integers m, n         
+_output_ : head node of the linked list after reverse from position m to n           
+**Corner Case**: null or one node single linked list return head         
+**Assumption and Constraint**: Given m, n satisfy the following condition: 1 ≤ m ≤ n ≤ length of list.         
+subproblesm：find the two boundary nodes of the reverse part，record them as preHead and nextEnd         
 dummy.next = head, pre = dummy,经过n-1步到preHead, record 此时的pre 作为preHead, tail = cur = pre.next (第一个点）
 有n-m+1次reverse, save next, cur.next = pre, pre = cur, cur = next 循环结束后 pre = newHead (nth node), cur = nextEnd
 reverse 结束后 把结果接入原来的list中，tail.next = cur, preHead.next = pre
