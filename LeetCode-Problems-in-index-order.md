@@ -13,10 +13,10 @@
 | `21` | `Merge Two Sorted Lists` | Easy |
 | `20` | `Valid Parentheses` | Easy |
 | `19` | `Remove Nth Node From End of List` | Easy |     
-| `18` | `4Sum` | Medium |
+| [18](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `4Sum` | Medium |
 | `17` | `Letter Combinations of a Phone Number` | Medium |
-| `16` | `3Sum Closest` | Medium |
-| `15` | `3Sum` | Medium |
+| [16](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum Closest` | Medium |
+| [15](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum` | Medium |
 | `14` | `Longest Common Prefix` | Easy |
 | `13` | `Roman to Integer` | Easy |
 | `12` | `Integer to Roman` | Medium |
@@ -30,5 +30,5 @@
 | `4` | `Median of Two Sorted Arrays` | Hard |
 | `3` | `Longest Substring Without Repeating Characters` | Medium |
 | `2` | `Add Two Numbers` | Medium |
-| `1` | `Two Sum` | Medium |
+| [1](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `Two Sum` | Medium |
 
