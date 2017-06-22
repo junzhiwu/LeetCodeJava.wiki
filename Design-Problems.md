@@ -84,5 +84,32 @@ pop: return q1.remove()
 empty: return q1.isEmpty()      
  
 
+### 232. Implement Queue using Stacks                
+_request_: Implement the following operations of a queue using stacks.                      
+_function_: It should support the following operations:                         
+push(x) -- Push element x to the back of queue.             
+pop() -- Removes the element from in front of queue.             
+peek() -- Get the front element.             
+empty() -- Return whether the queue is empty.                        
+_constraints and assumption_:       
+You must use only standard operations of a stack -- which means only push to top, peek/pop from top, size, and is empty operations are valid.       
+Depending on your language, stack may not be supported natively. You may simulate a stack by using a list or deque (double-ended queue), as long as you use only standard operations of a stack.       
+You may assume that all operations are valid (for example, no pop or peek operations will be called on an empty queue).        
+**method 1**: use one stack s1 to enqueue, s2 to dequeue                                  
+push: push element in s1                          
+top: pop all elements in s1 to s2, peek element in s2, then pop all elements in s2 back to s1               
+pop: pop all elements in s1 to s2, pop element in s2, then pop all elements in s2 back to s1         
+empty: check if both q1 and q2 are empty          
+**method 2**: improve method 1           
+push: push element in s1                          
+top: if s2 is empty(), pop all elements in s1 to s2, peek element in s2                        
+pop: top(), then pop one element in s2                 
+empty: check if both q1 and q2 are empty                  
+**method 3**: improve method 2 using one stack (make the stack always store elements as queue)                      
+push: O(n), pop all elements in a tmp stack, push the new number, then pop all elements in tmp back to s1 
+top: return s1.peekFirst()               
+pop: return s1.removeFirst()         
+empty: return s1.isEmpty()      
+ 
 
 
