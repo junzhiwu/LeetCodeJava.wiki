@@ -11,7 +11,7 @@
 | `23` | `Merge k Sorted Lists` | Medium |
 | `22` | `Generate Parentheses` | Hard |
 | `21` | `Merge Two Sorted Lists` | Easy |
-| `20` | `Valid Parentheses` | Easy |
+| [20](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem) | `Valid Parentheses` | Easy |
 | `19` | `Remove Nth Node From End of List` | Easy |     
 | [18](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `4Sum` | Medium |
 | `17` | `Letter Combinations of a Phone Number` | Medium |
