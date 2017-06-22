@@ -32,7 +32,7 @@ isSame: Character.toLowerCase(), compare two chars using ==
 _input_: String s      
 _output_: the longest palindromic substring in s     
 _essence_: find the palindrome substring: resverse/two pointers/recursion    
-【**method 0**: get the reverse of s and longest common substring between s and s'      
+**method 0**: get the reverse of s and longest common substring between s and s'      
 find the longest common substring of two strings, not working if the longest common substring is not a palindrome        
 **method 1**: brute force, O(n^3) time and O(1) space         
 check every substring (two pointers as the start and end of substring) and update the maxLen           
