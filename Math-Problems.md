@@ -137,6 +137,21 @@ iterate the list from right to left(2nd), if the current digit is 10, set it as 
 check the first digit, if it is 10 set it as 0 and add 1 to 0th position       
 return list      
 
+### 415. Add Strings                       
+_input_: two non-negative integers num1 and num2 represented as string                                   
+_output_: return the sum of num1 and num2 as String                
+**constraints and assumptions**:        
+The length of both num1 and num2 is < 5100.             
+Both num1 and num2 contains only digits 0-9.             
+Both num1 and num2 does not contain any leading zero.             
+You must not use any built-in BigInteger library or convert the inputs to integer directly.                             
+**method**: add each digit from right to left                   
+update sum and carry of sum of a1 = aDigit or 0,  b1 = bDigit or 0,  c (carry)                                
+sum: (a1 + b1 + c) % 10 + "" or (char) (sum % 10 + '0');
+]carry c: (a1 + b1 + c) / 10  or sum >= 10 ? 1: 0                                   
+i. while one of a, b, c is 1, iterate two strings and append result to StringBuilder then reverse the result                 
+ii. change the char Array of longer string and return (carry == 1 ? "1" : "") + new String(array)                                    
+
 ### LeetCode 43. Multiply Strings          
 _input_: two non-negative integers num1 and num2 represented as strings         
 _outpu_: the product of num1 and num2.            
