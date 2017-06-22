@@ -57,11 +57,36 @@ total Hamming distance: count that m numbers with ith bit set, result += m * (ar
 <a name="b2" />    
      
 ## Arithmetic Operations         
-**371. Sum of Two Integers**
+### 371. Sum of Two Integers       
 _input_: two integers a and b,        
 _output_:sum of a and b, you are not allowed to use the operator + and -.         
 **method 1**: sum =  a ^ b, carry: a & b    
 return b = 0?  a : sum((a ^ b), (a & b) << 1)       
+
+### 67. Add Binary             
+_input_: two binary strings                            
+_output_: return their sum (also a binary string).                            
+**method**: add each digit from right to left                   
+update sum and carry of sum of a1 = aDigit or 0,  b1 = bDigit or 0,  c (carry)                                
+sum: (a1 + b1 + c) % 2 + "" or (char) ('0' + a1 ^ b1 ^ c)                 
+carry c: (a1 + b1 + c) / 2 or (a1 & b1) | (a1 & c) | (b1 & c) or (a1 & b1) ^ (a1 & c) ^ (b1 & c)                    
+i. while one of a, b, c is 1, iterate two strings and append result to StringBuilder then reverse the result                 
+ii. change the char Array of longer string and return (carry == 1 ? "1" : "") + new String(array)                                    
+
+### 415. Add Strings                       
+_input_: two non-negative integers num1 and num2 represented as string                                   
+_output_: return the sum of num1 and num2 as String                
+**constraints and assumptions**:        
+The length of both num1 and num2 is < 5100.             
+Both num1 and num2 contains only digits 0-9.             
+Both num1 and num2 does not contain any leading zero.             
+You must not use any built-in BigInteger library or convert the inputs to integer directly.                             
+**method**: add each digit from right to left                   
+update sum and carry of sum of a1 = aDigit or 0,  b1 = bDigit or 0,  c (carry)                                
+sum: (a1 + b1 + c) % 10 + "" or (char) (sum % 10 + '0');
+]carry c: (a1 + b1 + c) / 10  or sum >= 10 ? 1: 0                                   
+i. while one of a, b, c is 1, iterate two strings and append result to StringBuilder then reverse the result                 
+ii. change the char Array of longer string and return (carry == 1 ? "1" : "") + new String(array)                                    
 
 **Multiplication of Two Integers**          
 _input_: two integers a and b,      
