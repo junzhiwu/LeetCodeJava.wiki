@@ -321,5 +321,5 @@ erase(iterator pos), insert(iterator pos, T value);
 add(E e), add(int index, E element), remove(int index),
 addAll(Collection<? Extends E> c),  get(int index),          
 convert other collections to list      
-set to list: Set<String> set = new HashSet<String>(), return new ArrayList(set)        
+set to list: Set<String> set = new HashSet<String>(), return new ArrayList<String>(set)        
 values of map to list:         
