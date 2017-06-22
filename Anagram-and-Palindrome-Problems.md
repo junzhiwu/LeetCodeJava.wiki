@@ -92,6 +92,35 @@ _essence_: check if the count of each character is same, or each character of so
 _follow up_: What if the inputs contain unicode characters? How would you adapt your solution to such case?
 use countTable[256] instead         
 
+###  49. Group Anagrams
+_input_: an array of strings, group anagrams together.       
+_output_: the list of groups of anagrams                
+_assumption_:  All inputs will be in lower-case.                 
+_essence_: map the string of an anagram group to the same key                
+**method 1**: brute force, two nested for loop O(kn^2) time and O(1) space                
+for each string in the input, if it is not null, iterate the remain of the array
+if met an anagram, add to the anagram list and set that string to null            
+**method for checking anagram to each other**: use count[26], sort charArrays and check euqals            
+**method 2**: use HashMap O(cn) time and O(n) space      
+map<sortString, indexInResultList>
+map<hash<letter>multiplication, indexInResultList>, prime[26] stores the first 26 primes, which is hash(c - 'a')         
+map<letterCountToString, indexInResultList>, count each letter, append them as a string                    
+```
+new map<hash, index>(), new resultList
+if (strs == null || strs.length == 0) return result;
+for each not null string str
+    key = hash(str) 
+    if (!map.containsKey(key)) 
+	result.add(new ArrayList<String>());
+	map.put(key, result.size() - 1);
+    result.get(map.get(key)).add(s);//result.size() - 1
+return result;
+```
+**method 3**: map<sortString, anagramList>          
+for each string, map<sortedString, anagramList>, then convert map.values() to List of ArrayList           
+char[] to String: String.valueOf(ch) or new String(ch)       
+list of values() to list of ArrayList, return ArrayList<List<String>>(map.values())         
+
 ### 246. Strobogrammatic Number           
 _input_: a string of number       
 _output_: check if the string is strobogrammatic         
