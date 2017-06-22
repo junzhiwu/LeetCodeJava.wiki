@@ -58,5 +58,6 @@
 **Dynamic Programming Problems**      
 * [DP Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Dynamic-Programming-Problems)     
  
-**Sorting Problems**
+**Sorting and Searching Problems**
 * [Sorting knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Dynamic-Programming-Problems)     
+* [Searching knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Searching-Problems)     
