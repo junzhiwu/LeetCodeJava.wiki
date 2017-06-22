@@ -151,7 +151,7 @@ sum: (a1 + b1 + c) % 10 + "" or (char) (sum % 10 + '0');
 ]carry c: (a1 + b1 + c) / 10  or sum >= 10 ? 1: 0                                   
 i. while one of a, b, c is 1, iterate two strings and append result to StringBuilder then reverse the result                 
 ii. change the char Array of longer string and return (carry == 1 ? "1" : "") + new String(array)                                    
-[67](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem/b2)       
+[67](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem#b2)       
 
 ### LeetCode 43. Multiply Strings          
 _input_: two non-negative integers num1 and num2 represented as strings         
