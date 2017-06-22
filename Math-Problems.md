@@ -239,4 +239,24 @@ from 1 to n, all square numbers < n will be 1 4 ... n and the corresponding squa
 if ith light is still on after ith round, i has even factors that is >= 2 => i has odd factors (including 1)      
 => i's square root is an integer (e.g. 4 = 2* 2) => i is a perfect square root         
 
-
+### 400 Nth Digit        
+_input_: an integer         
+_output_: Find the nth digit of the infinite integer sequence 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, ...                       
+_note_: n is positive and will fit within the range of a 32-bit signed integer (n < 231).                      
+**idea**: The result will only be within 0 - 9, can we find a cycle?           
+For input 1 to 20, the result is:           
+1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 0, 1, 1, 1, 2, 1, 3, 1, 4, 1, 5           
+No cycle found. While we can find that digits matter! The result sequence should be like:           
+1 - 9: 1*9=9 in total           
+10 - 99: 2*90=180 in total           
+100 - 999: 3*900=2700 in total           
+Then, 4*9*1000, 5*9*10000, 9K *10^(k-1)           
+For input 12345, we have 9+180+2700<12345<9+180+2700+36000, so the corresponding number is 1000+.            
+12345 - 9(len = 1) - 180(len = 2) - 2700(len = 3)  = 9456 < 36000(len = 4)             
+the range where 12345th number a digit in start + 9455 / 4 = 1000(start) + 2363(index)= 3363.                   
+the digit's position is: 9455 % 4 = 3, so the result should be 3th char in 3363, which is 3             
+For 12346: 3, for 12347: 3, for 12348: 6, for 12349: 4           
+**method**: len: number of digits, count: size of numbers in each range, start: 1, 10, 100....          
+each time we decrease input from len * count and update len++, count *= 10, start *= 10           
+when input < len*count, input is a digit in the number start + (input - 1)/len, we convert it to string                     
+the position in the range is (input - 1)% len, so we return the (input - 1) % len th letter            
