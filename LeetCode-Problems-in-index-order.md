@@ -1,6 +1,36 @@
 
 | Queue Method | Title | Difficulty |
 |--------|--------|--------|
+| `60` | `Permutation Sequence` | Medium |
+| [59](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem) | `Spiral Matrix II` | Medium |     
+| [58](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | `Length of Last Word` | Easy |
+| [57](https://github.com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem) | `	Insert Interval` | Hard |
+| [56](https://github.com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem) | `Merge Intervals` | Hard |
+| [55](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Jump Game` | Medium |
+| [54](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Spiral Matrix` | Medium |
+| [53](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Maximum Subarray` | Medium |
+| `52` | `N-Queens II` | Hard |
+| [51](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `N-Queens` | N-Queens II |
+| [50](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem) | `Pow(x, n)` | Medium |
+| [49](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem/_edit) | `Group Anagrams` | Medium |     
+| [48](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `	Rotate Image` | Medium |
+| [47](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems) | `Permutations II` | Hard |
+| [46](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `Permutations` | Medium |
+| [45](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `	Jump Game II	 ` | Hard |
+| [44](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Wildcard Matching` | Hard |
+| [43](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Multiply Strings	 ` | Medium |
+| [42](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Trapping Rain Water` | Hard |
+| [41](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `First Missing Positive` | Hard |
+| `40` | `Combination Sum II` | Medium |
+| [39](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)| `Combination Sum` | Medium |     
+| [38](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Count and Say` | Easy |
+| [37](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Sudoku Solver` | Hard |
+| [36](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `	Valid Sudoku` | Easy |
+| `35` | `Search Insert Position` | Medium |
+| `34` | `Search for a Range` | Medium |
+| [33](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Search in Rotated Sorted Array` | Hard |
+| [32](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems) | `Longest Valid Parentheses` | Hard |
+| [31](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `	Next Permutation` | Medium |
 | `30` | `Substring with Concatenation of All Words` | Hard |
 | [29](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem) | `Divide Two Integers` | Medium |     
 | [28](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | `Implement strStr()` | Easy |
