@@ -95,7 +95,7 @@ borrow = ~a & b, only a = 0 & b = 1 需要借位
 
 return b = 0?  a : sum((a ^ b), (a & b) << 1)       
 
-**29 Division of Two Integers**        
+### 29 Division of Two Integers        
 _input_: two integers a and b,      
 _output_: a / b         
 _corner case_: b == 0, a == negative infinity and b  = -1           
