@@ -133,7 +133,19 @@ if (!stack.isEmpty()) {
 
 ## Calculation Problems             
 ### 150. Evaluate Reverse Polish Notation            
+_input_: an array of strings          
+_output_: Evaluate the value of an arithmetic expression in Reverse Polish Notation.
+_assumption_: Valid operators are +, -, *, /. Each operand may be an integer or another expression.         
+**method 1**: tmpResult<Integer> stack + assume strings are "+-*/" or numbers           
+switch the current string, if the string is one of the four operators, pop two numbers and push the result         
+if the string is not an operator (default), convert the string to its integer value and push into the stack          
+**method 2**: tmpResult<Integer> stack + assume strings contain other invalid operands or operators                   
+if the string is of length 1 and "+-*/".contains(str)          
+switch the current string, pop two numbers and push the result (throw exception of divide 0)                
+if the string is not an operator (default), convert the string to its integer value and push into the stack          
+**method 3**: use an integer array with index to simulate the stack               
 
+  
 <a name="s3" />   
 
 ## boundary problems       
