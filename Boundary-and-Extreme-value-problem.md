@@ -64,7 +64,26 @@ tricks: from two ends, each time drops and update the shorter line and update th
 maxArea = max (maxArea, min(height[left], height[right]) * (right - left)            
 **improve**: if the height keeps the same after moving one pointer, continue          
 while (i < j && h == height[i]) ++i;
-while (i < j && h == height[j]) --j;
+while (i < j && h == height[j]) --j;            
+
+### 14. Longest Common Prefix              
+_input_:  an array of strings            
+_output_:  the longest common prefix string              
+**method 1**: horizontal scanning O(n*k) time O(1) space          
+n is the array length, k is the average length of the string               
+use 2 loops, for each string update the current longest common prefix                         
+**method 2**: vertical scanning: Imagine a very short string is at the end of the array.           
+check each letter in the first string, iterate other strings if found no matching or smaller length update          
+**method 3**: iterate consecutive two string, check the letter with first string                       
+**method 4**: sort the array, get the common prefix of the first and last string              
+**method 5**: binary search the length of the common prefix from [1, strings[0].length]           
+each time check if the prefix of length in each string is the same        
+**method 6**: divide and conquer longestCommonPrefix(input, begin: 0, end: len - 1)                  
+if begin = end return ""        
+if begin = end - 1 return input[begin]        
+prefix1 = findCommonPrefix(input, begin, mid), prfix2 = findCommonPrefix(input, mid, end)       
+find the max consecutive common letters of prefix1 and prefix2 as len           
+return prefix1.substring(0, len)          
 
 ### P209. Minimum Size Subarray Sum    
 _input_:  an array of n positive integers and a positive integer target
@@ -83,7 +102,7 @@ once the sum >= target, repeatedly move start right to decrease the length until
 if the subarray of midLen has sum >= target, endLen = midLen - 1, update minLen        
 else beginLen = midLen + 1
 
-### P3. longest substring without repeating characters 
+### 3. longest substring without repeating characters 
 _input_:  string     
 _output_: the length of the longest substring without repeating characters.     
 _corner case_: string is null or empty return 0            
@@ -114,7 +133,7 @@ map.put(s.charAt(j), j + 1)                      //map[s.charAt(i)] = i;
 ```
 use constant space int[128] to improve the space complexity of HashMap     
 
-### P76. Minimum Window SubString    
+### 76. Minimum Window SubString    
 _input_:  String s and String t
 _output_: minimum substring of s that contains all the characters of t    
 _subproblem_: find the substring that contains all the characters and get the smallest length     
