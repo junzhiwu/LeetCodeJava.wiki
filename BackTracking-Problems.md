@@ -246,7 +246,7 @@ for (char[] pair: pairs) {
      if (tempResult[0] = '0' and tempResult.len > 1) continue
      findValid(low, high, result, tmpResult, left + 1, right - 1)         
 ``` 
-
+## Combination + Partition Problems 
 ### 93. Restore IP Addresses          
 _input_: a string containing only digits            
 _output_: restore it by returning all possible valid IP address combinations.           
@@ -292,24 +292,52 @@ return result
 ```   
 
 ### 22. Generate Parentheses
-_input_: int n (n pairs of parentheses) + A mapping of digit to letters                       
+_input_: int n (n pairs of parentheses)                                
 _output_: generate all combinations of well-formed parentheses         
-_assumption and constraints_: Although the above answer is in lexicographical order, your answer could be in any order you want.        
 _corner case_: null input -> empty list        
 _essence_: build and traverse the solution tree, return the list of the leaves nodes                
 **method 1**: based on the () for each position O(n*n!) time and O(n^2) space          
 for each String on the current level, there are (String.len + 1) possible String on next level, each with a () added at the position of from 0 to (String.len)th position in the current list.     
-adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
-_trick_: use set to avoid duplicate     
+adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer) => this dependece indicates that we can use 3 for loop       
+```  
+lastResult = new list of list of string 
+corner case: if n <= 0 return lastResult     
+add () to lastResult, new HashSet to avoid duplicate 
+for i = 2 to n       
+   new list of String for this iteration      
+   for each tmpString in lastResult        
+       for each position of 0 to str.length - 1  
+           create newString = tmpString.substring(0, pos) + "()" + tmpString.substring(pos)
+           use set to avoid duplicate, if not duplicate, add newString to list  
+   lastResult = list 
+return lastResult
+```       
+**recursion**: rec(n)
+```
+new list of string as result         
+basecase: n <= 0 return result; if n = 1, add("()") to result return result         
+new hashset to to avoid duplicate
+get lastResult of string of rec(n - 1)         
+for each tmpString of lastResult      
+    for each position of 0 to str.length - 1 
+         create newString = tmpString.substring(0, pos) + "()" + tmpString.substring(pos)
+         if not duplicate, add newString to result
+return result     
+``` 
 **method 2**: based on the position for each element O(n*n!) time and O(n) space      
-brute force: dfs(recursion)         
+backTrack(int leftNum, int rightNum, String tmpResult, List<String> result)              
 initial case: there are n ( and n ) left, each time we add a "(" (or ")") at the current position     
-check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if not, return  
-check if the end condition (0 ( and 0)) is satisfied, add into the result     
-StringBuilder/StringBuffer need to be reset the length after recursive call (since state is stored)     
-**method 3**: dfs recursion with pruning, check constraints before next recursive call    
-check if the end condition (0 ( and 0)) is satisfied, add into the result     
-check if the constraints are satisfied: NumOf( > 0 && NumOf( < NumOf), if so, make recursive call 
+check if the constraints satisfied: remainNumOf( < 0 or &&  remainNumOf) < 0 or remainNumOf( > NumOf) return  
+check if the end condition (0 ( and 0)) is satisfied, add into the result      
+backTrack(int leftNum - 1, int rightNum, String tmpResult, List<String> result)       
+backTrack(int leftNum, int rightNum - 1, String tmpResult, List<String> result)      
+**trick**: StringBuilder/StringBuffer need to be reset the length after recursive call (since state is stored)     
+**method 3**: backTrack with pruning, check constraints before next recursive call          
+backTrack(int leftNum, int rightNum, String tmpResult, List<String> result)
+check if the end condition (0 ( and 0)) is satisfied, add into the result (the number is remaining number of ())    
+check if the constraints are satisfied, make recursive call:          
+if remainNumOf( > 0  backTrack(leftNum - 1, rightNum, tmpResult + "(", result)              
+if remainNumOf( < remainNumOf)  backTrack(leftNum, rightNum - 1, tmpResult + ")", result)           
  
 ### P46. Permutation
 _input_: int array num              
