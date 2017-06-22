@@ -312,17 +312,20 @@ for i = 2 to n
    lastResult = list 
 return lastResult
 ```       
-**recursion**: rec(n)
+**recursion**: rec(n)         
+improve using one set, each time only add () after char a (, then add () + str, return a arrayList of the set         
+**trick**: convert a set to a list         
 ```
-new list of string as result         
-basecase: n <= 0 return result; if n = 1, add("()") to result return result         
-new hashset to to avoid duplicate
+new set of string as result         
+basecase: n <= 0 return set;                 
 get lastResult of string of rec(n - 1)         
 for each tmpString of lastResult      
     for each position of 0 to str.length - 1 
-         create newString = tmpString.substring(0, pos) + "()" + tmpString.substring(pos)
-         if not duplicate, add newString to result
-return result     
+         if (str.charAt(i) = '(' 
+              create newString = tmpString.substring(0, pos) + "()" + tmpString.substring(pos)
+              add newString to result    
+    add("()" + tmpString)
+return new ArrayList(result)                
 ``` 
 **method 2**: based on the position for each element O(n*n!) time and O(n) space      
 backTrack(int leftNum, int rightNum, String tmpResult, List<String> result)              
