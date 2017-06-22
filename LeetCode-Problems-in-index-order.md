@@ -17,7 +17,7 @@
 | `17` | `Letter Combinations of a Phone Number` | Medium |
 | [16](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum Closest` | Medium |
 | [15](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum` | Medium |
-| `14` | `Longest Common Prefix` | Easy |
+| [14](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Longest Common Prefix` | Easy |
 | [13](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Roman to Integer` | Easy |
 | [12](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Integer to Roman` | Medium |
 | [11](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Container With Most Water` | Easy |
