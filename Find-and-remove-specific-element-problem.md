@@ -153,9 +153,9 @@ All elements between the current and slow pointer are zeroes
 _input_: a sorted integer array  
 _output_: the length of array after removing duplicates 
 _corner case_: the array is null (return 0) or the length < 2 (return the length)
-_subproblems_:
-1 find duplicate，2 skip duplicate : check if duplicate (if not)          
-3 overwrite when duplicate run has ended: change value at pre position 4 move pre “pointer"            
+_subproblems_:          
+1 find duplicate，2 skip duplicate : check if duplicate (if not)           
+3 overwrite when duplicate run has ended: change value at pre position 4 move pre “pointer"             
 **method 1**. use two pointers (slow and faster) for iteration, one is in original array, one is for result：        
 condition 1. 从第2 (i = 1, a=1)个数开始如果nums[i] > (!=) nums[i-1] 则 nums[a++] = nums[i]  return a            
 condiiton 2. 从第2 (i = 1, a=0)个数开始如果nums[i] > (!=) nums[a] 则 nums[++a] = nums[i] return a+1           
