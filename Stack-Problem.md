@@ -80,26 +80,26 @@ each time when we met a (, left ++, when we met ), right++
 there is a situation that the left valid parentheses' count is less than right 
 
 ### 71. Simplify Path
-_input_:  Given an absolute path for a file (Unix-style), simplify it.
-_output_: the simplified absolute path         
-_example_:   
-path = "/home/", => "/home"
-path = "/a/./b/../../c/", => "/c"
-**Corner Cases**:
-Did you consider the case where path = "/../"? In this case, you should return "/".
-Another corner case is the path might contain multiple slashes '/' together, such as "/home//foo/".
+_input_:  Given an absolute path for a file (Unix-style), simplify it.         
+_output_: the simplified absolute path                  
+_example_:            
+path = "/home/", => "/home"         
+path = "/a/./b/../../c/", => "/c"         
+**Corner Cases**:         
+Did you consider the case where path = "/../"? In this case, you should return "/".         
+Another corner case is the path might contain multiple slashes '/' together, such as "/home//foo/".         
 In this case, you should ignore redundant slashes and return "/home/foo".         
 if the simplified path is empty, return "/"               
-_essence and subproblems_: trim and iterate the string s in path.split("/")       
-**simplify path using a stack**  O(n) time and O(n) space                       
-if s.equals("..") and stack is not empty, pop the stack once       
-if s is an nonempty string and not ".", push into the stack         
-**simplify path using two pointers**: use index from right to left to iterate string in splitted array       
-**reverse the result**: each time pop one valid string str and add "/" before that => "/str"        
-i. use another stack, ii. use the current deque (two end)        
-iii. use the descendingIterator of the stack,        
-iv. insert at 0th position of stringBuilder or reverse the result           
-**follow up**: absolute path and relative path        
+_essence and subproblems_: trim and iterate the string s in path.split("/")            
+**simplify path using a stack**  O(n) time and O(n) space                            
+if s.equals("..") and stack is not empty, pop the stack once                
+if s is an nonempty string and not ".", push into the stack                  
+**simplify path using two pointers**: use index from right to left to iterate string in splitted array                
+**reverse the result**: each time pop one valid string str and add "/" before that => "/str"                 
+i. use another stack, ii. use the current deque (two end)                 
+iii. use the descendingIterator of the stack,                 
+iv. insert at 0th position of stringBuilder or reverse the result                    
+**follow up**: absolute path and relative path                 
 ```
 first check if input starts with "/", if so stack.addFirst("/")           
 iterate string str in input.split("/")        
