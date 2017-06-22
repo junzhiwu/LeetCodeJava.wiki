@@ -1,3 +1,10 @@
+- [parentheses problem](#s1)
+- [calculation problems](#s2)
+- [boundary problems](#s3)
+
+<a name="s1" />    
+     
+## parentheses problem                
 ### 20: Valid Parentheses    
 _input_: String s     
 _output_: whether s is a valid parenthesis      
@@ -121,7 +128,15 @@ if (!stack.isEmpty()) {
    }
    return result.toString();
 ```
-reverse
+<a name="s2" />   
+
+
+## Calculation Problems             
+### 150. Evaluate Reverse Polish Notation            
+
+<a name="s3" />   
+
+## boundary problems       
 ### 84.  Largest Rectangle in Histogram   
 _input_:  non-negative integer array, each is a histogram's bar height   
 _output_: the area of largest rectangle in the histogram    
@@ -143,4 +158,4 @@ _essence_: find the left and right boundary of a container
 if the current height is larger the last one, we get the right boundary r, we need to calculate the volume     
   if the stack is empty, no left boundary, the volume is 0      
   else: height = min(peekHight, curHeight) - pollLastHeight, width = rightIndex - 1 - leftIndex    
-then push the current height into increment the  
+then push the current height into increment the    
