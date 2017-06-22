@@ -24,13 +24,13 @@
 | `40` | `Combination Sum II` | Medium |
 | [39](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)| `Combination Sum` | Medium |     
 | [38](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Count and Say` | Easy |
-| [37](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Sudoku Solver` | Hard |
-| [36](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `	Valid Sudoku` | Easy |
-| `35` | `Search Insert Position` | Medium |
-| `34` | `Search for a Range` | Medium |
-| [33](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Search in Rotated Sorted Array` | Hard |
+| [37*](t) | `Sudoku Solver` | Hard |
+| [36*](t) | `	Valid Sudoku` | Easy |
+| [35*](s) | `Search Insert Position` | Medium |
+| [34*](s) | `Search for a Range` | Medium |
+| [33*](s) | `Search in Rotated Sorted Array` | Hard |
 | [32](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems) | `Longest Valid Parentheses` | Hard |
-| [31](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `	Next Permutation` | Medium |
+| [31](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems) | `	Next Permutation` | Medium |
 | `30` | `Substring with Concatenation of All Words` | Hard |
 | [29](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem) | `Divide Two Integers` | Medium |     
 | [28](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | `Implement strStr()` | Easy |
