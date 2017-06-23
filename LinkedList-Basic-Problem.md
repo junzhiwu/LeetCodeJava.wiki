@@ -128,18 +128,33 @@ For k = 3, you should return: 3->2->1->4->5
 i. find sublist to reverse with counter from k to 0, use preHead and nextNode as two outer boudary                            
 ii. reverse the sublist using dummy node (to keep the newHead) and local new nodes               
 **method 1**. reverse every k nodes, use preHead and nextNode as two outer boudnary nodes                             
-preHead = dummy -> 1, 2, ..., k -> nextNode, use counter = k to advance head node to nextNode('s pre)                         
+preHead = dummy -> 1, 2, ..., k -> nextNode, use counter = k to advance head node to nextNode('s pre)         
+i. count = k, each time count--, if count = 0, reverse sublist and reset count = k                
+ii. count = 0, each time count++, if count % k = 0, reverse sublist        
 reverse the sublist(preHead, nextNode)       
 ```java
-save tail = preHead.next, cur = tail.next //reverse since the second node, because we will connect tail to the nextNode              
+save tail = preHead.next, cur = tail, pre = preHead; // reverse from the first node, new pre as cursor 
+while (cur != nextNode){
+    ListNode next = cur.next;
+    cur.next = pre;
+    pre = cur;
+    cur = next;
+}
+preHead.next = pre; //update new preHead
+tail.next = nextNode; //connect to nextNode
+return tail;
+``` 
+```java
+save tail = preHead.next, cur = tail.next //reverse from the second node,  we will connect tail to the nextNode              
 while cur != nextNode: //use preHead.next and next to reverse          
 //use preHead.next to avoid changing preHead, remain dummy node int the first reverse        
 //update dummy.next = newHead (kth node) after reversing the first sublist     
-     next = cur.next  //at least two nodes to reverse: next <= nextNode          
-     cur.next = preHead.next  
+     ListNode next = cur.next;  //at least two nodes to reverse: next <= nextNode          
+     cur.next = preHead.next;  
      preHead.next = cur; //update newHead in the first iteration     
      cur = next;
-tail.next = nextNode                   
+tail.next = nextNode;    
+return tail;              
  ```
 method 2. use recursion: 
 * base case: find the k+1th node, if not found return head
