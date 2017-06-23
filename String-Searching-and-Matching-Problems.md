@@ -1,3 +1,5 @@
+
+## the position of each letter is the same       
 **Assumption**: find substring of length m in string of length n          
 **Brute-Force**: O(mn) time and O(1) space       
 iterate the string, for each letter as a start of a string of m letters and check valid       
@@ -41,5 +43,17 @@ for (int i = nlen to slen - 1)
    curHash = curHash * BASE + haystack.charAt(i);
 if (nHash == hHash && hackstack.substring(slen - nlen, i).equals(needle)) return slen - nlen;
 ```
-        
-
+## the position is not constrained         
+### 383. Ransom Note         
+_input_: an arbitrary ransom note string and another string containing letters from all the magazines         
+_output_: return true if the ransom note can be constructed from the magazines; else false.        
+_note_: Each letter in the magazine string can only be used once in your ransom note.          
+**essence**: check if all letters in ransomNote has count <= that in magazine         
+**method 1**: use map<letter, count>         
+first count all letters in magazine, then check ransomNote        
+if map does not contain letter or the count is 0, return false         
+reduce the count of letter in the map              
+**method 2**: use int array count                  
+first count all letters in magazine count[magazineLetter - 'a']++        
+if count[ransomNoteLetter - 'a']-- = 0, return false         
+   
