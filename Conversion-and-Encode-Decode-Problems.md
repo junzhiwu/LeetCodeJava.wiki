@@ -184,3 +184,22 @@ To check for overflow/underflow, we could check if result > 214748364 or ret < �
 because the input is an integer [-2147483648～2147483647]，the first bit can only be 1 or 2，which means the last bit of result is 1 or 2，if input are 2147483641 or 2147483642, after reversing the results are 1463847412 and 2463847412 (overflow), when temp result if 214748364, the input can only be 1463847412 (won't cause overflow)               
 **method 3**: use long to get the reverse, check if the result is > MAX or < MIN          
 **method 4**: if appending another reverse bit, tempResult will overflow => check tmpResult / 10 = lastTmpResult              
+
+### 38. Count and Say       
+The count-and-say sequence is the sequence of integers with the first five terms as follows:              
+```
+1.     1
+2.     11
+3.     21
+4.     1211
+5.     111221
+1 is read off as "one 1" or 11.
+11 is read off as "two 1s" or 21.
+21 is read off as "one 2, then one 1" or 1211.
+```
+_input_: an integer n        
+_output_: the nth term of the count-and-say sequence.               
+_Note_: Each term of the sequence of integers will be represented as a string.              
+**method**: repeat n times, the current result depends on the last result
+for each digit, count the consecutive number and write count + digit for next iteration         
+
