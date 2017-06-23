@@ -30,37 +30,9 @@ dfs in tree uses backTrack
     while the state of a global variable or a reference variable is stored    
         if we need to add the current result List<> into the result, we need to new ArrayList<>(list) to store the state    
 ```
-## Combination Problems        
+
+## Combination Problems of given length, combine all cases               
 求出所有结果的集合，一般都是用DFS调用递归来解(backTrack)              
-        
-### 77. Combinations  【杨辉三角】                      
-_input_: two integers n and k           
-_output_:  all possible combinations of k numbers out of 1 ... n.         
-_assumption: k >= 0 and k <= n           
-_essence_: 1 2 3 4   12 13 14  23 24 34              
-**method 1**: backTracking with recursion          
-backtrack(input, result, tempResult, start)          
-to avoid duplicate, we keep start number increase in order, recIndex is tempResult.size and start       
-in each combination, former number is smaller than the following number.                
-```
-basecase: if tempResult.size = k, add current tempResult into result and return        
-for (int i = start; i <= n; i++) // i <= n is a condition to break case that start > n         
-    tempResult.add(i)
-    backTrack(n, k, result, tempResult, start + 1)
-    tempResult.remove(size - 1)
-```    
-**method 2**: use the mathematical formula C(n,k)=C(n-1,k-1)+C(n-1,k).          
-C(n,k) is divided into two situations.       
-i. number n is selected, we only need to select k-1 from n-1 next numbers.          
-ii. number n is not selected, and the rest job is selecting k from n-1.         
-```
-result = new ArrayList<List<Integer>>()
-if (k < 0 or k > n) return result
-if k = 0 reuslt.add(new empty arraylist)
-result = combine(n - 1, k - 1)
-for (list: result) list.add(n) //choose n in k th         
-result.addAll(combine(n - 1, k))//add situation not choose n in kth
-``` 
 ### 17. Letter Combinations of a Phone Number           
 _input_: a digit string             
 _output_: all possible letter combinations that the number could represent.         
@@ -112,7 +84,7 @@ for the current digit, get the mapped all possibilities, add all possiblities of
 ``` 
 ### 247. Strobogrammatic Number II        
 _input_: an integer                    
-_output_: all possible letter combinations that the number could represent.         
+_output_: all possible letter combinations that has digits size of number.         
 _definition_: A strobogrammatic number looks the same when rotated 180 degrees (looked at upside down).         
 找出长度为n的所有的对称数:肯定不能一个数一个数的来判断(不高效)
 **hint**: Try to use recursion and notice that it should recurse with n - 2 instead of n - 1.
@@ -341,7 +313,18 @@ check if the end condition (0 ( and 0)) is satisfied, add into the result (the n
 check if the constraints are satisfied, make recursive call:          
 if remainNumOf( > 0  backTrack(leftNum - 1, rightNum, tmpResult + "(", result)              
 if remainNumOf( < remainNumOf)  backTrack(leftNum, rightNum - 1, tmpResult + ")", result)           
- 
+
+## permutation (w/o valid condition)          
+backTrack(input, output, tmpResult, recIndex), someTimes change input as updating recIndex          
+```
+(condition) add tmpResult<Object> into result list (if Object is mutable), create a new object before adding)   
+for loop to iterate possible candidates
+   condition to avoid duplicate continue
+   condition to avoid invalid candidates break    
+   tmpResult.add(new candidate)
+   backTrack(input, output, tmpResult, recIndex)
+   tmpResult.remove(size - 1)
+```
 ### P46. Permutation
 _input_: int array num              
 _output_: permutation list     
@@ -386,21 +369,44 @@ use set to check if we met a duplicate number
 only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
 no need to add and remove in the iteration
 
-
 ### P254. Factor Combinations
 _input_: int number       
 _output_: all possible combinations of its factors     
 _assumption and constraints_:  n is always positive; Factors should be greater than 1 and less than n     
 _essence_: build and traverse the solution tree, return the list of the leaves nodes                  
 **method 1**:  factors are chosen from 2 to number  
-basecase: the number is 1, if the factor list is more than one number, add to result     
+base case: the number is 1, if the factor list is more than one number, add to the result     
 to avoid duplicate (pruning), we set the startFactor to increase when we recurse further    
-unified basecase: add number itself as a factor, but we constrain the list size > 1    
+unified base case: add number itself as a factor, but we constrain the list size > 1    
 **method 2**:  factors are chosen from 2 to sqrt(number)  
-basecase: the number is 1, if the factor list is more than one number, add to result     
+base case: the number is 1, if the factor list is more than one number, add to the result     
 to avoid duplicate (pruning), we set the startFactor to increase when we recurse further    
-unified basecase: add number itself as a factor, but we constrain the list size > 1     
-we prune out the basecase when factor is larger than sqrt(num), which needs to be added back 
+unified base case: add number itself as a factor, but we constrain the list size > 1     
+we prune out the case when the factor is larger than sqrt(num), which needs to be added back 
+
+### 39. Combination Sum               
+_input_: a set of candidate numbers (C) (without duplicates) and a target number (T)        
+_output_:   all unique combinations in C where the candidate numbers sums to T.                 
+_assumption:        
+The same repeated number may be chosen from C unlimited number of times.         
+All numbers (including target) will be positive integers.
+The solution set must not contain duplicate combinations                    
+_example_: [2, 3, 6, 7] target = 7 => [[7], [2, 2, 3]]                     
+**method**: backTracking with recursion          
+sort candidates, each time add a new candidate in list[..., last] we make last >= candidate to avoid duplicate          
+prune cases (continue) if candidate <= target         
+**trick**:     
+list are mutable, each time add a list into result we need to create a new ArrayList<Integer>(tmpResult)        
+**way 1**:           
+backtrack(candidates, target, result, tmpResult)        
+for case that current candidate > target, we use continue not break  [1,2] for [4] ([2,2] will be skip if break)          
+if (tmpResult.size() > 0 && last element > candidate) break (all remaining candidates are not valid)          
+**way 2**:           
+backtrack(candidates, target, result, tmpResult, startIndex) use a variable                  
+iterate element at position [startIndex, len - 1] to avoid duplicate        
+condition in for loop: candidates[pos] <= target to prune invalid candidate         
+              
+          
 
 
 ### 401 binary watch: 用4digit表示hour, 6digit 表示minute
@@ -433,3 +439,32 @@ _output_: all possible palindrome substring List<List<String>> list
 **method 1:** backtracking      
 
 
+## subset: the next layer result depends on the last iteration (layer)          
+### 77. Combinations  【杨辉三角】                      
+_input_: two integers n and k           
+_output_:  all possible combinations of k numbers out of 1 ... n.         
+_assumption: k >= 0 and k <= n           
+_essence_: 1 2 3 4   12 13 14  23 24 34              
+**method 1**: backTracking with recursion          
+backtrack(input, result, tempResult, start)          
+to avoid duplicate, we keep start number increase in order, recIndex is tempResult.size and start       
+in each combination, former number is smaller than the following number.                
+```
+basecase: if tempResult.size = k, add current tempResult into result and return        
+for (int i = start; i <= n; i++) // i <= n is a condition to break case that start > n         
+    tempResult.add(i)
+    backTrack(n, k, result, tempResult, start + 1)
+    tempResult.remove(size - 1)
+```    
+**method 2**: use the mathematical formula C(n,k)=C(n-1,k-1)+C(n-1,k).          
+C(n,k) is divided into two situations.       
+i. number n is selected, we only need to select k-1 from n-1 next numbers.          
+ii. number n is not selected, and the rest job is selecting k from n-1.         
+```
+result = new ArrayList<List<Integer>>()
+if (k < 0 or k > n) return result
+if k = 0 reuslt.add(new empty arraylist)
+result = combine(n - 1, k - 1)
+for (list: result) list.add(n) //choose n in k th         
+result.addAll(combine(n - 1, k))//add situation not choose n in kth
+``` 
