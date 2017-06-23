@@ -19,7 +19,6 @@ v. recursion: recursive call and termination: first head.next = … return head 
 - [check intersection](#l6)
 - [remove problem](#l7)
 - [copy list](#l8)
-
 <a name="l1" />    
      
 ## Get the property of the linked list                     
@@ -33,7 +32,6 @@ while (cur != null) {
 recursion:
 return head == null: 0: 1 + getListLength(head.next);        
 ```
-
 <a name="l2" />    
  
 ## reverse and reorder problems                         
@@ -198,7 +196,7 @@ For k = 3, you should return: 3->2->1->4->5
 solution: 
 method 1. 2 pointers 分别指向两个sublist的头部(区间), dummy node
 
-Reverse Second Half of Linked List (Amazon)
+### Reverse Second Half of Linked List (Amazon)
 input                        ListNode head,                   head of the linked list
 output                      ListNode   newHead           head of the linked list after reversing the second half
 Assumption            k is non-negative.
@@ -208,7 +206,7 @@ example:  Given 2->1->3->4->5->6->7->8 变成 2->1->3->4->8->7->6->5 ；
 solution：find and save the previous point of head of second half list, then reverse the second half, append the new head of reversed list to the origin middle point 
 
 先分开再合并 
-61 rotate list
+### 61 rotate list
 input                        ListNode head, int k                  head of the linked list
 output                      ListNode   newHead               head of the linked list after rotating the list to the right by k places
 Assumption            k is non-negative.
@@ -226,7 +224,7 @@ return 4->5->1->2->3->NULL.
 * iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
 
 
-86 Partition List
+### 86 Partition List
 input                   ListNode head           given an single linked list
 output                 ListNode                    partition it such that all nodes less than x come before nodes greater than or equal to x.
 Corner Case      null or one node single linked list return head
@@ -352,6 +350,7 @@ while two lists are both not empty
 if one list is not null cur.next = that list
 ``` 
 **method 3**:recursion : O(n) time and O(n) space        
+```
 if l1 = null return l2, if l2 = null return l1
 if l1.val < l2.val 
      l1.next = merge(l1.next, l2)
@@ -359,7 +358,7 @@ if l1.val < l2.val
 l2.next = merge(l2.next, l1)
      return l2
 ```
-23 merge k sorted list 
+### 23 merge k sorted list 
 _input_: array of ListNode[lists], each element is a head node of a sorted singly linked list
 _output_:  ListNode  newHeader of the merged linked list  
 **method 1**. each time merge two list node, O(k^2n) time and O(kn) space          
@@ -395,7 +394,8 @@ the constructor is initialized with capacity and compare rule.
 3) Java anonymous class is used to simply create and use this comparator           
 4) The node inside list could be null          
 5) PriorityQueue use poll() method to pop out its first element          
-       
+     
+  
 <a name="l5" />    
      
 ## Check cycle                    
