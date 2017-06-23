@@ -114,29 +114,33 @@ next.next = head, return next swap next with head
 ### 25. Reverse nodes in k-group
 _input_: head node of a single linked list                 
 _output_: reverse the nodes of a linked list k at a time and return its modified list.                
-Corner Case       If the number of nodes is not a multiple of k then left-out nodes in the end should remain as it is.
-Assumption and Constraint 
+_Corner Case_: If the number of nodes is not a multiple of k then left-out nodes in the end should remain as it is.
+**Assumption and Constraint**          
 k is a positive integer and is less than or equal to the length of the linked list.           
 If the number of nodes is not a multiple of k then left-out nodes, in the end, should remain as it is.          
 You may not alter the values in the nodes, only nodes itself may be changed.         
 Only constant memory is allowed.         
-Example: Given this linked list: 1->2->3->4->5
-For k = 2, you should return: 2->1->4->3->5
-For k = 3, you should return: 3->2->1->4->5
-思路：  每次找到连续2个nodes to swap, reverse the nodes: 走到 下个待翻转的section的前一个node（dummy node)          
+Example: Given this linked list: 1->2->3->4->5        
+For k = 2, you should return: 2->1->4->3->5        
+For k = 3, you should return: 3->2->1->4->5        
+思路：每次找到连续k个nodes to swap, reverse the nodes: 走到 下个待翻转的section的前一个node（dummy node)          
 **subproblems**：        
-i. find sublist to reverse (every k nodes) use counter                  
-ii. reverse the sublist using dummy node and pointers to save the 
-reverse 需要save next, reverse current node, cur.next = pre,  pre = cur, cur = next
-     每次reverse需要 范围外两个node, preHead, nextHead
-     preHead 用于 reverse中的pre, 同时用于得到尾结点 tail = preHead.next (also original first node)
-     nextHead 用于 iteration的terminate 条件（类似null）while (cur !=  nextHead)
-                    也用于reverse结束后list的合并 tail.next = nextHead
-     返回 tail node，同时作为下个sublist的preHead
-     由于preHead.next（tail node) 需要用来合并list, 从tail.next这个node开始reverse
-3: 上一个sublist的tail (原来的head）需要作为下一个sublists的preHead
-solution: 
-method 1. 2 pointers 分别指向两个sublist的头部(区间), dummy node
+i. find sublist to reverse with counter from k to 0, use preHead and nextNode as two outer boudary                            
+ii. reverse the sublist using dummy node (to keep the newHead) and local new nodes               
+**method 1**. reverse every k nodes, use preHead and nextNode as two outer boudnary nodes                             
+preHead = dummy -> 1, 2, ..., k -> nextNode, use counter = k to advance head node to nextNode('s pre)                         
+reverse the sublist(preHead, nextNode)       
+```java
+save tail = preHead.next, cur = tail.next //reverse since the second node, because we will connect tail to the nextNode              
+while cur != nextNode: //use preHead.next and next to reverse          
+//use preHead.next to avoid changing preHead, remain dummy node int the first reverse        
+//update dummy.next = newHead (kth node) after reversing the first sublist     
+     next = cur.next  //at least two nodes to reverse: next <= nextNode          
+     cur.next = preHead.next  
+     preHead.next = cur; //update newHead in the first iteration     
+     cur = next;
+tail.next = nextNode                   
+ ```
 method 2. use recursion: 
 * base case: find the k+1th node, if not found return head
 * recursive call:
