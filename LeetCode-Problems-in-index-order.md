@@ -22,7 +22,7 @@
 | [42](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Trapping Rain Water` | Hard |
 | [41](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `First Missing Positive` | Hard |
 | `40` | `Combination Sum II` | Medium |
-| [39](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)| `Combination Sum` | Medium |     
+| [39](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2)| `Combination Sum` | Medium |     
 | [38](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Count and Say` | Easy |
 | [37*](t) | `Sudoku Solver` | Hard |
 | [36*](t) | `	Valid Sudoku` | Easy |
