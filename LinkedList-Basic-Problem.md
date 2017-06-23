@@ -67,7 +67,7 @@ method 2. use recursion, when going to the end then print
 
 ### 92 Reverse Linked List II         
 _input_: head node of a single linked list and two integers m, n         
-_output_ : head node of the linked list after reverse from position m to n           
+_output_: head node of the linked list after reversing from position m to n           
 **Corner Case**: null or one node single linked list return head         
 **Assumption and Constraint**: Given m, n satisfy the following condition: 1 ≤ m ≤ n ≤ length of list.         
 subproblesm：find the two boundary nodes of the reverse part，record them as preHead and nextEnd         
@@ -85,42 +85,49 @@ reverse method 2: save next = cur.next, cur.next = next.next, next.next = pre.ne
 pre node should be initiated as the node before the first node to be reversed (or dummy node)            
 note that the reverse process update the preHead and new Tail node each time and keep three parts connected                               
 
-24 Swap Nodes in Pairs  k = 2 in reverse nodes in k group
-input                   ListNode head           given an single linked list
-output                 ListNode                   the linked list after swap every two adjacent nodes and return its head.
-Corner Case      null or one node single linked list return head
-Assumption and Constraint Your algorithm should use only constant space. You may not modify the values in the list, only nodes itself can be changed.
-思路：  每次找到连续2个nodes to swap, reverse the nodes: 走到 下个sublist的头部
-                     c  n
-solution:  d1  1  2  3  4  5   =>  2  1  3  4  5
-                         d2                  d2 d1 c  n
-method 1. fail: use two dummy node, d1.next = head, d2.next = head.next, then use d1 to iterate (using next and cur), use
-               d2 to return => bug, first iteration corner case, d1 will result in a loop, not use 
-method 2: use dummy.next = head,  cur = dummy
-while (连续2个非null): local variable: next1 = cur.next, next2 = cur.next.next
- exchange the node   * next1.next = next2.next,  next2.next = next1 
- update the newHead after swap and combine the front part: * cur.next  = next2
- update the cursor point and keep the tail of the swapped front part: * cur = next1
-method 3:  use recursion: repeat operation
-* base case: if head = null or head.next = null return head
-* recursive call: assume the remaining nodes are swapped and returned, swap the nodes, then return the new head
-    * next = head.next, head.next = recurFun(next.next)
-    * next.next = head, return next
-25 Reverse nodes in k group
-input                   ListNode head           given an single linked list
-output                 ListNode                   the linked list after  reverse the nodes of a linked list k .
+### 24. Swap Nodes in Pairs  (reverse nodes in k = 2 groups)
+_input_: head node of a single linked list                 
+_output_: swap every two adjacent nodes and return its head.         
+_Corner Case_: null or one node single linked list return head
+_Assumption and Constraint_:       
+Your algorithm should use only constant space.                   
+You may not modify the values in the list, only nodes itself can be changed.           
+思路：  每次找到连续2个nodes to swap, reverse the nodes: 走到 下个待翻转的section的前一个node（dummy node)                    
+```
+               c  n1 n2                 n2 n1
+               d  1  2  3  4  5   =>  d  2  1  3  4  5
+                                            c  n1 n2  
+```          
+**method 1**. **fail**: use two dummy node, d1.next = head, d2.next = head.next, then use d1 to iterate (using next and cur), use d2 to return => bug, first iteration corner case, d1 will result in a loop              
+**method 2**: use dummy.next = head,  cur = dummy and two next node variables           
+while (连续2个非null): local variable: next1 = cur.next, next2 = cur.next.next                        
+**exchange the direction**: next1.next = next2.next,  next2.next = next1            
+**update the newHead** cur.next  = next2 **only change dummy.next once**, since we change cur next, dummy not change                     
+**update the cursor** point and keep the tail of the swapped front part: cur = next1           
+**method 3**: use recursion: repeat operation           
+base case: if head = null or head.next = null return head          
+recursive call: assume the remaining nodes are swapped and returned, swap the nodes, then return the new head
+next = head.next keep the next node                  
+head.next = recurFun(next.next) get reversed tail section, connect head to it (swap)       
+next.next = head, return next swap next with head         
+
+### 25. Reverse nodes in k-group
+_input_: head node of a single linked list                 
+_output_: reverse the nodes of a linked list k at a time and return its modified list.                
 Corner Case       If the number of nodes is not a multiple of k then left-out nodes in the end should remain as it is.
 Assumption and Constraint 
-You may not alter the values in the nodes, only nodes itself may be changed.
-Only constant memory is allowed. (in place O(1) 原地 前提：可以原地更改输入）
+k is a positive integer and is less than or equal to the length of the linked list.           
+If the number of nodes is not a multiple of k then left-out nodes, in the end, should remain as it is.          
+You may not alter the values in the nodes, only nodes itself may be changed.         
+Only constant memory is allowed.         
 Example: Given this linked list: 1->2->3->4->5
 For k = 2, you should return: 2->1->4->3->5
 For k = 3, you should return: 3->2->1->4->5
-思路：  每次找到sublist to reverse, reverse the sublist: 走到 下个sublist的头部
-子问题拆解： 
-1： 找到sublist,每隔k个数，有一个sublist,用counter
-2: 找到sublist以后 reverse sublist dummy = pre = preHead
-     reverse 需要save next, reverse current node, cur.next = pre,  pre = cur, cur = next
+思路：  每次找到连续2个nodes to swap, reverse the nodes: 走到 下个待翻转的section的前一个node（dummy node)          
+**subproblems**：        
+i. find sublist to reverse (every k nodes) use counter                  
+ii. reverse the sublist using dummy node and pointers to save the 
+reverse 需要save next, reverse current node, cur.next = pre,  pre = cur, cur = next
      每次reverse需要 范围外两个node, preHead, nextHead
      preHead 用于 reverse中的pre, 同时用于得到尾结点 tail = preHead.next (also original first node)
      nextHead 用于 iteration的terminate 条件（类似null）while (cur !=  nextHead)
