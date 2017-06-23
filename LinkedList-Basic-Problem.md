@@ -156,12 +156,22 @@ while cur != nextNode: //use preHead.next and next to reverse
 tail.next = nextNode;    
 return tail;              
  ```
-method 2. use recursion: 
-* base case: find the k+1th node, if not found return head
-* recursive call:
-    * reverse list with k+1 node as head and get the returned new head (newNext)
-    * reverse the current k nodes with       
-    * return the newHead       
+method 2. use recursion:         
+base case: find the k+1th node, if not found return head       
+while (cur != null && count != k) cur = cur.next; count++; (initialize count = 0, cur = head)       
+recursive call:
+reverse list with k+1 node as head and get the returned new head: cur = reverseKGroup(cur, k)        
+if count = k:reverse the current k nodes and connecting the sublist with the last reversed part        
+```java
+while (count-- > 0) { // reverse k times 
+     ListNode next = head.next;
+     head.next = cur;
+     cur = head;
+     head = next; //in kth iteration, head = null
+}
+head = cur;
+```                
+return head (if count < k, head not change, if count = k,update head as the newhead(cur)                 
 
 143 reorder list
 input                   ListNode head           given an single linked list
