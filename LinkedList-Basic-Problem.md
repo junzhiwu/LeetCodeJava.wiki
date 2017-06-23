@@ -398,62 +398,69 @@ the constructor is initialized with capacity and compare rule.
   
 <a name="l5" />    
      
-## Check cycle                    
-5. hasCycle and begin node
-5.1. 判断一个单链表中是否有环: hasCycle 
-5.2. 已知一个单链表中存在环，求进入环中的第一个节点
-input: linked list head node, output: boolean that whether the linked list has cycle
-corner case: null or empty list => null
-思路：when no cycle: pointer in the end is always null, when there is a cycle: node will be repeatedly visited after entering the cycle
-when we check a number or object 是否遍历 ->查重用的data structure  hash set/map O(n) time and O(n) space
-my solution:
-     1. use hash set/map to record the node iterated and this simulate a acyclic linked list, if found a node met before (address), the value of the node is true (hash map<ListNode, Boolean> or just return
-follow up: do this without extra data structure 
-     2. slow/fast pointer 同时出发， move fastPointer at a rate of 2 steps and slowPointer at rate of 1 step 
-* no cycle: fast point will point to null,
-* has cycle: fast and slow point will both enter the cycle, the fast point will chase the slow point
-会不会出现fast 和slow point永不相遇的情况1) f 1 -> s 2 -> meet 3 2) f 1 ->  2 -> s 3 -> 4
-     3. if we can change the data, we set every node we visited point to header, if we met a pointer which is header, we know it’s a loop
-follow up: find the position where the loop begins
-1) use hashMap or hashSet O(n) space and O(n) time
-2) 找到快慢指针的相遇node, 2) check if has cycle 3) 相遇点距离起点距离即链表头到起点距离，把慢指针放在链表头，快指针保持在相遇点， 同速前进再次相遇点即loop起点 O(n) time and O(1) space
-if the Linked List has a cycle, slow and fast pointer will meet at some point.
-when slow pointer enters the loop, after k nodes, fast pointer is in the loop, they are loopsize - k%loopsize nodes away from each other
-if fast node moves two nodes for each node slow moves, they move one node closer to each other on each turn, finaly they will meet after loopsize - k truns. 
-Both will be k nodes to before the front of the loop. set slow point to head, move them at same speed, the next meeting point is the begin point of the loop
-方法一， Floyd 环判断法
-方法二， 遍历链表A ，将元素存入 Set 或者 Hash 中，判断当前节点是否在 Set 或者 Hash 中           
+## Check cycle and find the start node                            
+### 141. Linked List Cycle         
+_input_: linked list head node,                     
+_output_: boolean that whether the linked list has a cycle             
+_corner case_: head = null or head.next = null: no cycle                    
+_essence_: if there is no cycle, iterating the list will end in null node, otherwise visit a visited node                 when we check visit state/duplicate of a number or object ->use hash table O(n) time and O(n) space         
+**method 1**. use hashTable to record the visited node during iteration return if a node already in the table               
+**follow up**: do this without extra data structure           
+**method 2**. use a slow and fast pointer, advance two steps for fastNode and 1 step for slowNode each time       
+if no cycle: fast point will point to null,            
+if there is a cycle: fast and slow point will both enter the cycle, the fast point will chase the slow point             
+会不会出现fast 和slow point永不相遇的情况1) fast 1 -> slow 2 -> meet 3 2) fast 1 ->  2 -> slow 3 -> 4            
+**method 3**. if we can **change the input**, we set every node we visited point to the head node, if we met a pointer whose next is the head node return true, use a pre node to update         
+**follow up: find the position where the loop begins**           
+**method 1**: use hashSet<node> O(n) space and O(n) time          
+if we meet a node already in the set during, return that node, after iterating all nodes, return null                   
+**method 2**: get the index of the start node (length difference)        
+use slow and fast pointers, if fast = null or fast.next = null return null (no cycle)        
+if slow and fast node meet, slow pointer already heads cycleLen nodes, where cycleLen is the size of the loop          
+and slow pointers to the position in the cycle is cycleLen - (k % cycleLen),        
+Both nodes will be k nodes before the front of the loop. if we set fast point = head, move them at one node per step, the next meeting point is the start point of the loop                          
+【 if the Linked List has a cycle, slow and fast pointer will meet at some point.          
+when slow pointer enters the loop, after k nodes, fast pointer is in the loop, they are loopSize - k % loopSize nodes away from each other, if fast node moves two nodes for each node slow moves, they move one node closer to each other on each turn, finally they will meet after loopSize - k runs. 】           
 
 <a name="l6" />    
      
-## Check intersection                        
-6. intersection and begin node
-6.1. 判断两个单链表是否相交: isIntersect  
-6.2 求两个单链表相交的第一个节点
-思路: 如果两个链表相交于某一节点，那么在这个相交节点之后的所有节点都是两个链表所共有的。 也就是说，如果两个链表相交，那么最后一个节点肯定是共有的
-solution: 1. iterate the first list and record the end node, then iterate the 2nd list and check if the end node equals to the recorded node (use equals means the same reference)
-O(n+m) time and O(1) space
-160 Intersection of Two Linked lists
-思路: 如果两个链表相交于某一节点，那么在这个相交节点之后的所有节点都是两个链表所共有的。 也就是说，如果两个链表相交，那么最后一个节点肯定是共有的
-input:   two  ListNode head            head of the linked list
-output: the intersection node of the two lists
-assumption and constraint:
-* If the two linked lists have no intersection at all, return null.
-* The linked lists must retain their original structure after the function returns.
-* You may assume there are no cycles anywhere in the entire linked structure.
-* Your code should preferably run in O(n) time and use only O(1) memory.
-corner case:  check if the node’s next is null
-my solution:  
-1. iterate the two lists and record the length and the last node. if end node are and equal, not intersect, else if l1 < l2, iterate l1 and l2 -l1 th node until the same nodes O(n + m) time and O(n) space 
-* Get the length of the two lists.
-* Align them to the same start point.
-* Move them together until finding the intersection point, or the end null
-2. use two iterations: O(n) time and O(1) space
-* 1st iteration: reset the pointer of one linkedlist to the head of another linkedlist after it reaches the tail node.
-* 2nd iteration: we will move two pointers until they points to the same node. Our operations in first iteration will help us counteract the difference.
-* if two linkedlist intersects, the meeting point in second iteration must be the intersection point.
-* If the two linked lists have no intersection at all, then the meeting pointer in second iteration must be the tail node of both lists, which is null
-
+## Check intersection                      
+### check if two LinedList are intersected assuming no cycle          
+**method 1**: iterate two lists and compare the end node: O(n+m) time and O(1) space            
+first iterate the first list and record the end node, then iterate the 2nd list and check if the end node equals to the recorded node (use equals means the same reference)           
+  
+### 160. Intersection of Two Linked Lists                     
+_input_: two ListNode head nodes                                 
+_output_: the intersection node of the two lists                           
+**assumption and constraint**:                   
+If the two linked lists have no intersection at all, return null.                   
+The linked lists must retain their original structure after the function returns.                   
+You may assume there are **no cycles** anywhere in the entire linked structure.                   
+Your code should preferably run in O(n) time and use only O(1) memory.                   
+**corner case**: if at least one head is null, the intersection node is null                  
+**idea**: if two lists intersect at a node, the sublist between node and end are the common part of the two lists                      
+**method 1**: iterate the two lists and check duplicate using hashSet       
+iterate the first list and store all nodes in the set (no cycle no duplicate in one list)        
+iterate the second list if found a node in the set, return that node          
+after iteration return null         
+**method 2**: get the length of two lists, iterate two lists and check equality         
+Get the length of the two lists as lenA and lenB          
+Iterate the longer list to align them at the same start point         
+Move them together until finding the intersection point, or the end null           
+i. iterate two lists, if met same node return that node, otherwise return null after iteration         
+ii. iterate two lists, while (curA != curB) head two cursor nodes, return curA.          
+if there is an intersection, curA = curB != null, otherwise, they are both null (the end's next node)         
+**method 3**: iterate two lists without calculating the length                    
+if two lists are of the same length, we just iterate two lists in one pass (n nodes)                   
+if two lists are of different length, we iterate two lists in two passes (m + n nodes)                  
+```java           
+ListNode curA = headA, curB = headB
+while (curA != curB) {
+      curA = curA == null ? headB : curA.next;
+      curB = curB == null ? headA : curB.next;
+}
+return curA; //if there is an intersection, curA = curB != null, otherwise, they are both null (the end's next node)
+```
 Floyd 环 可以用来解决很多链表相关的问题，链表环路相关的问题是面试和笔试经常考的。具体可以从如下几个方面出题:
 1. 如果判断两个链表是否相交，并找到相交节点
 * 方法一，暴力法: 链表 A 与 链表B 中的每个节点都比较，如果有相等的元素则证明有环
