@@ -15,7 +15,13 @@ if we add an element in an array, we can change value at that position in next i
 if we concatenate a letter in a string [immutable] we keep the original one before appending for next use                   
 dfs in tree uses backTrack         
 
-### BackTracking general idea: solve the problem to find all possible valid cases       
+- [BackTracking general idea](#b1)     
+- [general backtracking problems](#b2)
+- [Combination with mapping array and fixed length](#b3)
+- [Combination with Partition](#b4)
+<a name="b1" />    
+     
+## BackTracking general idea: solve the problem to find all possible valid cases       
    【brute force】: draw a tree to represent the solution space, use dfs (bfs)iteration to track all the nodes     
     ~ ending condition: check if we reach down to the leaf node     
     ~ unifying the base case is needed at sometimes (p254)    
@@ -28,11 +34,172 @@ dfs in tree uses backTrack
     if we need mapping list, we need to create a private static final variable outside of the backTrack function               
     the primitive parameter state is not stored in recursion      
     while the state of a global variable or a reference variable is stored    
-        if we need to add the current result List<> into the result, we need to new ArrayList<>(list) to store the state    
+        if we need to add the current result List<mutable Object> into the result， we need to new ArrayList<mutable Object>(list) to store the state    
 ```
 
-## Combination Problems of given length, combine all cases               
-求出所有结果的集合，一般都是用DFS调用递归来解(backTrack)              
+<a name="b2" />    
+
+## general backtrack problems        
+### permutation (w/o valid condition)          
+backTrack(input, output, tmpResult, recIndex), someTimes change input as updating recIndex          
+recIndex can be curLen, or startIndex in sorted unique candidates array (to avoid duplicate combination)         
+for candidates with duplicates, we can use conditions in for loop or a boolean array to check visit state         
+```
+(condition) add tmpResult<Object> into result list (if Object is mutable), create a new object before adding)   
+for loop to iterate possible candidates
+   condition to avoid duplicate continue (use index for a sorted array or last element in tmpResult)
+   condition to avoid invalid candidates break    
+   tmpResult.add(new candidate)
+   backTrack(input, output, tmpResult, recIndex)
+   tmpResult.remove(size - 1)
+```       
+### P46. Permutation
+_input_: int array num              
+_output_: permutation list     
+_assumption and constraints_: no duplicates     
+_corner case_: null input -> empty list        
+_essence_: build and traverse the solution tree, return the list of the leaves nodes                
+**method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
+for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
+adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)        
+**method 2**: based on the position for each element O(n*n!) time and O(n) space      
+ending condition: when the temp list has the same size as the input length, we add it into result list      
+for each number in the input, if it has not been added into the temp list, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
+**to improve**: check if added before in list costs O(n) time      
+**one improvement**: use boolean array as flag O(n) space        
+**method 3**: improve method 2 by swapping the element in place  O(n*n!) time and O(n) space    
+parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
+avoid checking duplicate: after we add a new number, we swap **_pos_** with _**index**_ in the array      
+**method 4**: same as method 3  O(n*n!) time and O(n) space     
+only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
+no need to add and remove in the iteration
+
+### P47. Permutation II
+_input_: int array num              
+_output_: permutation list     
+_assumption and constraints_: the array has duplicates     
+_corner case_: null input -> empty list        
+_essence_: build and traverse the solution tree, return the list of the leaves nodes       
+**method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
+for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
+adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
+_trick_: use set to avoid duplicate     
+**method 2**: based on the position for each element O(n*n!) time and O(n) space      
+ending condition: when the temp list has the same size as the input length, we add it into result list      
+for each number in the input, if it has not been added into the temp list and not a duplicate, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
+**check if added before**: use boolean array as flag O(n) space   
+**check duplicate value**: first sort the array, then use index to locate value in array        
+**method 3**: use set and swapping the element in place  O(n*n!) time and O(n^2) space     
+parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
+avoid checking added before or not: after we add a new number, we swap **_pos_** with _**index**_ in the array    
+use set to check if we met a duplicate number    
+**method 3**: same as method 3  O(n*n!) time and O(n^2) space     
+only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
+no need to add and remove in the iteration
+
+### P254. Factor Combinations
+_input_: int number       
+_output_: all possible combinations of its factors     
+_assumption and constraints_:  n is always positive; Factors should be greater than 1 and less than n     
+_essence_: build and traverse the solution tree, return the list of the leaves nodes                  
+**method 1**:  factors are chosen from 2 to number  
+base case: the number is 1, if the factor list is more than one number, add to the result     
+to avoid duplicate (pruning), we set the startFactor to increase when we recurse further    
+unified base case: add number itself as a factor, but we constrain the list size > 1    
+**method 2**:  factors are chosen from 2 to sqrt(number)  
+base case: the number is 1, if the factor list is more than one number, add to the result     
+to avoid duplicate (pruning), we set the startFactor to increase when we recurse further    
+unified base case: add number itself as a factor, but we constrain the list size > 1     
+we prune out the case when the factor is larger than sqrt(num), which needs to be added back 
+
+### 39. Combination Sum               
+_input_: a set of candidate numbers (C) (without duplicates) and a target number (T)        
+_output_:   all unique combinations in C where the candidate numbers sums to T.                 
+_assumption:        
+The same repeated number may be chosen from C unlimited number of times.         
+All numbers (including target) will be positive integers.
+The solution set must not contain duplicate combinations                    
+_example_: [2, 3, 6, 7] target = 7 => [[7], [2, 2, 3]]                     
+**method**: backTracking with recursion          
+sort candidates, each time add a new candidate in list[..., last] we make last >= candidate to avoid duplicate          
+prune cases (continue) if candidate <= target         
+**trick**:     
+list are mutable, each time add a list into result we need to create a new ArrayList<Integer>(tmpResult)        
+**way 1**:           
+backtrack(candidates, target, result, tmpResult)        
+for case that current candidate > target, we use continue not break  [1,2] for [4] ([2,2] will be skip if break)          
+if (tmpResult.size() > 0 && last element > candidate) break (all remaining candidates are not valid)          
+**way 2**:           
+backtrack(candidates, target, result, tmpResult, startIndex) use a variable                  
+iterate element at position [startIndex, len - 1] to avoid duplicate        
+condition in for loop: candidates[pos] <= target to prune invalid candidate         
+              
+          
+
+
+### 401 binary watch: 用4digit表示hour, 6digit 表示minute
+_input_: int num    
+_output_: all possible time using the 10 digits      
+**method1**: enumerate all possible minutes and hours with bit of i and num - i (backTracking)          
+use two loops to generate the valid time (check if hour <12 and minute < 60) from the minites and hours list      
+**method2**: bitset get all possible hours and possible minutes and filter the result by bitcount = num
+use two loops to get all possible time, calculate the bit number of (hour << 6 + minute)   
+if Integer.bitCount(time) = num, add to result
+
+### 89 Gray Code:
+_input_: int num  
+_output_: the list of gray code: the continuous number differ in 1 bit      
+**method1**: find the rule,    
+保留前pow(2,i - 1)位,后pow(2,i - 1)位通过1 << i 与前pow(2,i - 1)位的逆序获得 （反射码）·
+each time we copy the list, append (2 ^ i) + the number from reversed list     
+**0**,     
+**0**1,       
+**1**1, **1**0        
+**1**10, **1**11, **1**01, **1**00      
+result.add(1 >> i + for(num: result.reverse())    
+**method2**: accordingto the rule 
+ Gi = ((i << 1) ^ i) >> 1 =  i ^ (i >> 1) = i ^ (i / 2) 
+gray code each number from 0 to 1 << n      
+
+### 131 Palindrome Partitioning
+_input_: String s      
+_output_: all possible palindrome substring List<List<String>> list     
+**method 1:** backtracking      
+
+
+## the next layer result depends on the last iteration (layer)          
+### 77. Combinations  【杨辉三角】                      
+_input_: two integers n and k           
+_output_:  all possible combinations of k numbers out of 1 ... n.         
+_assumption: k >= 0 and k <= n           
+_essence_: 1 2 3 4   12 13 14  23 24 34              
+**method 1**: backTracking with recursion          
+backtrack(input, result, tempResult, start)          
+to avoid duplicate, we keep start number increase in order, recIndex is tempResult.size and start       
+in each combination, former number is smaller than the following number.                
+```
+basecase: if tempResult.size = k, add current tempResult into result and return        
+for (int i = start; i <= n; i++) // i <= n is a condition to break case that start > n         
+    tempResult.add(i)
+    backTrack(n, k, result, tempResult, start + 1)
+    tempResult.remove(size - 1)
+```    
+**method 2**: use the mathematical formula C(n,k)=C(n-1,k-1)+C(n-1,k).          
+C(n,k) is divided into two situations.       
+i. number n is selected, we only need to select k-1 from n-1 next numbers.          
+ii. number n is not selected, and the rest job is selecting k from n-1.         
+```
+result = new ArrayList<List<Integer>>()
+if (k < 0 or k > n) return result
+if k = 0 reuslt.add(new empty arraylist)
+result = combine(n - 1, k - 1)
+for (list: result) list.add(n) //choose n in k th         
+result.addAll(combine(n - 1, k))//add situation not choose n in kth
+``` 
+
+<a name="b3" />    
+     
+## Combination with mapping array and fixed length               
 ### 17. Letter Combinations of a Phone Number           
 _input_: a digit string             
 _output_: all possible letter combinations that the number could represent.         
@@ -218,50 +385,6 @@ for (char[] pair: pairs) {
      if (tempResult[0] = '0' and tempResult.len > 1) continue
      findValid(low, high, result, tmpResult, left + 1, right - 1)         
 ``` 
-## Combination + Partition Problems 
-### 93. Restore IP Addresses          
-_input_: a string containing only digits            
-_output_: restore it by returning all possible valid IP address combinations.           
-_essence_: place the three "." among the digits, make the split numbers into 4 valid part with value in [0, 255]        
-**method 1**: backTracking with recursion(input, result, tempResult, recIndex)      
-each time we remove a part from input, if the part is valid, add it to tempResult + ".", recIndex <= 4 parts          
-```       
-if (recIndex = 4) //base case   
-   if s.length() = 0 //no remaining in input, all digits are partitioned     
-       result.add(tempResult.substring(0, tempResult.length - 1) //avoid the last "."
-   return 
-for i = 1 to 3 //recursive call 
-  extract = s.substring(0, k)  
-  if extract is valid
-     backTrack(s.substring(k), result, tempResult + extract + ".", recIndex + 1)
-```       
-**method 2**: backTracking with recursion(input, result, tempResult, int recIndex, startIndex)         
-recIndex <= 4, partition the input into 4 parts       
-each part we try different substring input.substring(startIndex, startIndex + i), i = 1 - 3     
-```
-if (recIndex = 4) //base case   
-   if s.length() = startIndex //no remaining in input, all digits are partitioned     
-       result.add(tempResult) 
-   return 
-for i = 1 up to 3 //recursive call 
-   extract = s.substring(startIndex, startIndex + i)  
-   if extract is valid
-      backTrack(s, result, tempResult + extract + (recIndex == 3? "": "."), recIndex + 1, startIndex + i)
-```
-**method 3**: nested loops, for each iteration (index) to add ".", we iterate at most 3 digits                       
-```
-for i = 1 to 4 and i < len - 2  
-  final String first = s.substring(0, i)
-  if isValid(first) //first is in [0, 255] (len <= 3, if s.startsWith("0") len == 1)       
-    for j = 1 to 4 and j + i < len - 1
-      final String second = s.substring(i, j)
-      if isValid(second)  
-        for k = 1 to 4 and k + j + i < len - 1
-          final String three = s.substring(j + i, k + j + i), four = s.substring(k + j + i)
-          if both three and four are valid 
-             result.add(first + "." + second + "." + three + "." + four)
-return result
-```   
 
 ### 22. Generate Parentheses
 _input_: int n (n pairs of parentheses)                                
@@ -314,157 +437,52 @@ check if the constraints are satisfied, make recursive call:
 if remainNumOf( > 0  backTrack(leftNum - 1, rightNum, tmpResult + "(", result)              
 if remainNumOf( < remainNumOf)  backTrack(leftNum, rightNum - 1, tmpResult + ")", result)           
 
-## permutation (w/o valid condition)          
-backTrack(input, output, tmpResult, recIndex), someTimes change input as updating recIndex          
+
+<a name="b4" />    
+     
+## Combination with Partition            
+### 93. Restore IP Addresses          
+_input_: a string containing only digits            
+_output_: restore it by returning all possible valid IP address combinations.           
+_essence_: place the three "." among the digits, make the split numbers into 4 valid part with value in [0, 255]        
+**method 1**: backTracking with recursion(input, result, tempResult, recIndex)      
+each time we remove a part from input, if the part is valid, add it to tempResult + ".", recIndex <= 4 parts          
+```       
+if (recIndex = 4) //base case   
+   if s.length() = 0 //no remaining in input, all digits are partitioned     
+       result.add(tempResult.substring(0, tempResult.length - 1) //avoid the last "."
+   return 
+for i = 1 to 3 //recursive call 
+  extract = s.substring(0, k)  
+  if extract is valid
+     backTrack(s.substring(k), result, tempResult + extract + ".", recIndex + 1)
+```       
+**method 2**: backTracking with recursion(input, result, tempResult, int recIndex, startIndex)         
+recIndex <= 4, partition the input into 4 parts       
+each part we try different substring input.substring(startIndex, startIndex + i), i = 1 - 3     
 ```
-(condition) add tmpResult<Object> into result list (if Object is mutable), create a new object before adding)   
-for loop to iterate possible candidates
-   condition to avoid duplicate continue
-   condition to avoid invalid candidates break    
-   tmpResult.add(new candidate)
-   backTrack(input, output, tmpResult, recIndex)
-   tmpResult.remove(size - 1)
+if (recIndex = 4) //base case   
+   if s.length() = startIndex //no remaining in input, all digits are partitioned     
+       result.add(tempResult) 
+   return 
+for i = 1 up to 3 //recursive call 
+   extract = s.substring(startIndex, startIndex + i)  
+   if extract is valid
+      backTrack(s, result, tempResult + extract + (recIndex == 3? "": "."), recIndex + 1, startIndex + i)
 ```
-### P46. Permutation
-_input_: int array num              
-_output_: permutation list     
-_assumption and constraints_: no duplicates     
-_corner case_: null input -> empty list        
-_essence_: build and traverse the solution tree, return the list of the leaves nodes                
-**method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
-for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
-adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)        
-**method 2**: based on the position for each element O(n*n!) time and O(n) space      
-ending condition: when the temp list has the same size as the input length, we add it into result list      
-for each number in the input, if it has not been added into the temp list, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
-**to improve**: check if added before in list costs O(n) time      
-**one improvement**: use boolean array as flag O(n) space        
-**method 3**: improve method 2 by swapping the element in place  O(n*n!) time and O(n) space    
-parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
-avoid checking duplicate: after we add a new number, we swap **_pos_** with _**index**_ in the array      
-**method 4**: same as method 3  O(n*n!) time and O(n) space     
-only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
-no need to add and remove in the iteration
-
-### P47. Permutation II
-_input_: int array num              
-_output_: permutation list     
-_assumption and constraints_: the array has duplicates     
-_corner case_: null input -> empty list        
-_essence_: build and traverse the solution tree, return the list of the leaves nodes       
-**method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
-for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
-adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
-_trick_: use set to avoid duplicate     
-**method 2**: based on the position for each element O(n*n!) time and O(n) space      
-ending condition: when the temp list has the same size as the input length, we add it into result list      
-for each number in the input, if it has not been added into the temp list and not a duplicate, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
-**check if added before**: use boolean array as flag O(n) space   
-**check duplicate value**: first sort the array, then use index to locate value in array        
-**method 3**: use set and swapping the element in place  O(n*n!) time and O(n^2) space     
-parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
-avoid checking added before or not: after we add a new number, we swap **_pos_** with _**index**_ in the array    
-use set to check if we met a duplicate number    
-**method 3**: same as method 3  O(n*n!) time and O(n^2) space     
-only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
-no need to add and remove in the iteration
-
-### P254. Factor Combinations
-_input_: int number       
-_output_: all possible combinations of its factors     
-_assumption and constraints_:  n is always positive; Factors should be greater than 1 and less than n     
-_essence_: build and traverse the solution tree, return the list of the leaves nodes                  
-**method 1**:  factors are chosen from 2 to number  
-base case: the number is 1, if the factor list is more than one number, add to the result     
-to avoid duplicate (pruning), we set the startFactor to increase when we recurse further    
-unified base case: add number itself as a factor, but we constrain the list size > 1    
-**method 2**:  factors are chosen from 2 to sqrt(number)  
-base case: the number is 1, if the factor list is more than one number, add to the result     
-to avoid duplicate (pruning), we set the startFactor to increase when we recurse further    
-unified base case: add number itself as a factor, but we constrain the list size > 1     
-we prune out the case when the factor is larger than sqrt(num), which needs to be added back 
-
-### 39. Combination Sum               
-_input_: a set of candidate numbers (C) (without duplicates) and a target number (T)        
-_output_:   all unique combinations in C where the candidate numbers sums to T.                 
-_assumption:        
-The same repeated number may be chosen from C unlimited number of times.         
-All numbers (including target) will be positive integers.
-The solution set must not contain duplicate combinations                    
-_example_: [2, 3, 6, 7] target = 7 => [[7], [2, 2, 3]]                     
-**method**: backTracking with recursion          
-sort candidates, each time add a new candidate in list[..., last] we make last >= candidate to avoid duplicate          
-prune cases (continue) if candidate <= target         
-**trick**:     
-list are mutable, each time add a list into result we need to create a new ArrayList<Integer>(tmpResult)        
-**way 1**:           
-backtrack(candidates, target, result, tmpResult)        
-for case that current candidate > target, we use continue not break  [1,2] for [4] ([2,2] will be skip if break)          
-if (tmpResult.size() > 0 && last element > candidate) break (all remaining candidates are not valid)          
-**way 2**:           
-backtrack(candidates, target, result, tmpResult, startIndex) use a variable                  
-iterate element at position [startIndex, len - 1] to avoid duplicate        
-condition in for loop: candidates[pos] <= target to prune invalid candidate         
-              
-          
-
-
-### 401 binary watch: 用4digit表示hour, 6digit 表示minute
-_input_: int num    
-_output_: all possible time using the 10 digits      
-**method1**: enumerate all possible minutes and hours with bit of i and num - i (backTracking)          
-use two loops to generate the valid time (check if hour <12 and minute < 60) from the minites and hours list      
-**method2**: bitset get all possible hours and possible minutes and filter the result by bitcount = num
-use two loops to get all possible time, calculate the bit number of (hour << 6 + minute)   
-if Integer.bitCount(time) = num, add to result
-
-### 89 Gray Code:
-_input_: int num  
-_output_: the list of gray code: the continuous number differ in 1 bit      
-**method1**: find the rule,    
-保留前pow(2,i - 1)位,后pow(2,i - 1)位通过1 << i 与前pow(2,i - 1)位的逆序获得 （反射码）·
-each time we copy the list, append (2 ^ i) + the number from reversed list     
-**0**,     
-**0**1,       
-**1**1, **1**0        
-**1**10, **1**11, **1**01, **1**00      
-result.add(1 >> i + for(num: result.reverse())    
-**method2**: accordingto the rule 
- Gi = ((i << 1) ^ i) >> 1 =  i ^ (i >> 1) = i ^ (i / 2) 
-gray code each number from 0 to 1 << n      
-
-### 131 Palindrome Partitioning
-_input_: String s      
-_output_: all possible palindrome substring List<List<String>> list     
-**method 1:** backtracking      
-
-
-## subset: the next layer result depends on the last iteration (layer)          
-### 77. Combinations  【杨辉三角】                      
-_input_: two integers n and k           
-_output_:  all possible combinations of k numbers out of 1 ... n.         
-_assumption: k >= 0 and k <= n           
-_essence_: 1 2 3 4   12 13 14  23 24 34              
-**method 1**: backTracking with recursion          
-backtrack(input, result, tempResult, start)          
-to avoid duplicate, we keep start number increase in order, recIndex is tempResult.size and start       
-in each combination, former number is smaller than the following number.                
+**method 3**: nested loops, for each iteration (index) to add ".", we iterate at most 3 digits                       
 ```
-basecase: if tempResult.size = k, add current tempResult into result and return        
-for (int i = start; i <= n; i++) // i <= n is a condition to break case that start > n         
-    tempResult.add(i)
-    backTrack(n, k, result, tempResult, start + 1)
-    tempResult.remove(size - 1)
-```    
-**method 2**: use the mathematical formula C(n,k)=C(n-1,k-1)+C(n-1,k).          
-C(n,k) is divided into two situations.       
-i. number n is selected, we only need to select k-1 from n-1 next numbers.          
-ii. number n is not selected, and the rest job is selecting k from n-1.         
-```
-result = new ArrayList<List<Integer>>()
-if (k < 0 or k > n) return result
-if k = 0 reuslt.add(new empty arraylist)
-result = combine(n - 1, k - 1)
-for (list: result) list.add(n) //choose n in k th         
-result.addAll(combine(n - 1, k))//add situation not choose n in kth
-``` 
+for i = 1 to 4 and i < len - 2  
+  final String first = s.substring(0, i)
+  if isValid(first) //first is in [0, 255] (len <= 3, if s.startsWith("0") len == 1)       
+    for j = 1 to 4 and j + i < len - 1
+      final String second = s.substring(i, j)
+      if isValid(second)  
+        for k = 1 to 4 and k + j + i < len - 1
+          final String three = s.substring(j + i, k + j + i), four = s.substring(k + j + i)
+          if both three and four are valid 
+             result.add(first + "." + second + "." + three + "." + four)
+return result
+```   
+
+
