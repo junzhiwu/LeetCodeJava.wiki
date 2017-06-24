@@ -111,5 +111,27 @@ top: return s1.peekFirst()
 pop: return s1.removeFirst()         
 empty: return s1.isEmpty()      
  
-
-
+### 379. Design Phone Directory
+_request_: Design a Phone Directory which supports the following operations:           
+_function_: It should support the following operations:                         
+get: Provide a number which is not assigned to anyone.           
+check: Check if a number is available or not.           
+release: Recycle or release a number.           
+**note**: we initiate a phone directory containing a total of maxNumber numbers, i.e, 0, 1, ... maxNumber - 1          
+initiate only once, if we get a number, it is not available until we release it           
+get a number: remove the number in the order we add it into the directory: FIFO (queue)        
+check available: check if a number is in the directory (> maxNumebr < 0 are invalid)        
+release the number: if the number in [0, maxNumber) and the directory does not contain it, add back       
+**trick**: check valid of input number before release and check, use **an variable max** to store maxNumber                     
+**method 1**: use a **queue** to realize the FIFO, release and get are O(1), check are O(n)        
+**method 2**: use a **queue + set** to improve the check to O(1)
+**method 3**: use a **LinkedHashSet** O(1) time       
+O(1) time to release, check and get(): iterate (get next, remove it from set and return it)                
+**method 4**: use bitSet(maxNumber) to initiate maxNumber clear bit (from 0 to maxNumber - 1)         
+use max to store the maxNumber in case of invalid number       
+use smallestFreeIndex to store the current smallest index of the free bit (default is 0)        
+get: store smallestFreeIndex to return, set the indexed bit and update smallestFreeIndex as nextClearBit(s)          
+**trick**: if smallestrFreeIndex == max (all bits are set, means all numbers are removed), return - 1         
+check: if the number is valid [0, maxNumber) and is clear (!bitset.get(number)) return true         
+release: if the number is not valid or is clear (already in the directory) return         
+else bitset.clear(number) and update smallestFreeIndex if smallestFreeIndex > number         
