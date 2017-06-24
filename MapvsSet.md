@@ -28,6 +28,7 @@ void flip(startIndex, endIndex) flip the bits from startIndex to endIndex
 boolean get(int index) return the current state (boolean) of the bit at the specified index        
 BitSet get(int startIndex, int endIndex) Returns a BitSet that consists of the bits from startIndex to endIndex. The invoking object is not changed.         
 boolean isEmpty( )Returns true if all bits in the invoking object are zero.         
+int length() Returns the size of the bit set (maxNumber + 1)       
 int nextClearBit(int startIndex) Returns the index of the next cleared bit, (that is, the next zero bit), starting from the index specified by startIndex.         
 int nextSetBit(int startIndex) Returns the index of the next set bit (that is, the next 1 bit), starting from the index specified by startIndex. If no bit is set, -1 is returned.      
 void set(int index) Sets the bit specified by index       
