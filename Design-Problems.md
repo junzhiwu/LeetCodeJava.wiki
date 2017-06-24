@@ -1,3 +1,5 @@
+function: find data structure to efficiently realize function or improve complexity       
+
 ### 170. Two Sum III - Data structure design          
 _request_: Design and implement a TwoSum class.             
 _function_: It should support the following operations: add and find.                   
