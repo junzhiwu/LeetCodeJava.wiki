@@ -271,22 +271,21 @@ method 4: recursive method O(n) time and O(n) space
     *  each call compare its head to returned node, and then passes returned node.next up the stack, if the value do not match, return false
     * how to return node and boolean value: wrapper class    
 
-### 61 rotate list
-input                        ListNode head, int k                  head of the linked list
-output                      ListNode   newHead               head of the linked list after rotating the list to the right by k places
-Assumption            k is non-negative.
-Corner Case           null input or one node or  k % len(list) = 0 return head, else rotate
-example:  Given 1->2->3->4->5->NULL and k = 2,
-return 4->5->1->2->3->NULL.
-思路：需要考虑k > len情况，所以需要先计算长度
-1. find the nth to the last node, then partition the list into two parts, make the second part the first section 
-* k = k mod len,
-* 找到链表倒数第k+1个节点作为新链表的tail node,
-* 把链表分成两部分，倒数第k个结点为新链表的head node, 重新组合两个链表
-2. first reverse all nodes, then reverse the first (k % len)th nodes, then reverse the remaining nodes, then combine them
-3. link the tail of the list with the head, make it a cycle. Then count to the rotate point and cut it.
-* get the length and the tail node
-* iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
+### 61 rotate list          
+_input_:  head node of a single linked list            
+_output_: rotate the list to the right by k places and return new head.                      
+**Corner Case**: null or one node or k % len(list) = 0 return head          
+**Assumption and Constraint**: k is non-negative.          
+_example_:  Given 1->2->3->4->5->NULL and k = 2, return 4->5->1->2->3->NULL.             
+**trick**: if k > len, k = k mod len, we need to know the length of the list                 
+**method 1**. find the kth to the last node, then partition the list into two parts, connect first to second           
+**method 2**. three reverse O(n) time                 
+i. reverse all nodes        
+ii. reverse the first (k % len)th nodes           
+iii. reverse the remaining nodes, then combine the two partitions          
+**method 3**. link the tail of the list with the head, make it a cycle. Iterate to the rotate point and cut it.
+get the length and the tail node
+iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
 
 
 ### 86. Partition List           
@@ -580,8 +579,6 @@ solutions:
 * Iterate the new list and assign the random pointer for each duplicated node.
 * Restore the original list and extract the duplicated nodes.
 
-
-### Remove, Reorder, Reverse     
 ### 138 Copy List with Random Pointer      
 input: head node of a single random LinkedList     
 output: new head of the deep copied LinkedList        
