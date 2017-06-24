@@ -318,6 +318,7 @@ i. index == 1 (index ^= 1)      ii. (index++ & 1) == 1
 **method 3**: not use index to check odd or even order, use one dummy node and 2 cursors         
 consider odd and even order nodes are 2 nodes apart for consecutive odd/even nodes                     
 ```java
+if (head = null or head.next = null or head.next.next = null) return head;
 oddCur = head, evenCur = evenHead = head.next,
 while (evenCur != null and evenCur.next != null)
    odd.next = odd.next.next, odd = odd.next, 
@@ -325,12 +326,6 @@ while (evenCur != null and evenCur.next != null)
 combine odd and even lists, oddCur.next = evenHead
 return head        
 ```
-2) 使用双指针， odd = head, even = head.next
-* first check the corner case return head (head = null, head.next = null, head.next.next = null)
-* odd = head, even = head.next, evenHead = even, while (even != null and even.next !=null)
-3) condition check: use count or boolean isOdd, each time update isOdd = false when after odd
-* use dummy node for odd and even list, in the end, set even.next = null, return odd.next
-              
 
 <a name="l4" />    
      
