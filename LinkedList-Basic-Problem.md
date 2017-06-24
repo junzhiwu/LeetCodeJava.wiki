@@ -11,9 +11,9 @@ iii. delete a node, we should get the previous node -> use dummy node: dummy.nex
 iv. 使用dummy node 把代码unify,解决Corner case        
 v. recursion: recursive call and termination: first head.next = … return head or head.next         
 
-- [get the property of list](#l1)          
-- [reverse and reorder problems](#l2)            
-- [get the specific node in the list](#l3)
+- [get the property of list](#l1)                      
+- [get the specific node in the list](#l2)   
+- [reverse and reorder problems](#l3)
 - [merge list](#l4)
 - [check cycle](#l5)
 - [check intersection](#l6)
@@ -32,8 +32,53 @@ while (cur != null) {
 recursion:
 return head == null: 0: 1 + getListLength(head.next);        
 ```
-<a name="l2" />    
- 
+<a name="l2" />     
+
+## Get the specific node of the linked list 
+### 19 Remove Nth Node From End of List            
+_input_: head of the linked list, integer k             
+_output_: head of the linked list after removing the kth node from end of input         
+_Assumption_: k is always valid (k > 0 and k < length, do this in one pass.            
+_Corner Case_: null input return null            
+**Problem to ask**:
+* 1. the valid definition for k: k > len or k <= 0 ?            
+* 2. size is known?            
+**method 1**. Primitive Idea: 2 pass                    
+1st pass: count length, 2nd pass reach (len - n - 1) th node and remove nth node            
+use dummy node in case of removing the head node          
+**improvement**: access nth node from the end in one pass            
+**follow up** 真正的局限在哪里-> 从左边开始一次数到 solution: use another pointer start from nth            
+**method 2**: the target node is k nodes apart from the end node. one pass                    
+use two pointers, one is k nodes apart from the slower point, then move them at the same speed            
+print the Nth Node From End of List            
+**method 3**: recursion,先到end 节点开始计数，数到n时打印
+
+### find the middle node (middle.next = head of 2nd half list) in a single linked list            
+_input_: ListNode head of a single linked list          
+_output_: middle node of the linked list                    
+_essence_: middle node is the last node of first half in even length list         
+_Corner Case_: return null for null or one node input        
+**method 1**: get length, then go to the half length position two passes          
+**method 2**: slow fast pointers                
+```                                                         
+       sf                                                         2           3           4
+       dummy   1   2    3     4            s     dummy  1         1           2           2
+                                           f     dummy  2 2(next is null)    null    4 (next is null)
+```    
+i. **slow = fast = dummy**, while (**fast != null && fast.next != null**) slow = slow.next, fast = fast.next.next          
+**slow = head, fast = head.next**, while (**fast != null && fast.next != null**) slow=slow.next, fast = fast.next.next          
+for list of even length after loop: slow -> **middle**, fast -> **last node, next is null**                    
+for list of odd length after loop: slow -> **middle**, fast -> null                    
+ii. **slow = fast = head**, while (**fast != null and fast.next != null**) slow = slow.next fast = fast.next.next          
+for list of even length after loop: slow -> **head of second half**, fast -> **null**                      
+for list of odd length after loop: slow -> **head of second half**, fast -> **last node, next is null**                             
+iii. **slow = fast = head**, while (**fast.next != null and fast.next.next != null**) slow = slow.next fast = fast.next.next            
+for list of even length after loop: slow -> **middle**, **fast.next.next -> null**            
+for list of odd length after loop: slow -> **middle**, fast -> **last node, next is null**                    
+
+
+<a name="l3" />    
+     
 ## reverse and reorder problems                         
 ### 206 reverse linked list 
 _input_:  head node of a single linked list
@@ -171,6 +216,16 @@ head = cur;
 ```                
 return head (if count < k, head not change, if count = k,update head as the newhead(cur)                 
 
+
+### Reverse Second Half of Linked List (Amazon)
+_input_: ListNode head of a single linked list
+_output_: newHead of the linked list after reversing the second half        
+Assumption            k is non-negative.
+Corner Case           null input or one node return head,
+example:  Given 2->1->3->4->5->6->7->8 变成 2->1->3->4->8->7->6->5 ；
+如果总是为奇数，中间的也要变 5->7->8->6->3->4->2 变成 5->7->8->2->4->3->6,
+solution：find and save the previous point of head of second half list, then reverse the second half, append the new head of reversed list to the origin middle point 
+
 143 reorder list
 input                   ListNode head           given an single linked list
 output                 ListNode                   the linked list after  reverse the nodes of a linked list k .
@@ -195,15 +250,6 @@ For k = 3, you should return: 3->2->1->4->5
 3: 上一个sublist的tail (原来的head）需要作为下一个sublists的preHead
 solution: 
 method 1. 2 pointers 分别指向两个sublist的头部(区间), dummy node
-
-### Reverse Second Half of Linked List (Amazon)
-input                        ListNode head,                   head of the linked list
-output                      ListNode   newHead           head of the linked list after reversing the second half
-Assumption            k is non-negative.
-Corner Case           null input or one node return head,
-example:  Given 2->1->3->4->5->6->7->8 变成 2->1->3->4->8->7->6->5 ；
-如果总是为奇数，中间的也要变 5->7->8->6->3->4->2 变成 5->7->8->2->4->3->6,
-solution：find and save the previous point of head of second half list, then reverse the second half, append the new head of reversed list to the origin middle point 
 
 先分开再合并 
 ### 61 rotate list
@@ -289,48 +335,7 @@ method 4: recursive method O(n) time and O(n) space
     *  how to be at center: reduce length by 2 each time, when length = 0/1 we are at the center
 *  recursive to itself: compare node i to node n- i (rewind the stack)
     *  each call compare its head to returned node, and then passes returned node.next up the stack, if the value do not match, return false
-    * how to return node and boolean value: wrapper class
-
-<a name="l3" />    
-     
-## Get the specific node of the linked list          
-### 19 Remove Nth Node From End of List            
-_input_: head of the linked list, integer k             
-_output_: head of the linked list after removing the kth node from end of input         
-_Assumption_: k is always valid (k > 0 and k < length, do this in one pass.            
-_Corner Case_: null input return null            
-**Problem to ask**:
-* 1. the valid definition for k: k > len or k <= 0 ?            
-* 2. size is known?            
-**method 1**. Primitive Idea: 2 pass                    
-1st pass: count length, 2nd pass reach (len - n - 1) th node and remove nth node            
-use dummy node in case of removing the head node          
-**improvement**: access nth node from the end in one pass            
-**follow up** 真正的局限在哪里-> 从左边开始一次数到 solution: use another pointer start from nth            
-**method 2**: the target node is k nodes apart from the end node. one pass                    
-use two pointers, one is k nodes apart from the slower point, then move them at the same speed            
-print the Nth Node From End of List            
-**method 3**: recursion,先到end 节点开始计数，数到n时打印
-
-3.2. 查找单链表的中间结点: getMiddleNode 
-input                   ListNode head, int n          head of the linked list, number 
-output                 ListNode   middle              middle of the linked list  
-Corner Case      null or one node input return null
-思路:
-* get length, then go to the half length position
-* two pointers
-    * slow = fast = dummy, while (fast != null && fast.next != null) slow=slow.next, fast = fast.next.next
-    * slow = head, fast = head.next, while (fast != null && fast.next != null) slow=slow.next, fast = fast.next.next
-        * even: slow -> middle, fast -> last node
-        * odd: slow -> middle, fast -> null
-    * slow = head, fast = head, while (fast != null and fast.next != null) slow = slow.next fast = fast.next.next
-        * slow  is head of second half
-        * even:  fast is null
-        * odd:   fast ->last node (next is null)
-    * slow = head, fast = head, while (fast.next != null and fast.next.next != null) slow = slow.next fast = fast.next.next
-        * slow.next is always head of second half
-        * even:  slow -> middle point (last node of first half), fast (fast.next.next = null)
-        * odd:   slow -> middle point, fast ->last node (next is null)          
+    * how to return node and boolean value: wrapper class                  
 
 <a name="l4" />    
      
