@@ -251,72 +251,6 @@ For k = 3, you should return: 3->2->1->4->5
 solution: 
 method 1. 2 pointers 分别指向两个sublist的头部(区间), dummy node
 
-先分开再合并 
-### 61 rotate list
-input                        ListNode head, int k                  head of the linked list
-output                      ListNode   newHead               head of the linked list after rotating the list to the right by k places
-Assumption            k is non-negative.
-Corner Case           null input or one node or  k % len(list) = 0 return head, else rotate
-example:  Given 1->2->3->4->5->NULL and k = 2,
-return 4->5->1->2->3->NULL.
-思路：需要考虑k > len情况，所以需要先计算长度
-1. find the nth to the last node, then partition the list into two parts, make the second part the first section 
-* k = k mod len,
-* 找到链表倒数第k+1个节点作为新链表的tail node,
-* 把链表分成两部分，倒数第k个结点为新链表的head node, 重新组合两个链表
-2. first reverse all nodes, then reverse the first (k % len)th nodes, then reverse the remaining nodes, then combine them
-3. link the tail of the list with the head, make it a cycle. Then count to the rotate point and cut it.
-* get the length and the tail node
-* iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
-
-
-### 86 Partition List
-input                   ListNode head           given an single linked list
-output                 ListNode                    partition it such that all nodes less than x come before nodes greater than or equal to x.
-Corner Case      null or one node single linked list return head
-Assumption and Constraint preserve the original relative order of the nodes in each of the two partitions.
-solution: one pass, 先分开再合并 分开分别copy到两个linear structure
-method 1. copy each value of the list into two lists, then append the smaller list to the larger list  O(n) time and O(n) space
-method 2 improvement: save space: in place, directly change the arrow direction  O(n) time and O(1) space
-使用dummy node 把代码unify,解决Corner case
-iterative method 从第一个节点开始，一个一个翻转 O(n) time and O(1) space
-* initialize two dummyNode, two cur pointer, head node as pointer
-* in the while loop
-    * check if val < x, append to smaller list else append to large list
-* append the large list to the smaller list, set the last node.next = null, return smallDummy.next
-
-328 odd even linked list
-input             ListNode head, int k     head of the linked list
-output          ListNode   newHead     head of the linked list after grouping all odd nodes together followed by the even nodes.
-Assumption           
-odd/even is the node number and not the value in the nodes.
-try to do it in place. The program should run in O(1) space complexity and O(nodes) time complexity.
-The relative order inside both the even and odd groups should remain as it was in the input.
-The first node is considered odd, the second node even and so on ...
-Corner Case           null input or one node or two node return head
-example: 
-Given 1->2->3->4->5->NULL,
-return 1->3->5->2->4->NULL
-solution: one pass, 先分开再合并 分开分别copy到两个linear structure
-method 1. copy each value of the list into two lists, then append the smaller list to the larger list  O(n) time and O(n) space
-method 2 improvement: save space: in place, directly change the arrow direction  O(n) time and O(1) space
-1) 使用dummy node 把代码unify,解决Corner case
-iterative method 从第一个节点开始，一个一个翻转 O(n) time and O(1) space
-* initialize two dummyNode, two cur pointer, head node as pointer
-* in the while loop
-    * check if count % 2 == 1, append to odd list else append to even list
-* append the even list to the odd list, set the last node.next = null, return oddlDummy.next
-method 3: use odd and even are both  2 nodes apart for consecutive odd/even nodes
-* keep oddCur = head, evenCur = evenHead = head.next, 
-* while (even not null and even.next not null)
-    * odd.next = odd.next.next, odd = odd.next, 
-    * even.next = even.next.next (or even.next = (updated)odd.next), even = even.next)
-* combine odd and even lists, oddCur.next = evenHead, return head
-2) 使用双指针， odd = head, even = head.next
-* first check the corner case return head (head = null, head.next = null, head.next.next = null)
-* odd = head, even = head.next, evenHead = even, while (even != null and even.next !=null)
-3) condition check: use count or boolean isOdd, each time update isOdd = false when after odd
-* use dummy node for odd and even list, in the end, set even.next = null, return odd.next
 234  Palindrome Linked List
 empty string?  case sensitive? white space is significant? other characters or just alphanumeric characters(letter or digit)?
 input: singly linked list, output: whether it is a palindrome
@@ -335,7 +269,68 @@ method 4: recursive method O(n) time and O(n) space
     *  how to be at center: reduce length by 2 each time, when length = 0/1 we are at the center
 *  recursive to itself: compare node i to node n- i (rewind the stack)
     *  each call compare its head to returned node, and then passes returned node.next up the stack, if the value do not match, return false
-    * how to return node and boolean value: wrapper class                  
+    * how to return node and boolean value: wrapper class    
+
+### 61 rotate list
+input                        ListNode head, int k                  head of the linked list
+output                      ListNode   newHead               head of the linked list after rotating the list to the right by k places
+Assumption            k is non-negative.
+Corner Case           null input or one node or  k % len(list) = 0 return head, else rotate
+example:  Given 1->2->3->4->5->NULL and k = 2,
+return 4->5->1->2->3->NULL.
+思路：需要考虑k > len情况，所以需要先计算长度
+1. find the nth to the last node, then partition the list into two parts, make the second part the first section 
+* k = k mod len,
+* 找到链表倒数第k+1个节点作为新链表的tail node,
+* 把链表分成两部分，倒数第k个结点为新链表的head node, 重新组合两个链表
+2. first reverse all nodes, then reverse the first (k % len)th nodes, then reverse the remaining nodes, then combine them
+3. link the tail of the list with the head, make it a cycle. Then count to the rotate point and cut it.
+* get the length and the tail node
+* iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
+
+
+### 86. Partition List           
+_input_:  head node of a single linked list            
+_output_: partition it such that all nodes < x come before nodes greater than or equal to x and return new head.                      
+**Corner Case**: null or one node single linked list return head          
+**Assumption and Constraint**: preserve the original relative order of the nodes in each of the two partitions.          
+**method 1**. one pass + new Nodes with copied value O(n) time and O(n) space           
+create nodes of values <x and >= x into two LinkedLists, then append the smaller list to the larger list          
+**method 2**:  improvement: save space: in place, directly change the node's next  O(n) time and O(1) space.          
+use 2 dummy nodes and 3 cursor nodes, remember to set null and connect these two partitions          
+
+### 328. odd even linked list         
+_input_:  head node of a single linked list          
+_output_: head of the linked list after grouping all odd nodes together followed by the even nodes.        
+**Assumption**:                  
+odd/even is the **node number** and **not the value** in the nodes.            
+try to do it in place. The program should run in O(1) space complexity and O(nodes) time complexity.          
+The **relative order** inside both the even and odd groups should **remain** as it was in the input.       
+The first node is considered **odd**, the second node even and so on ...          
+**Corner Case**: null input or one node or two node return head            
+**example**:          
+Given 1->2->3->4->5->NULL return 1->3->5->2->4->NULL           
+**method 1**. partition the nodes into two groups then append them  O(n) time and O(n) space                         
+copy values of the list into two lists, append the oddOrder list to the evenOrder list           
+**method 2** improve Method 1: in place, directly change the node as next node O(n) time and O(1) space                
+use 2 dummy nodes and 3 cursors, remember to set null for 2nd partition, use index/bit to check odd/even order         
+i. index == 1 (index ^= 1)      ii. (index++ & 1) == 1                    
+**method 3**: not use index to check odd or even order, use one dummy node and 2 cursors         
+consider odd and even order nodes are 2 nodes apart for consecutive odd/even nodes                     
+```java
+oddCur = head, evenCur = evenHead = head.next,
+while (evenCur != null and evenCur.next != null)
+   odd.next = odd.next.next, odd = odd.next, 
+   even.next = even.next.next //(or even.next = (updated)odd.next), even = even.next)
+combine odd and even lists, oddCur.next = evenHead
+return head        
+```
+2) 使用双指针， odd = head, even = head.next
+* first check the corner case return head (head = null, head.next = null, head.next.next = null)
+* odd = head, even = head.next, evenHead = even, while (even != null and even.next !=null)
+3) condition check: use count or boolean isOdd, each time update isOdd = false when after odd
+* use dummy node for odd and even list, in the end, set even.next = null, return odd.next
+              
 
 <a name="l4" />    
      
