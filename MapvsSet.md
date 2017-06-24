@@ -13,7 +13,7 @@
 
 ### TreeSet      
 
-### BitSet (.clone(), .equals(),        
+### [BitSet](https://www.tutorialspoint.com/java/java_bitset_class.htm)                      
 The BitSet class creates a special type of array that holds bit values. The BitSet array can increase in size as needed. This makes it similar to a vector of bits.          
 **Constructor**:           
 BitSet( ): This constructor creates a default object.         
