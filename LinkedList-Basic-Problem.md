@@ -298,6 +298,25 @@ _output_: partition it such that all nodes < x come before nodes greater than or
 create nodes of values <x and >= x into two LinkedLists, then append the smaller list to the larger list          
 **method 2**:  improvement: save space: in place, directly change the node's next  O(n) time and O(1) space.          
 use 2 dummy nodes and 3 cursor nodes, remember to set null and connect these two partitions          
+**method 3**: find the first node F.val >= x, after that node if meet a smaller node, insert before F       
+use dummy node and preNode to remain the previous part for inserting        
+```java
+preToFirstLarge = dummy, dummy.next = head; 
+iterate preToFirstLarge until preToFirstLarge.next.val >= x        
+preToSmall =  preToFirstLarge;
+while (preToSmall.next != null) {
+     if (preToSmall.next.val < x) {
+         ListNode small = preToSmall.next;
+         preToSmall.next = small.next; //for next search < x 
+         small.next = preToFirstLarge.next; //add before firstLarge node     
+         preToFirstLarge.next = small; //connect sublist before firstLargeNode to small   
+         preToFirstLarge = preToFirstLarge; //update preToFirstLarge
+      } else {
+         preToSmall = preToSmall.next;
+      }
+}
+return dummy.next
+```
 
 ### 328. odd even linked list         
 _input_:  head node of a single linked list          
