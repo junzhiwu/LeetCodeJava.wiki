@@ -22,7 +22,7 @@ BitSet(int size): This constructor allows you to specify its initial size, i.e.,
 int cardinality( ) Returns the number of set bits in the invoking object.
 void clear() : zeros all bits         
 void clear(index): zero the bit specified by index         
-void clear(startIndex, endIndex) zero the bits from startIndex to endIndex         
+void clear(startIndex, endIndex) zero the bits from startIndex to endIndex (not included)              
 void flip(int index) reverse the bit specified by index         
 void flip(startIndex, endIndex) flip the bits from startIndex to endIndex          
 boolean get(int index) return the current state (boolean) of the bit at the specified index        
