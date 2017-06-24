@@ -25,7 +25,7 @@ void **clear**(index): zero the bit specified by index
 void **clear**(startIndex, endIndex) zero the bits from startIndex to endIndex (not included)              
 void **flip**(int index) reverse the bit specified by index         
 void **flip**(startIndex, endIndex) flip the bits from startIndex to endIndex          
-boolean **get**(int index) return the current state (boolean) of the bit at the specified index        
+boolean **get**(int index) return the current state (boolean) of the bit at the specified index, if clear: false                 
 BitSet **get**(int startIndex, int endIndex) Returns a BitSet that consists of the bits from startIndex to endIndex. The invoking object is not changed.         
 boolean **isEmpty**( )Returns true if all bits in the invoking object are zero.         
 int **length**() Returns the size of the bit set (maxNumber + 1)       
