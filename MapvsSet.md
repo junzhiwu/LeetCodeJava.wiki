@@ -20,7 +20,7 @@ BitSet( ): This constructor creates a default object.
 BitSet(int size): This constructor allows you to specify its initial size, i.e., the number of bits that it can hold. All bits are initialized to zero.         
 **[method](http://www.geeksforgeeks.org/bitset-class-java-set-1/)**      
 int cardinality( ) Returns the number of set bits in the invoking object.
-void clear() : zeros all bits         
+void clear() : zeros all bits, there is no bit in the bitset                
 void clear(index): zero the bit specified by index         
 void clear(startIndex, endIndex) zero the bits from startIndex to endIndex (not included)              
 void flip(int index) reverse the bit specified by index         
