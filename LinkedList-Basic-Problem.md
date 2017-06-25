@@ -220,37 +220,31 @@ return head (if count < k, head not change, if count = k,update head as the newh
 ### Reverse Second Half of Linked List (Amazon)
 _input_: ListNode head of a single linked list
 _output_: newHead of the linked list after reversing the second half        
-Assumption            k is non-negative.
-Corner Case           null input or one node return head,
-example:  Given 2->1->3->4->5->6->7->8 变成 2->1->3->4->8->7->6->5 ；
+_Assumption_:  k is non-negative.
+_Corner Case _: null input or one node return head,
+**example**:  Given 2->1->3->4->5->6->7->8 变成 2->1->3->4->8->7->6->5 ；
 如果总是为奇数，中间的也要变 5->7->8->6->3->4->2 变成 5->7->8->2->4->3->6,
 solution：find and save the previous point of head of second half list, then reverse the second half, append the new head of reversed list to the origin middle point 
 
-143 reorder list
-input                   ListNode head           given an single linked list
-output                 ListNode                   the linked list after  reverse the nodes of a linked list k .
-Corner Case       If the number of nodes is not a multiple of k then left-out nodes in the end should remain as it is.
-Assumption and Constraint 
-You may not alter the values in the nodes, only nodes itself may be changed.
-Only constant memory is allowed. (in place O(1) 原地 前提：可以原地更改输入）
-Example: Given this linked list: 1->2->3->4->5
-For k = 2, you should return: 2->1->4->3->5
-For k = 3, you should return: 3->2->1->4->5
-思路：  每次找到sublist to reverse, reverse the sublist: 走到 下个sublist的头部
-子问题拆解： 
-1： 找到sublist,每隔k个数，有一个sublist,用counter
-2: 找到sublist以后 reverse sublist dummy = pre = preHead
-     reverse 需要save next, reverse current node, cur.next = pre,  pre = cur, cur = next
-     每次reverse需要 范围外两个node, preHead, nextHead
-     preHead 用于 reverse中的pre, 同时用于得到尾结点 tail = preHead.next (also original first node)
-     nextHead 用于 iteration的terminate 条件（类似null）while (cur !=  nextHead)
-                    也用于reverse结束后list的合并 tail.next = nextHead
-     返回 tail node，同时作为下个sublist的preHead
-     由于preHead.next（tail node) 需要用来合并list, 从tail.next这个node开始reverse
-3: 上一个sublist的tail (原来的head）需要作为下一个sublists的preHead
-solution: 
-method 1. 2 pointers 分别指向两个sublist的头部(区间), dummy node
-
+### 143. reorder list
+_input_: Given a singly linked list L: L0→L1→…→Ln-1→Ln,
+_output_: reorder it to L0→Ln→L1→Ln-1→L2→Ln-2→…
+_Assumption and Constraint_: You must do this in-place without altering the nodes' values.
+**method 1**: get the middle node, reverse the second half, merge the first and reversed second half          
+**method 2**: use deque, add all nodes into the deque, each time poll one node from one end until deque is empty        
+**trick**; cur = deque.pollLast(), use cur to append each node, after deque is empty, cur.next = null         
+```java
+cur = deque.pollLast();
+    while (!deque.isEmpty()) {
+        cur.next = deque.pollFirst();
+        cur = cur.next;
+        if (!deque.isEmpty()) {
+            cur.next = deque.pollLast();
+            cur = cur.next;
+        }
+    }
+cur.next = null;
+```
 234  Palindrome Linked List
 empty string?  case sensitive? white space is significant? other characters or just alphanumeric characters(letter or digit)?
 input: singly linked list, output: whether it is a palindrome
@@ -279,14 +273,12 @@ _output_: rotate the list to the right by k places and return new head.
 _example_:  Given 1->2->3->4->5->NULL and k = 2, return 4->5->1->2->3->NULL.             
 **trick**: if k > len, k = k mod len, we need to know the length of the list                 
 **method 1**. find the kth to the last node, then partition the list into two parts, connect first to second           
-**method 2**. three reverse O(n) time                 
-i. reverse all nodes        
-ii. reverse the first (k % len)th nodes           
+**method 2**. three reverse O(n) time.                 
+i. reverse all nodes; ii. reverse the first (k % len)th nodes           
 iii. reverse the remaining nodes, then combine the two partitions          
 **method 3**. link the tail of the list with the head, make it a cycle. Iterate to the rotate point and cut it.
 get the length and the tail node
 iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
-
 
 ### 86. Partition List           
 _input_:  head node of a single linked list            
