@@ -245,25 +245,26 @@ cur = deque.pollLast();
     }
 cur.next = null;
 ```
-234  Palindrome Linked List
-empty string?  case sensitive? white space is significant? other characters or just alphanumeric characters(letter or digit)?
-input: singly linked list, output: whether it is a palindrome
-constraint and assumption: do it in O(n) time and O(1) space
-corner case:null or one node -> true
-question: can we modify the data structure, O(1) space includes the stack space
-思路：
-1) definition: find the middle point, then use stack or recursion to reverse the first or half list and check if the number is the same O(n) time and O(n) space
-2) reverse the first/second half, then compare the two half sublists O(n) time and O(1) space
-my solution:
-method 01/2: use a stack to reverse the front/second half of the list and compare the second/first half O(n) time and O(n) space (find the head of the second half)
+### 234. Palindrome Linked List
+_input_: singly linked list head         
+_output_: whether it is a palindrome          
+_corner case_: null or one node -> true
+**question**: can we modify the data structure         
+1) find the middle point, then use stack or recursion to reverse the nodes in first or second half list and check if the number is the same O(n) time and O(n) space         
+2) use deque, each time pop the two end nodes and check if they have the same values          
+method 1: use a stack to reverse the front/second half of the list and compare the second/first half       
+O(n) time and O(n) space 
 method 1: reverse and clone the list and compare the clone one with the original one O(n) time and O(n) space (reverse with new nodes)
-method2/3:(modified list) reverse the first/second half then compare with the first/second half O(n) time and O(1) space  (find the node, reverse in place)
-method 4: recursive method O(n) time and O(n) space
-*   base case: the middle element
-    *  how to be at center: reduce length by 2 each time, when length = 0/1 we are at the center
-*  recursive to itself: compare node i to node n- i (rewind the stack)
-    *  each call compare its head to returned node, and then passes returned node.next up the stack, if the value do not match, return false
-    * how to return node and boolean value: wrapper class    
+method 2: half and reverse the first/second half then compare with the other half O(n) time and O(n) space              
+if we cannot change the input, we can reverse the changed half back       
+method 3: recursion O(n) time and O(n) space           
+base case: the middle element        
+how to be at center: reduce the length by 2 each time, when length = 0/1 we are at the center
+recursive call: compare ith  node with (n - i)th node        
+each call compare its head to returned node and then passes returned node.   next up the stack, if the value does not match, return false          
+how to return node and boolean value: wrapper class        
+**follow up** do it in O(n) time and O(1) space       
+find the middle node, half the list and reverse one half, then compare the two half sublists           
 
 ### 61 rotate list          
 _input_:  head node of a single linked list            
