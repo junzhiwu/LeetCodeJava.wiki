@@ -4,8 +4,9 @@ dfs/bfs
 top-down      
 bottom up       
 
-### LeetCode 100 Symmetric Tree 
-_input_: TreeNode root, _output_: boolean true or false       
+###100 Symmetric Tree 
+_input_: TreeNode root,        
+_output_: boolean true or false       
 _corner case:_ null input -> true       
 **method 1**: recursion O(n) time and O(n) space (considering skewed tree)        
 if both are null true, if only one is null false
@@ -30,8 +31,9 @@ while both stack are not null   pollFirst pstack and qstack,
      pstack.offerFirst(pn.left); qstack.offerFirst(qn.left) check size   
 return pstack.size() = qstack.size()
 ```  
-### LeetCode 101 Symmetric Tree 
-_input_: TreeNode root, _output_: boolean true or false       
+###101 Symmetric Tree 
+_input_: TreeNode root           
+_output_: boolean true or false       
 _corner case:_ null input -> true       
 **method 1**: recursion O(n) time and O(n) space (considering skewed tree)        
 main method: check root = null and isSymmetric(left, right)
@@ -50,7 +52,7 @@ why we need an extra space: we assume that we cannot visit two symmetric nodes i
 use help function with two position parameters: check whether the two nodes' value are the same        
 recursion stack space, not O(1) space
 
-### LeetCode 104 Maximum Depth of Binary Tree
+### 104. Maximum Depth of Binary Tree
 _input_: the root of a binary tree      
 _output_: the maximum depth of the tree, i.e., the number of nodes along the longest path from the root node down to the farthest leaf node.       
 method 1: iterative bfs (queue)      
@@ -59,7 +61,7 @@ method 2: recursion:
 * base case: the tree is empty: if (root == null) return 0      
 * recursive call: if the tree is not empty, return 1 + max(getDepth(root.left), getDepth(root.right))     
 
-### LeetCode 111 Minimum Depth of Binary Tree
+### 111. Minimum Depth of Binary Tree
 _input_: the root of a binary tree        
 _output_: the minimum depth, i.e., the number of nodes along the shortest path from the root node down to the nearest leaf node.
 method 1: iterative BFS (queue) O(n) time and O(n) space (worst)        
@@ -83,7 +85,7 @@ if one is empty, we must get the length of path from root to leaf, and get the l
      if (root.right = null) return 1+ minLeftDepth   //longer path
      return 1 + Math.min(minLeftDepth,minRightDepth)
 ```
-### LeetCode 110. Balanced Binary Tree     
+### 110. Balanced Binary Tree     
 _input_: TreeNode root, _output_: boolean true or false (diff of left/right subtree <= 1)       
 _corner case:_ null input -> true   
 **method 1**: top down check         
@@ -92,7 +94,7 @@ check if their difference <= 1 and left/right subtree is balanced
 **method 2**: bottom up check O(n) time O(n) space                   
 from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we just return -1 instead of height      
 
-### LeetCode 114. Flatten Binary Tree to Linked List           
+### 114. Flatten Binary Tree to Linked List           
 _input_: TreeNode root, _output_: flatten it to a linked list in-place       
 _corner case:_ null input -> return   
 **method 1**: recursion         
