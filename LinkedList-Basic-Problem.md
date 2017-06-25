@@ -248,16 +248,17 @@ cur.next = null;
 ### 234. Palindrome Linked List
 _input_: singly linked list head         
 _output_: whether it is a palindrome          
-_corner case_: null or one node -> true
+_corner case_: null or one node -> true          
 **question**: can we modify the data structure         
-1) find the middle point, then use stack or recursion to reverse the nodes in first or second half list and check if the number is the same O(n) time and O(n) space         
-2) use deque, each time pop the two end nodes and check if they have the same values          
-method 1: use a stack to reverse the front/second half of the list and compare the second/first half       
+**idea i:** find the middle point, then use stack or recursion to reverse the nodes in first or second half list and check if the number is the same O(n) time and O(n) space         
+**idea ii:** use deque, each time pop the two end nodes and check if they have the same values          
+**idea iii**: use a stack to reverse the front/second half of the list and compare the second/first half       
 O(n) time and O(n) space 
-method 1: reverse and clone the list and compare the clone one with the original one O(n) time and O(n) space (reverse with new nodes)
-method 2: half and reverse the first/second half then compare with the other half O(n) time and O(n) space              
+**method 1**: reverse the cloned list and compare each node with the original one O(n) time and O(n) space        
+use a deque        
+**method 2**: half and reverse the first/second half then compare with the other half O(n) time and O(n) space              
 if we cannot change the input, we can reverse the changed half back       
-method 3: recursion O(n) time and O(n) space           
+**method 3**: recursion O(n) time and O(n) space           
 base case: the middle element        
 how to be at center: reduce the length by 2 each time, when length = 0/1 we are at the center
 recursive call: compare ith  node with (n - i)th node        
