@@ -69,7 +69,7 @@ i. **slow = fast = dummy**, while (**fast != null && fast.next != null**) slow =
 **slow = head, fast = head.next**, while (**fast != null && fast.next != null**) slow=slow.next, fast = fast.next.next          
 for list of even length after loop: slow -> **middle**, fast -> **last node, next is null**                    
 for list of odd length after loop: slow -> **middle**, fast -> null                    
-ii. **slow = fast = head**, while (**fast != null and fast.next != null**) slow = slow.next fast = fast.next.next          
+ii. **slow = fast = head**, while (**fast != null and fast.next != null**) slow = slow.next fast = fast.next.next 234. Palindrome LinkedList to make all first half sublist nodes are stored into stack                 
 for list of even length after loop: slow -> **head of second half**, fast -> **null**                      
 for list of odd length after loop: slow -> **head of second half**, fast -> **last node, next is null**                             
 iii. **slow = fast = head**, while (**fast.next != null and fast.next.next != null**) slow = slow.next fast = fast.next.next            
@@ -257,7 +257,8 @@ O(n) time and O(n) space
 **method 1**: reverse the cloned list and compare each node with the original one O(n) time and O(n) space        
 use a deque        
 **method 2**: half and reverse the first/second half then compare with the other half O(n) time and O(n) space              
-if we cannot change the input, we can reverse the changed half back       
+if we cannot change the input, we can reverse the changed half back        
+**trick**: reverse the first half, we need to skip the middle node of odd length list: fast         
 **method 3**: recursion O(n) time and O(n) space           
 base case: the middle element        
 how to be at center: reduce the length by 2 each time, when length = 0/1 we are at the center
@@ -275,12 +276,12 @@ _output_: rotate the list to the right by k places and return new head.
 _example_:  Given 1->2->3->4->5->NULL and k = 2, return 4->5->1->2->3->NULL.             
 **trick**: if k > len, k = k mod len, we need to know the length of the list                 
 **method 1**. find the kth to the last node, then partition the list into two parts, connect first to second           
-**method 2**. three reverse O(n) time.                 
+**method 2**. link the tail to the head to make a cycle, find the len - k th node to cut         
+get the length and the tail node (len = 1, cur = head, while cur.next != null cur = cur.next)         
+iterate  (len - k % len) - 1 times, newHead = head.next, head.next = null (cut the loop) return newHead         
+**method 3**. three reverse O(n) time.                 
 i. reverse all nodes; ii. reverse the first (k % len)th nodes           
 iii. reverse the remaining nodes, then combine the two partitions          
-**method 3**. link the tail of the list with the head, make it a cycle. Iterate to the rotate point and cut it.
-get the length and the tail node
-iterate  (len - k % len) - 1 times, record result = head.next, set head.next = null (cut the loop) return result
 
 ### 86. Partition List           
 _input_:  head node of a single linked list            
