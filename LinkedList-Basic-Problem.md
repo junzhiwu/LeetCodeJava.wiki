@@ -18,7 +18,8 @@ v. recursion: recursive call and termination: first head.next = … return head 
 - [check cycle](#l5)
 - [check intersection](#l6)
 - [remove problem](#l7)
-- [copy list](#l8)
+- [copy list](#l8)      
+- [sort list](#l9)  
 <a name="l1" />    
      
 ## Get the property of the linked list                     
@@ -590,7 +591,20 @@ copy the random nodes:
 then extract the original list and the copied list (use dummy node)        
 * assumption: can change input, or after change then restore the input        
       
-     
+<a name="l9" />    
+
+## sort problems        
+### 148. Sort List
+_input_: a head node of a single linked list     
+_output_: the head of the sorted input     
+**method 1**: merge sort  O(nlogn) time and O(1) space   
+dummy node + half the input (find the middle node of the linked list) + merge two sorted list        
+**method 2**: quick sort + merge sort, O(nlogn)-O(n^2) time               
+select a pivot, divide the list into 3 lists (<=> pivot), then merge(merge(sort(small), sort(equal)), sort(large))   
+**method 3**: quick sort       
+each time find a pivot, divide the list into 2 lists, smaller (<= > pivot), then merge(sort(begin, equalbegin), sort(equalTail, end))         
+
+### 147. Insertion Sort List     
 
 
 
