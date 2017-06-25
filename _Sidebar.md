@@ -22,7 +22,6 @@
 **LinkedList Problems**
 * [List Background Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/List-BackGround-Knowledge)         
 * [LinkedList Basic Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem)       
-* [Sorting Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
 
 **Math Problems**         
 * [Math Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems)       
