@@ -4,7 +4,7 @@ dfs/bfs
 top-down      
 bottom up       
 
-###100 Symmetric Tree 
+### 100 Symmetric Tree 
 _input_: TreeNode root,        
 _output_: boolean true or false       
 _corner case:_ null input -> true       
@@ -31,7 +31,7 @@ while both stack are not null   pollFirst pstack and qstack,
      pstack.offerFirst(pn.left); qstack.offerFirst(qn.left) check size   
 return pstack.size() = qstack.size()
 ```  
-###101 Symmetric Tree 
+### 101 Symmetric Tree 
 _input_: TreeNode root           
 _output_: boolean true or false       
 _corner case:_ null input -> true       
