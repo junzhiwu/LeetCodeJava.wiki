@@ -4,17 +4,18 @@ dfs/bfs
 top-down      
 bottom up       
 
-### 100 Symmetric Tree 
-_input_: TreeNode root,        
-_output_: boolean true or false       
-_corner case:_ null input -> true       
+### 100 Same Tree 
+_input_: Given two binary trees                 
+_output_: check if they are equal or not.             
+Two binary trees are considered equal if they are structurally identical and the nodes have the same value.                   
 **method 1**: recursion O(n) time and O(n) space (considering skewed tree)        
 if both are null true, if only one is null false
 r1.val = r2.val and sameTree(r1.left, r2.left) and sameTree(r1.right, r2.right)         
 **method 2**: iteration using only one queue/stack       
 ```
 initially pstack.offerFirst(p), qstack.offerFirst(q)      
-while both stack are not null   pollFirst pstack and qstack,  (or pollLast pqueue, qqueue)       
+while both stack are not null   
+     pollFirst pstack and qstack,  (or pollLast pqueue, qqueue)       
      if both null continue       
      if both not null and value are equal       
         pstack.offerFirst(pn.right),(pn.left); qstack.offerFirst(qn.right),(qn.left)             
@@ -27,8 +28,10 @@ return true
 if p != null pstack.offerFirst(p), if q != null qstack.offerFirst(q) 
 while both stack are not null   pollFirst pstack and qstack,         
      pollFirst pstack and qstack check if values are not equal return false
-     pstack.offerFirst(pn.right); qstack.offerFirst(qn.right) check size              
-     pstack.offerFirst(pn.left); qstack.offerFirst(qn.left) check size   
+     if pn.right not null: pstack.offerFirst(pn.right); 
+     if qn.right not null: qstack.offerFirst(qn.right) check size              
+     if pn.left not null: pstack.offerFirst(pn.left); 
+     if qn.left not null: qstack.offerFirst(qn.left) check size   
 return pstack.size() = qstack.size()
 ```  
 ### 101 Symmetric Tree 
@@ -79,20 +82,22 @@ if one is empty, we must get the length of path from root to leaf, and get the l
      return Math.max(minLeftDepth, minRightDepth) + 1;
 * 2) return 1 + (Math.min(minLeftDepth, minRightDepth) > 0 ? 
                 Math.min(minLeftDepth, minRightDepth):  Math.max(minLeftDepth, minRightDepth);
-* 3) return(minLeftDepth== 0 ||minRightDepth== 0) ? minLeftDepth + minRightDepth + 1: //larger length + 0
+* 3) return(minLeftDepth== 0 || minRightDepth== 0) ? minLeftDepth + minRightDepth + 1: //larger length + 0
                                             Math.min(minLeftDepth, minRightDepth) + 1;
 * 4) if (root.left = null) return 1 + minRightDepth  //longer path
      if (root.right = null) return 1+ minLeftDepth   //longer path
      return 1 + Math.min(minLeftDepth,minRightDepth)
 ```
 ### 110. Balanced Binary Tree     
-_input_: TreeNode root, _output_: boolean true or false (diff of left/right subtree <= 1)       
+_input_: TreeNode root        
+_output_: boolean true or false (diff of left/right subtree <= 1)       
 _corner case:_ null input -> true   
 **method 1**: top down check         
 recursively get the height of left/right subtree       
 check if their difference <= 1 and left/right subtree is balanced        
 **method 2**: bottom up check O(n) time O(n) space                   
 from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we just return -1 instead of height      
+//or use a warpper class to get boolean (isBalanced) and height        
 
 ### 114. Flatten Binary Tree to Linked List           
 _input_: TreeNode root, _output_: flatten it to a linked list in-place       
