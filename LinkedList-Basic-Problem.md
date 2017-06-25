@@ -343,9 +343,9 @@ return head
 <a name="l4" />    
      
 ## merge list          
-### 21 merge two sorted list  已知两个单链表pHead1 和pHead2 各自有序，把它们合并成一个链表依然有序:
+### 21. merge two sorted list         
 _input_: head node of two sorted singly linked list          
-_output_: newHeader of the merged linked list  
+_output_: newHeader of the merged sorted linked list        
 **Corner Case** one is null return the other list           
 **trick**: use dummy node and cursor node, check null                
 **method 1**:. create new node of smaller one,  O(n) time and O(n) space
