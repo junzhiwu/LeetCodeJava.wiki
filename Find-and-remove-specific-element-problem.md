@@ -75,9 +75,16 @@ _input_: two sorted arrays nums1 and nums2 of size m and n respectively.
 _output_: the median of the two sorted arrays      
 _corner case_: the array is null (return 0) or the length <= 2 (return the length)  
 _constrains_:  the overall run time complexity should be O(log (m+n))        
-**method 1**: merge the two sorted array and get the median number O(n+m) time and O(n + m) space      
-**method 2**: binary search O(n+m) time and O(n + m) space      
-_essence_: ignore half part of A and B each step recursively by comparing the median of remaining A and B       
+**method 1**: merge the two sorted array and get the median O(n+m) time and O(n + m) space         
+**method 2**: find the size/2 + 1 (odd) or average of (size /2)th and (size /2 + 1)th number in two arrays       
+**median in an array**: odd: middle number, even: average number of the two middle numbers        
+**find Kth number in two sorted arrays using binary search**:          
+if len1 < len2, swap array1 with array2,           
+if shorter array (array2) is empty, find kth element in the longer array (array1)         
+if k = 1, return the smaller one of array1[0] and array2[0]                                  
+         
+**method 4**: binary search O(n+m) time and O(n + m) space         
+_trick_: ignore half part of A and B each step recursively by comparing the median of remaining A and B         
 if (aMid < bMid) Keep [aRight + bLeft]       
 else Keep [bRight + aLeft]     
 
