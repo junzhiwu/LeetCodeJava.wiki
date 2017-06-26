@@ -527,8 +527,8 @@
 | [23](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Merge k Sorted Lists` | Medium |
 | `22` | `Generate Parentheses` | Hard |
 | [21](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Merge Two Sorted Lists` | Easy |
-| [20](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem) | `Valid Parentheses` | Easy |
-| [19](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem/_edit) | `Remove Nth Node From End of List` | Easy |     
+| [20](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s1) | `Valid Parentheses` | Easy |
+| [19](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l2) | `Remove Nth Node From End of List` | Easy |     
 | [18](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `4Sum` | Medium |
 | [17](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b3) | `Letter Combinations of a Phone Number` | Medium |
 | [16](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum Closest` | Medium |
