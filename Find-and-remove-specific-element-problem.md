@@ -1,6 +1,10 @@
 ## problems to ask before solving it
 Is the array sorted? 
+- [Find Problem](#f1)     
+- [Remove problems](#f2)        
 
+<a name="a1" />    
+     
 ## Find Problem ideas:      
 1. reorder the array, then count and write, swap, use two pointers at two ends to "shrink" the array     
 2. use hashTable<char, count> or int[]count to record the count (mapping of char value to index)       
@@ -125,6 +129,8 @@ if the array length <= num/3 no need to check (cannot be the majority)
 if count of pivot > num/3, add to result     
 the problem size is then reduced and we just need to process samely on left and right partitions       
 
+<a name="b2" />    
+     
 ## Remove Problem ideas:
 count/record and overwrite       
 swap from left to right or right to left      
