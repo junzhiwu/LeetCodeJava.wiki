@@ -518,13 +518,13 @@
 | [32](https://github1com/junzhiwu/LeetCodeJava/wiki/Math-Problems) | `Longest Valid Parentheses` | Hard |
 | [31](https://github1com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems) | ` | Next Permutation` | Medium |
 | `30` | `Substring with Concatenation of All Words` | Hard |
-| [29](https://github1com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem) | `Divide Two Integers` | Medium |     
-| [28](https://github1com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | `Implement strStr()` | Easy |
-| [27](https://github1com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem) | `Remove Element` | Easy |
-| [26](https://github1com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem) | `Remove Duplicates from Sorted Array` | Easy |
-| [25](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Reverse Nodes in k-Group` | Medium |
-| [24](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Swap Nodes in Pairs` | Hard |
-| [23](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Merge k Sorted Lists` | Medium |
+| [29](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem) | `Divide Two Integers` | Medium |     
+| [28](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | `Implement strStr()` | Easy |
+| [27](https://github.com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem#f2) | `Remove Element` | Easy |
+| [26](https://github.com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem#f2) | `Remove Duplicates from Sorted Array` | Easy |
+| [25](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l3) | `Reverse Nodes in k-Group` | Medium |
+| [24](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l3) | `Swap Nodes in Pairs` | Hard |
+| [23](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Merge k Sorted Lists` | Medium |
 | `22` | `Generate Parentheses` | Hard |
 | [21](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Merge Two Sorted Lists` | Easy |
 | [20](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s1) | `Valid Parentheses` | Easy |
