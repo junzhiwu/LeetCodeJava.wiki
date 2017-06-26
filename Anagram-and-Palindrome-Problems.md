@@ -43,7 +43,7 @@ binary search the length of the substring and use a sliding window to check pali
 **not working**: if the substring of the current length is not a palindrome, we do not know len+/-1 is, no 1/2 choice          
 **method 3**: dynamic programming O(n^2) time and O(n^2) space        
 ```
-dp[i, j] = 1                                   if i == j
+dp[i, j] = true                                   if i == j
          = s[i] == s[j]                        if j = i + 1
          = s[i] == s[j] && dp[i + 1][j - 1]    if j > i + 1 
 ```
