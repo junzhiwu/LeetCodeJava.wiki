@@ -87,11 +87,9 @@ for (int i = 0; i < nums.length; i++)
 //         swap(nums, i, nums[i] - 1);
 //         i--;
 for (int i = 0; i < nums.length; i++) 
-   if (nums[i] != i + 1) result.add(i + 1);
+    if (nums[i] != i + 1) result.add(i + 1);
 ```
   
-
-        
 ### 287. Find the Duplicate Number      
 _input_: an integer array where each integer is between 1 and n (inclusive)  
 _output_: at least one duplicate number must exist  
