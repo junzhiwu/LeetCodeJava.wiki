@@ -10,9 +10,9 @@ convert integer to number in base b2 using a sequence of modulus and division op
 > * consideration for problems of String to number conversion              
 i. space       
 ii. digit, letter or other symbols       
-iii. sign (only appear once in the front of digit)        
-iv. the value is out of the scope of integer, return Integer.MAX_VALUE or Integer.MIN_VALUE         
-v. if the input is not valid or the input is empty, return 0  
+iii. sign (only appear once in the front of digit)         
+iv. the value is out of the scope of integer, return Integer.MAX_VALUE or Integer.MIN_VALUE                      
+v. if the input is not valid or the input is empty, return 0          
 
 ### 8. String to Integer       
 _input_: Implement atoi to convert a string to an integer.        
@@ -21,14 +21,15 @@ _assumption and constraints_:
 i. first discards as many whitespace characters as necessary until the first non-whitespace character is found.        
 ii.starting from this character takes an optional initial plus or minus sign followed by as many numerical digits as possible and interprets them as a numerical value.         
 iii. The string can contain additional characters after those that form the integral number, which is ignored and have no effect on the behavior of this function.         
-iv. If the first sequence of non-whitespace characters in str is not a valid integral number, or if no such sequence exists because either str is empty or it contains only whitespace characters, no conversion is performed.
+iv. If the first sequence of non-whitespace characters in str is not a valid integral number, or if no such sequence exists because either str is empty or it contains only whitespace characters, no conversion is performed.            
 v. If no valid conversion could be performed, a zero value is returned. If the correct value is out of the range of representable values, INT_MAX (2147483647) or INT_MIN (-2147483648) is returned.     
    
 **method 1**:        
 i. first trim the head and tail whitespaces       
 ii. store the first sign bit and convert it to 1 or -1 
-check if the current bit is digit? get the numeric value: return 0                                   
-or while (isdigit(consecutive characters)) for the following characters:
+check if the current bit is digit                       
+while (i < len && str[i] >= '0' && str[i] <= '9' or while (i < len && Character.isdigit(str[i]))           
+get the numeric value: Characters.getNumericValue(digit) or digit - '0'          
 iii. leading zeros(default result = 0)      
 iv. if the number > maxdivide10 or (number = maxdivide10 and current digit = 8) return min/max       
 return sigh * number                    
