@@ -516,7 +516,7 @@
 | [34*](s) | `Search for a Range` | Medium |
 | [33*](s) | `Search in Rotated Sorted Array` | Hard |
 | [32](https://github1com/junzhiwu/LeetCodeJava/wiki/Math-Problems) | `Longest Valid Parentheses` | Hard |
-| [31](https://github1com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems) | ` | Next Permutation` | Medium |
+| [31](https://github1com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)| Next Permutation` | Medium |
 | `30` | `Substring with Concatenation of All Words` | Hard |
 | [29](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem) | `Divide Two Integers` | Medium |     
 | [28](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | `Implement strStr()` | Easy |
