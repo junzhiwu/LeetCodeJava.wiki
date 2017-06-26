@@ -1,9 +1,10 @@
 ## problems to ask before solving it
-Is the array sorted? 
+Is the array sorted?        
+
 - [Find Problem](#f1)     
 - [Remove problems](#f2)        
 
-<a name="a1" />    
+<a name="f1" />    
      
 ## Find Problem ideas:      
 1. reorder the array, then count and write, swap, use two pointers at two ends to "shrink" the array     
@@ -129,7 +130,65 @@ if the array length <= num/3 no need to check (cannot be the majority)
 if count of pivot > num/3, add to result     
 the problem size is then reduced and we just need to process samely on left and right partitions       
 
-<a name="b2" />    
+### P219. Contains Duplicate II
+_input_: int array and k      
+_output_: boolean whether two number apart <= k and are equal     
+_assumption and constraints_: the difference between i and j is at most k (no need and cannot sort)     
+_corner case_:      
+1)the array is null (false); 2)len <= k: same as contains duplicate; 3)len > k: check each k-group in the array     
+**method 1**: brute force: compare every number of the array and the numbers k numbers away  O(kn) time and O(1) space    
+**method 2**: use hashMap <number, index> O(n) time and O(n) space
+check if the number has appeared before and if the index is k numbers away    
+**method 3**: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
+if the index > k, remove the latest one nums[i - k - 1] then add new to check whether it is duplicate      
+
+### P349. Intersection of Two Arrays
+_input_: two int arrays      
+_output_: the intersection (array) of these two arrays     
+_questions_: are the arrays sorted? do we know the length or which is smaller     
+_assumption and constraints_:1 Each element in the result must be unique. 2 The result can be in any order.  
+_corner case_: one array is null, return an empty array            
+**method 1**: sort two arrays, then use two pointers and hasheSets O(nlogn) time and O(n) space      
+**method 2**: sort one array, then binary search the unique value of another array in the sorted array O(nlogn) time and O(1) space       
+**method 3**: use two hashSets O(n) time and O(n) space      
+one is to get the unique number in one array, the other is to get the unique intersection          
+**method 4**: use one hashSet O(n) time and O(n) space      
+_Trick_: attention the duplicate in the longer array: met a number in the set, add to result then remove in set        
+ 
+### 350 Intersection of Two Array II
+_input_:  two arrays         
+_output_: the intersection of these two array        
+_corner case:_  null input or len <= 1 —> return[]       
+_assumption and constraint_:        
+Each element in the result should appear as many times as it shows in both arrays.     
+The result can be in any order.       
+**method 1**: Merge Sort idea: sort two arrays, then use two pointers and list         
+O(nlogn) time and O(1) space        
+**method 2**: use one hash map count the number of each number and one list to store the intersection       
+O(n) time and O(n) space      
+> follow up         
+1 What if the given array is already sorted? How would you optimize your algorithm? first one             
+2 What if nums1's size is small compared to nums2's size? Which algorithm is better? second one       
+3 What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements  
+into the memory at once?          
+i If only nums2 cannot fit in memory, put all elements of nums1 into a HashMap, read chunks of array that fit into the memory, and record the intersections.   
+ii If both nums1 and nums2 are so huge that neither fit into the memory, sort them individually (external sort),
+ read (let's say) 2G of each into memory using the 2 pointer technique, then read 2G more from the array that has been exhausted. Repeat this until no more data to read from disk.external sorting: http://faculty.simpson.edu/lydia.sinapova/www/cmsc250/LN250_Weiss/L17-ExternalSortEX2.htm         
+iii using Map-Reduce paradigm.          
+
+### 252. Meeting Rooms       
+_input_:  an array of array [si, ei] start and end time of meetings                  
+_output_: wether a person can attend all meetings              
+_corner case:_ null input or len <= 1 —> return true               
+_assumption and constraint_: si <= ei         
+_essence_: check whether any of two arrays are intersected          
+**method 1**: check if all two array that ej > si or sj < ei, if not return false O(n^2) time and O(1) space                
+**method 2**: sort the intervals array using start time, check each two consecutive intervals has intersection     
+later interval.start < previous.end: O(nlogn)time and O(1) space       
+**method 3**: sort the start and end time respectively, than iterate two array at the same time       
+startTime[i] < endTime[i - 1] return false: O(nlogn) time and O(n) space          
+ 
+<a name="f2" />    
      
 ## Remove Problem ideas:
 count/record and overwrite       
@@ -209,61 +268,3 @@ iterate the char array, once found a vowel, swap with the next non-vowel char an
 use indices at two end to shrink the range of string, when met two vowels, exchange them    
 
 
-### P219. Contains Duplicate II
-_input_: int array and k      
-_output_: boolean whether two number apart <= k and are equal     
-_assumption and constraints_: the difference between i and j is at most k (no need and cannot sort)     
-_corner case_:      
-1)the array is null (false); 2)len <= k: same as contains duplicate; 3)len > k: check each k-group in the array     
-**method 1**: brute force: compare every number of the array and the numbers k numbers away  O(kn) time and O(1) space    
-**method 2**: use hashMap <number, index> O(n) time and O(n) space
-check if the number has appeared before and if the index is k numbers away    
-**method 3**: use hashSet to maintain a sliding window of size k O(n) time and O(n) space
-if the index > k, remove the latest one nums[i - k - 1] then add new to check whether it is duplicate      
-
-### P349. Intersection of Two Arrays
-_input_: two int arrays      
-_output_: the intersection (array) of these two arrays     
-_questions_: are the arrays sorted? do we know the length or which is smaller     
-_assumption and constraints_:1 Each element in the result must be unique. 2 The result can be in any order.  
-_corner case_: one array is null, return an empty array            
-**method 1**: sort two arrays, then use two pointers and hasheSets O(nlogn) time and O(n) space      
-**method 2**: sort one array, then binary search the unique value of another array in the sorted array O(nlogn) time and O(1) space       
-**method 3**: use two hashSets O(n) time and O(n) space      
-one is to get the unique number in one array, the other is to get the unique intersection          
-**method 4**: use one hashSet O(n) time and O(n) space      
-_Trick_: attention the duplicate in the longer array: met a number in the set, add to result then remove in set        
- 
-### 350 Intersection of Two Array II
-_input_:  two arrays         
-_output_: the intersection of these two array        
-_corner case:_  null input or len <= 1 —> return[]       
-_assumption and constraint_:        
-Each element in the result should appear as many times as it shows in both arrays.     
-The result can be in any order.       
-**method 1**: Merge Sort idea: sort two arrays, then use two pointers and list         
-O(nlogn) time and O(1) space        
-**method 2**: use one hash map count the number of each number and one list to store the intersection       
-O(n) time and O(n) space      
-> follow up         
-1 What if the given array is already sorted? How would you optimize your algorithm? first one             
-2 What if nums1's size is small compared to nums2's size? Which algorithm is better? second one       
-3 What if elements of nums2 are stored on disk, and the memory is limited such that you cannot load all elements  
-into the memory at once?          
-i If only nums2 cannot fit in memory, put all elements of nums1 into a HashMap, read chunks of array that fit into the memory, and record the intersections.   
-ii If both nums1 and nums2 are so huge that neither fit into the memory, sort them individually (external sort),
- read (let's say) 2G of each into memory using the 2 pointer technique, then read 2G more from the array that has been exhausted. Repeat this until no more data to read from disk.external sorting: http://faculty.simpson.edu/lydia.sinapova/www/cmsc250/LN250_Weiss/L17-ExternalSortEX2.htm         
-iii using Map-Reduce paradigm.          
-
-### 252. Meeting Rooms       
-_input_:  an array of array [si, ei] start and end time of meetings                  
-_output_: wether a person can attend all meetings              
-_corner case:_ null input or len <= 1 —> return true               
-_assumption and constraint_: si <= ei         
-_essence_: check whether any of two arrays are intersected          
-**method 1**: check if all two array that ej > si or sj < ei, if not return false O(n^2) time and O(1) space                
-**method 2**: sort the intervals array using start time, check each two consecutive intervals has intersection     
-later interval.start < previous.end: O(nlogn)time and O(1) space       
-**method 3**: sort the start and end time respectively, than iterate two array at the same time       
-startTime[i] < endTime[i - 1] return false: O(nlogn) time and O(n) space          
- 
