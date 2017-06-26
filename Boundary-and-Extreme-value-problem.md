@@ -85,6 +85,16 @@ prefix1 = findCommonPrefix(input, begin, mid), prfix2 = findCommonPrefix(input, 
 find the max consecutive common letters of prefix1 and prefix2 as len           
 return prefix1.substring(0, len)          
 
+### 243. Shortest Word Distance          
+_input_:  a list of words and two words word1 and word2       
+_output_: return the shortest distance between these two words in the list.               
+_assumption_: You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.            
+**method 1**: stores the positions in two arrayList, use two nested for loops to find min distance       
+O(n ^ 2) time and O(n) space        
+**method 2**: each time update the index if fond a new matched element, then update the minDifference        
+each time we can only update one index, so we just iterate the array, update the matched element         
+if the difference is smaller, we update the minDifference         
+
 ### P209. Minimum Size Subarray Sum    
 _input_:  an array of n positive integers and a positive integer target
 _output_: the minimal length of a contiguous subarray of which the sum ≥ s   
