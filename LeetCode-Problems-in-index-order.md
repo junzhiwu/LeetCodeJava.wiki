@@ -540,7 +540,7 @@
 | `10` | `Regular Expression Matching` | Hard |
 | [9](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)| `Palindrome Number` | Easy |     
 | [8](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `String to Integer` | Easy |
-| [7](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Reverse Integer` | Easy |
+| [7](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems#b2) | `Reverse Integer` | Easy |
 | [6](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems#b2) | `ZigZag Conversion` | Easy |
 | [5](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)| `Longest Palindromic Substring` | Medium |
 | `4` | `Median of Two Sorted Arrays` | Hard |
