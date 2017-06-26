@@ -530,7 +530,7 @@
 | [20](https://github1com/junzhiwu/LeetCodeJava/wiki/Stack-Problem) | `Valid Parentheses` | Easy |
 | [19](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem/_edit) | `Remove Nth Node From End of List` | Easy |     
 | [18](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `4Sum` | Medium |
-| [17](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems) | `Letter Combinations of a Phone Number` | Medium |
+| [17](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b3) | `Letter Combinations of a Phone Number` | Medium |
 | [16](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum Closest` | Medium |
 | [15](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `3Sum` | Medium |
 | [14](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Longest Common Prefix` | Easy |
