@@ -107,7 +107,7 @@
 | 451 | Sort Characters By Frequency | Medium |
 | 450 | Delete Node in a BST | Medium |
 | 449 | Serialize and Deserialize BST | Medium |
-| 448 | Find All Numbers Disappeared in an Array |Easy |
+| [448](https://github.com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem#f2) | Find All Numbers Disappeared in an Array |Easy |
 | 447 | Number of Boomerangs  | Easy | 
 | 446 | Arithmetic Slices II - Subsequence | Hard | |
 | 445 | Add Two Numbers II   | 45.40% | Medium |
@@ -515,8 +515,8 @@
 | [35*](s) | `Search Insert Position` | Medium |
 | [34*](s) | `Search for a Range` | Medium |
 | [33*](s) | `Search in Rotated Sorted Array` | Hard |
-| [32](https://github1com/junzhiwu/LeetCodeJava/wiki/Math-Problems) | `Longest Valid Parentheses` | Hard |
-| [31](https://github1com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)| Next Permutation` | Medium |
+| [32](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s1) | `Longest Valid Parentheses` | Hard |
+| [31](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems)| `Next Permutation` | Medium |
 | `30` | `Substring with Concatenation of All Words` | Hard |
 | [29](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem) | `Divide Two Integers` | Medium |     
 | [28](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | `Implement strStr()` | Easy |
