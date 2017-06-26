@@ -53,7 +53,7 @@ else (num < max2) updae max3
 return max3 = null? max : max3         
 **trick**: check is null use ==, not equals  
    
-### P11. Container With Most Water    
+### 11. Container With Most Water    
 _input_:  non-negative integer array, each is a point (i, ai) with vertical lines intersect with x-axis  
 _output_: the max volume of container constrained by two end pointer and x-axis.     
 _essence_: bucket principle, the volume depends on the shortest line            
