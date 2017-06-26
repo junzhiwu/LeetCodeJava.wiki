@@ -349,8 +349,8 @@ _input_: head node of two sorted singly linked list
 _output_: newHeader of the merged sorted linked list        
 **Corner Case** one is null return the other list           
 **trick**: use dummy node and cursor node, check null                
-**method 1**:. create new node of smaller one,  O(n) time and O(n) space
-**method 2**: modify input:  O(n) time and O(1) space   
+**method 1**:. create new node of smaller one,  O(n) time and O(n) space           
+**method 2**: modify input:  O(n) time and O(1) space         
 ```
 while two lists are both not empty 
     cur.next = smaller list
