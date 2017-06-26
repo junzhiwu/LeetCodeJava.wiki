@@ -21,7 +21,7 @@ _output_: the missing number
 **method 2**: O(n) time and O(1) space: sum of [0, n] - every number in array        
 **method 3**: if the array is sorted, use binary search O(log n) time and O(1) space             
 
-### P41. First Missing Positive   
+### 41. First Missing Positive   
 _input_: an unsorted integer array (may contain non positive number) 
 _output_: the first missing positive integer
 _assumption and constraints_: 
@@ -60,6 +60,34 @@ note the index is 0 based, we need to +/- 1 to get the value/index (before mod o
 swap arr[i] with arr[arr[i]-1] until arr[arr[i]-1] = arr[i]    
 if arr[i] = i + 1,  arr[arr[i]-1] = arr[i + 1 - 1] = arr[i] 
 
+### 448. Find All Numbers Disappeared in an Array          
+_input_: an array of integers where 1 ≤ a[i] ≤ len, some elements appear twice and others appear once.          
+_output_: Find all the elements of [1, n] inclusive that do not appear in this array.          
+_assumption_: do it without extra space and in O(n) runtime.                    
+assume the returned list does not count as extra space.
+**method 1**: sort the array, then iterate to find non-matching  O(nlogn) time and O(1) space         
+if nums[i] = num, i++, num++, else if nums[i] < num, i++ (duplicate)            
+else nums[i] > num: result.add (num++), miss the current number            
+if too many duplicates, after iteration: num < length, result.add(num++)            
+**method 2**: use count array or hashSet O(n) time and O(n) space        
+use a count array or a hashSet to record the appered number, then in the 2nd pass add disappered ones          
+if the count[i] = 0 or set does not contains(i + 1), add i + 1 into the result           
+**method 3**: change the array to set visited or rearrange the array where nums[i] is i+1 for appeared number       
+use the condition that nums[i] <= nums.length, change the number on [visited number - 1] th position           
+i. set negative: index = abs(nums[i]) - 1, if (nums[index] > 0) nums[index] = -nums[index]            
+the disappeared number points to a positive number                             
+ii. add length: set nums[(nums[i] - 1) % len]] += len, the disappeared number points to a number <= len         
+iii. arrange the array that nums[i] stores i + 1, add position + 1, where number is not position + 1                 
+```java
+for (int i = 0; i < nums.length; i++) 
+    while (nums[i] != i + 1 && nums[i] != nums[nums[i] - 1]) 
+        swap(nums, i, nums[i] - 1)
+for (int i = 0; i < nums.length; i++) 
+   if (nums[i] != i + 1) result.add(i + 1);
+```
+  
+
+        
 ### 287. Find the Duplicate Number      
 _input_: an integer array where each integer is between 1 and n (inclusive)  
 _output_: at least one duplicate number must exist  
@@ -135,7 +163,7 @@ _input_: int array and k
 _output_: boolean whether two number apart <= k and are equal     
 _assumption and constraints_: the difference between i and j is at most k (no need and cannot sort)     
 _corner case_:      
-1)the array is null (false); 2)len <= k: same as contains duplicate; 3)len > k: check each k-group in the array     
+1)the array is null (false); 2) len <= k: same as contains duplicate; 3) len > k: check each k-group in the array     
 **method 1**: brute force: compare every number of the array and the numbers k numbers away  O(kn) time and O(1) space    
 **method 2**: use hashMap <number, index> O(n) time and O(n) space
 check if the number has appeared before and if the index is k numbers away    
@@ -208,8 +236,8 @@ _subproblems:_ find element, remove the element: overwrite or swap it with non-t
 ### 283 move zeroes
 input: int array, move the zeros to the end (no output)            
 constraint:          
-in-place without making a copy          
-minimize the total number of operation           
+in-place without making a copy.          
+minimize the total number of operation.           
 maintaining the relative order of the non-zero elements.         
 **method 0**. create another array, write the non-zero number of the original array into the new array           
 O(n) time and O(n) space        
