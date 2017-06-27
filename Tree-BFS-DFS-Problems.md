@@ -226,12 +226,30 @@ __method 4__: use LinkedList as type of result list
 ```java
 addLevelDfs1(TreeNode root, LinkedList<List<Integer>> result, int level) {
    if (root == null) return;
-	 if (level == result.size()) result.addFirst(new LinkedList<Integer>());
-	 result.get(result.size() - 1 - level).add(root.val);
-	 addLevelDfs (root.left, result, level+1);
-	 addLevelDfs (root.right, result, level+1);
-    }
-```                      
+   if (level == result.size()) result.addFirst(new LinkedList<Integer>());
+   result.get(result.size() - 1 - level).add(root.val);
+   addLevelDfs (root.left, result, level+1);
+   addLevelDfs (root.right, result, level+1);
+}
+```          
+### LeetCode 103. Binary Tree Zigzag Level Order Traversal             
+**essence**: level traversal + reverse elements for odd elements         
+**reverse method**:      
+i. use level = 0, each time level ^= 1, check if level == 1              
+ii. use boolean flag: leftToRight = true, each time leftToRight = !leftToRight           
+**reverse when adding to result list**                       
+**method 1**: BFS + queue + size as separator                               
+if (level == 1) linkedlist.addFirst(node.val) else linkedlist.add(node.val); level ^= 1 to switch to even level                 
+**method 2**: dfs(root, result, level) or dfs(root, result, level, leftToRight)      
+if root = null return; if level = result.size(), result.add(new LinkedList<Integer>())               
+if (level = 1 or !leftToRight) result.get(level).add(0, root.val); else result.get(level).add(root.val)               
+if root.left/right is not null: dfs(root.left/right, result, level + 1(, !leftToRight))            
+**reverse during traversal**   
+**method 3**: BFS + deque + size as separator           
+node = level == 1 (leftToRight = true) ? deque.pollFirst() : deque.pollLast()
+level == 1 or leftToRight = true: deque.offerLast(node.left/right)                     
+level == 0 or leftToRight = false: deque.offerFirst(node.left/right)                     
+            
 ### LeetCode 199. Binary Tree Right Side View       
 _input_: root of a tree, _output_: the bottom left tree value.       
 _corner case_: empty tree -> minimum  Integer      
