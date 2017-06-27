@@ -42,20 +42,21 @@ all left child pointers that would normally be null point to the inorder predece
 ```java
 if (root == null) return result;
     TreeNode cur = root;
-    while (cur != null) 
-        if (cur.left == null) 
-            result.add(cur.val);
-            cur = cur.right;
-        else  
-            TreeNode pre = cur.left; // left child tree without rightmost leaf has successor as cur
-            while (pre.right != null && pre.right != cur) pre = pre.right;
-            if (pre.right == null) {
+    while (cur != null) //重复以下操作直到当前节点为空
+        if (cur.left == null) //当前节点的左孩子为空
+            result.add(cur.val); //输出当前节点
+            cur = cur.right; //将其右孩子作为当前节点  
+        else  //当前节点的左孩子不为空，在当前节点的左子树中找到当前节点在中序遍历下的前驱节点  
+            TreeNode pre = cur.left; //  
+            while (pre.right != null && pre.right != cur) //寻找中序遍历下二叉树中所有节点的前驱节点】
+                pre = pre.right;
+            if (pre.right == null) {//前驱节点的右孩子为空，将它的右孩子设置为当前节点
                 pre.right = cur; //set null right pointer to the successor
-                cur = cur.left;
-            else  //pre.right = cur
-                pre.right = null; //set back
-                result.add(cur.val); //左 -> 中 
-                cur = cur.right; //中 -> 右
+                cur = cur.left; //当前节点更新为当前节点的左孩子
+            else  //pre.right = cur 即前驱节点的右孩子为当前节点
+                pre.right = null; //reset 将它的右孩子重新设为空（恢复树的形状)
+                result.add(cur.val); //左 -> 中 输出当前节点
+                cur = cur.right; //中 -> 右 当前节点更新为当前节点的右孩子
 return result;
 ```    
 
@@ -82,7 +83,7 @@ while (stack.isEmpty()) {
 return result;
 ```
 ii. use stack<TreeNode>       
-preOrder: cur -> left ->right, level order traversal using queue                   
+preOrder: cur -> left ->right, dfs using stack                          
 ```java
 if (root == null) return result;
 Deque<TreeNode> stack = new LinkedList<>();
@@ -96,28 +97,28 @@ while (!stack.isEmpty()){
 return result;
 ```
 **method 3**: [Morris Traversal](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-Algorithms) (build a [Threaded binary tree](https://en.wikipedia.org/wiki/Threaded_binary_tree))             
-all right child pointers that would normally be null point to the inorder successor of the node (if it exists)          
-all left child pointers that would normally be null point to the inorder predecessor of the node.      
-将所有为空的右子节点指向中序遍历的下一个节点，这样我们中序遍历完左子结点后，就能顺利的回到其根节点继续遍历了         
+前序遍历与中序遍历相似，不同就在于输出的顺序      
 ```java
 if (root == null) return result;
     TreeNode cur = root;
-    while (cur != null) 
-        if (cur.left == null) 
-            result.add(cur.val);
-            cur = cur.right;
-        else  
-            TreeNode pre = cur.left; // left child tree without rightmost leaf has successor as cur
-            while (pre.right != null && pre.right != cur) pre = pre.right;
-            if (pre.right == null) {
+    while (cur != null) //重复以下操作直到当前节点为空
+        if (cur.left == null) //当前节点的左孩子为空
+            result.add(cur.val); //输出当前节点
+            cur = cur.right; //将其右孩子作为当前节点  
+        else  //当前节点的左孩子不为空，在当前节点的左子树中找到当前节点在中序遍历下的前驱节点  
+            TreeNode pre = cur.left; //  
+            while (pre.right != null && pre.right != cur) //寻找中序遍历下二叉树中所有节点的前驱节点
+                pre = pre.right;
+            if (pre.right == null) {//前驱节点的右孩子为空，将它的右孩子设置为当前节点
+                result.add(cur.val); //输出当前节点【与中序遍历不同地方加入此行】
                 pre.right = cur; //set null right pointer to the successor
-                cur = cur.left;
-            else  //pre.right = cur
-                pre.right = null; //set back
-                result.add(cur.val); //左 -> 中 
-                cur = cur.right; //中 -> 右
+                cur = cur.left; //当前节点更新为当前节点的左孩子
+            else  //pre.right = cur 即前驱节点的右孩子为当前节点
+                pre.right = null; //reset 将它的右孩子重新设为空（恢复树的形状)
+                //result.add(cur.val); //【与中序遍历不同地方删除此行】输出当前节点
+                cur = cur.right; //中 -> 右 当前节点更新为当前节点的右孩子
 return result;
-```    
+```   
 ### 145. Binary Tree Postorder Traversal        
 _input_: a binary tree         
 _output_: the inorder traversal of its nodes' values.           
@@ -162,29 +163,46 @@ while (!stack.isEmpty()){
 return result;
 ```
 **method 3**: [Morris Traversal](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-Algorithms) (build a [Threaded binary tree](https://en.wikipedia.org/wiki/Threaded_binary_tree))             
-all right child pointers that would normally be null point to the inorder successor of the node (if it exists)          
-all left child pointers that would normally be null point to the inorder predecessor of the node.      
-将所有为空的右子节点指向中序遍历的下一个节点，这样我们中序遍历完左子结点后，就能顺利的回到其根节点继续遍历了         
+后续遍历稍显复杂，需要建立一个临时节点dump，令其左孩子是root。并且还需要一个子过程，就是倒序输出某两个节点之间路径上的各个节点。                 
 ```java
 if (root == null) return result;
-    TreeNode cur = root;
-    while (cur != null) 
-        if (cur.left == null) 
-            result.add(cur.val);
-            cur = cur.right;
-        else  
-            TreeNode pre = cur.left; // left child tree without rightmost leaf has successor as cur
-            while (pre.right != null && pre.right != cur) pre = pre.right;
-            if (pre.right == null) {
-                pre.right = cur; //set null right pointer to the successor
-                cur = cur.left;
-            else  //pre.right = cur
-                pre.right = null; //set back
-                result.add(cur.val); //左 -> 中 
-                cur = cur.right; //中 -> 右
+    TreeNode dump(0);
+    dump.left = root;
+    TreeNode cur = dump;
+    while (cur != null) //重复以下操作直到当前节点为空
+        if (cur.left == null) //当前节点的左孩子为空
+            cur = cur.right; //将其右孩子作为当前节点  
+        else  //当前节点的左孩子不为空，在当前节点的左子树中找到当前节点在中序遍历下的前驱节点  
+            TreeNode pre = cur.left; //  
+            while (pre.right != null && pre.right != cur) //寻找中序遍历下二叉树中所有节点的前驱节点】
+                pre = pre.right;
+            if (pre.right == null) {//前驱节点的右孩子为空，
+                pre.right = cur; //将它的右孩子设置为当前节点 set null right pointer to the successor
+                cur = cur.left; //当前节点更新为当前节点的左孩子
+            else  //pre.right = cur 即前驱节点的右孩子为当前节点
+                pre.right = null; //reset 将它的右孩子重新设为空（恢复树的形状)
+                reverseAdd(result, cur.left, pre); //倒序输出从当前节点的左孩子到该前驱节点路径上的所有节点
+                cur = cur.right; //中 -> 右 当前节点更新为当前节点的右孩子
 return result;
-```   
 
+//function 2: reverse treeNode from ->  to 
+if from == to return;
+TreeNode x = from, y = from.right, z;
+while (true) {
+    z = y.right;
+    y.right = x;
+    x = y;
+    y = z;
+    if (x == to) break;
+//function3: add the reversed tree nodes from -> to 
+reverseAdd(result, from, to); 
+TreeNode p = to;
+while (true) 
+    result.add(p.val);
+    if (p == from) break;
+    p = p.right
+reverse(to, from);
+```  
 
 ## Level Order Traversal of Binary Tree       
 BFS: queue traversal + partition the nodes in the queue into levels (use size, separator char)       
