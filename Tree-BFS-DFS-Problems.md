@@ -1,15 +1,9 @@
 ### LeetCode 94. Binary Tree Inorder Traversal        
 _input_: a binary tree         
 _output_: the inorder traversal of its nodes' values.           
-**method 1**: use recursion           
-**method 2**: use 
-
-### 144. Binary Tree Preorder Traversal        
-_input_: a binary tree         
-_output_: the inorder traversal of its nodes' values.           
-**method 1**: use recursion with private result list                 
-**method 2**: use dfs iteration using stack         
-**method 3**: use dfs iteration using stack and wrraper class(node, type)        
+**method 1**: recursion with private result list          
+**method 2**: dfs iteration using stack         
+i. use wrapper class(node, type)         
 type: 0 > first visit, 1 > add        
 ```java
 stack.offerFirst(root);
@@ -23,6 +17,67 @@ while (stack.isEmpty()) {
     stack.offerFirst(new Pair(tmp.node.right, 0));
     stack.offerFirst(new Pair(tmp.node, 1));
     stack.offerFirst(new Pair(tmp.node.left, 0));
+}
+```
+ii. use stack<TreeNode>         
+从根节点开始，先将根节点压入栈，然后再将其所有左子结点压入栈，然后取出栈顶节点，保存节点值，再将当前指针移到其右子节点上，       
+若存在右子节点，则在下次循环时又可将其所有左子结点压入栈中。这样就保证了访问顺序为左-根-右           
+```java
+Deque<TreeNode> stack 
+TreeNode cur = root;
+while (cur != null || !stack.isEmpty()) {
+    while (cur != null) {
+        stack.offerFirst(cur);
+        cur = cur.left;
+   }
+   cur = stack.pollFirst();
+   result.add(cur.val);
+   cur = cur.right;
+}
+```
+**method 3**: Morris Traversal (build a [Threaded binary tree](https://en.wikipedia.org/wiki/Threaded_binary_tree))             
+all right child pointers that would normally be null point to the inorder successor of the node (if it exists)          
+all left child pointers that would normally be null point to the inorder predecessor of the node.      
+将所有为空的右子节点指向中序遍历的下一个节点，这样我们中序遍历完左子结点后，就能顺利的回到其根节点继续遍历了         
+```java
+if (root == null) return result;
+    TreeNode cur = root;
+    while (cur != null) 
+        if (cur.left == null) 
+            result.add(cur.val);
+            cur = cur.right;
+        else  
+            TreeNode pre = cur.left; // left child tree without rightmost leaf has successor as cur
+            while (pre.right != null && pre.right != cur) pre = pre.right;
+            if (pre.right == null) {
+                pre.right = cur; //set null right pointer to the successor
+                cur = cur.left;
+            else  //pre.right = cur
+                pre.right = null; //set back
+                result.add(cur.val); //左 -> 中 
+                cur = cur.right; //中 -> 右
+return result;
+```    
+
+### 144. Binary Tree Preorder Traversal        
+_input_: a binary tree         
+_output_: the inorder traversal of its nodes' values.           
+**method 1**: recursion with private result list                 
+**method 2**: dfs iteration using stack         
+**method 3**: dfs iteration using stack and wrraper class(node, type)        
+type: 0 > first visit, 1 > add        
+```java
+stack.offerFirst(root);
+while (stack.isEmpty()) {
+    Pair tmp = stack.pollFirst();
+    if (tmp.node == null) continue;
+    if (tmp.type == 1) {
+        result.add(tmp.node.val);
+        continue;
+    }
+    stack.offerFirst(new Pair(tmp.node.right, 0));
+    stack.offerFirst(new Pair(tmp.node.left, 0));
+    stack.offerFirst(new Pair(tmp.node, 1));
 }
 return result;
 ```
