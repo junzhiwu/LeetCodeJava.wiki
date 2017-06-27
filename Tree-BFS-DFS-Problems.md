@@ -164,6 +164,7 @@ while (!stack.isEmpty()){
 }
 return result;
 ```
+iii. reverse the preorder traversal (stack<TreeNode>) using linkedList.addFirst(node.val)           
 **method 3**: [Morris Traversal](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-Algorithms) (build a [Threaded binary tree](https://en.wikipedia.org/wiki/Threaded_binary_tree))             
 后续遍历稍显复杂，需要建立一个临时节点dump，令其左孩子是root。并且还需要一个子过程，就是倒序输出某两个节点之间路径上的各个节点。                 
 ```java
