@@ -3,16 +3,25 @@ BFS: queue traversal + partition the nodes in the queue into levels (use size, s
 DFS: use helper(root, result, level), applied for problems with info for all levels       
 when level = result.size (new list for current level), else append the node to the current level (already has a list for current level)      
 
-### LeetCode 102/107. Binary Tree Level Order Traversal II Add to List        
+### LeetCode 102/107. Binary Tree Level Order Traversal II                  
 **method 1**: BFS + queue + size as separator           
-each level get a list of all node values       
+each level get a list of all node values, use size as the boundary for each level                  
 **method 2**: DFS + helper function      
 each time check the level of the node and add a new list if it's the first time to visit the level     
 **reverse the list** for 107, we need to get the reverse of the result in 102      
-__method 1__: we can use Collection.reverse       
-__method 2__: we can change the position of a list when we add a new one        
-__method 3__: use other data structure (stack)      
-                      
+__method 1__: we can use Collection.reverse(result)                
+__method 2__: we can change the first position of a list when we add a new list                
+__method 3__: use other data structure (stack)         
+__method 4__: use LinkedList as type of result list        
+```java
+addLevelDfs1(TreeNode root, LinkedList<List<Integer>> result, int level) {
+   if (root == null) return;
+	 if (level == result.size()) result.addFirst(new LinkedList<Integer>());
+	 result.get(result.size() - 1 - level).add(root.val);
+	 addLevelDfs (root.left, result, level+1);
+	 addLevelDfs (root.right, result, level+1);
+    }
+```                      
 ### LeetCode 199. Binary Tree Right Side View       
 _input_: root of a tree, _output_: the bottom left tree value.       
 _corner case_: empty tree -> minimum  Integer      
