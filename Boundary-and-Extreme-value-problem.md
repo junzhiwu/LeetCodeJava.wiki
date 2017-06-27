@@ -91,9 +91,18 @@ _output_: return the shortest distance between these two words in the list.
 _assumption_: You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.            
 **method 1**: stores the positions in two arrayList, use two nested for loops to find min distance       
 O(n ^ 2) time and O(n) space        
-**method 2**: each time update the index if fond a new matched element, then update the minDifference        
-each time we can only update one index, so we just iterate the array, update the matched element         
-if the difference is smaller, we update the minDifference         
+**method 2**: each time update the index if found a new matched element, then update the minDifference        
+index1 = index2 = -1, if words[i].equals(word1) index1 = i, else if words[i].equals(word2) index2 = i        
+if abs(index2 - index1) is smaller, we update it as the minDifference         
+**method 3**: use one variable index (default -1), since each time we can update at most one element            
+```java
+for (int i = 0; i < words.length; i++) 
+    if (words[i].equals(word1) || words[i].equals(word2))
+        if (index != -1 && !words[i].equas(words[index]) 
+            update minDifference if it > abs(index - i)
+        index = i       
+```
+
 
 ### P209. Minimum Size Subarray Sum    
 _input_:  an array of n positive integers and a positive integer target
