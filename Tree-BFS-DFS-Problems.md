@@ -1,8 +1,41 @@
+### LeetCode 94. Binary Tree Inorder Traversal        
+_input_: a binary tree         
+_output_: the inorder traversal of its nodes' values.           
+**method 1**: use recursion           
+**method 2**: use 
+
+### 144. Binary Tree Preorder Traversal        
+_input_: a binary tree         
+_output_: the inorder traversal of its nodes' values.           
+**method 1**: use recursion with private result list                 
+**method 2**: use dfs iteration using stack         
+**method 3**: use dfs iteration using stack and wrraper class(node, type)        
+type: 0 > first visit, 1 > add        
+```java
+stack.offerFirst(root);
+while (stack.isEmpty()) {
+    Pair tmp = stack.pollFirst();
+    if (tmp.node == null) continue;
+    if (tmp.type == 1) {
+        result.add(tmp.node.val);
+        continue;
+    }
+    stack.offerFirst(new Pair(tmp.node.right, 0));
+    stack.offerFirst(new Pair(tmp.node, 1));
+    stack.offerFirst(new Pair(tmp.node.left, 0));
+}
+return result;
+```
+
+### 145. Binary Tree Postorder Traversal        
+_input_: a binary tree         
+_output_: the inorder traversal of its nodes' values.           
+**method 1**: use recursion           
+**method 2**: use 
 ## Level Order Traversal of Binary Tree       
 BFS: queue traversal + partition the nodes in the queue into levels (use size, separator char)       
 DFS: use helper(root, result, level), applied for problems with info for all levels       
-when level = result.size (new list for current level), else append the node to the current level (already has a list for current level)      
-
+when level = result.size (new list for current level), else append the node to the current level (already has a list for current level)        
 ### LeetCode 102/107. Binary Tree Level Order Traversal II                  
 **method 1**: BFS + queue + size as separator           
 each level get a list of all node values, use size as the boundary for each level                  
