@@ -46,14 +46,10 @@ for each level, use two queues to store the left and right subtree for each node
 leftSubtree is tracked from left, right subtree is tracked from right      
 **method 3**: improved: use only one Deque/queue/stack       
 initially offerLast(left and right),        
-stack: each time pollLast the right, left node, then offerLast left.left, right.right, left.right, right.left      
+stack: each time pollLast the right, left node, then offerLast left.left, right.right, right.left, left.right              
 queue: each time pollFirst the left, right node, then offerLast left.left, right.right, left.right, right.left        
 deque: enquque and dequeue from two sides         
-each time left = pollFirst(), right = pollLast(), then offerFirst left.right, left.left, offerLast right.right, right.left        
-**method 4**: improved with no extra space     
-why we need an extra space: we assume that we cannot visit two symmetric nodes in the same stack, which can be pointed in the extra data structure 
-use help function with two position parameters: check whether the two nodes' value are the same        
-recursion stack space, not O(1) space
+each time left = pollFirst(), right = pollLast(), then offerFirst left.right, left.left,right.left, right.right                   
 
 ### 104. Maximum Depth of Binary Tree
 _input_: the root of a binary tree      
@@ -69,12 +65,12 @@ _input_: the root of a binary tree
 _output_: the minimum depth, i.e., the number of nodes along the shortest path from the root node down to the nearest leaf node.
 method 1: iterative BFS (queue) O(n) time and O(n) space (worst)        
 level order traversal，count the levels, if there is a leaf node, return the current depth          
-if there is a node that less than 2 child nodes, return the level number 
 method 2: recursion: dfs，
 * base case: the tree is empty: if (root == null) return 0
 * recursive call:       
+(if one is empty, return minDepth(the other child) + 1)         
 given the two subtree depth, if both are not empty, return the smaller one + 1.       
-if one is empty, we must get the length of path from root to leaf, and get the larger depth + 1
+if at least one is empty, return the larger one + 1           
 ```
      if (root is null) return 0
      minLeftDepth = minDepth(root.left); minRightDepth = minDepth(root.right);
