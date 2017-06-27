@@ -59,6 +59,8 @@ if (root == null) return result;
                 cur = cur.right; //中 -> 右 当前节点更新为当前节点的右孩子
 return result;
 ```    
+O(n) time: find the predecessor for all nodes costs O(n) time        
+intuitionly, the time complexity maybe O(nlgn) because it depends on the tree depth. In a binary tree of n nodes, it has n - 1 edges, the process iterates each edge at most two times, the first pass is to locate a node, the second pass is to find the node's predecessor, thus the time complexity for predecessor is O(n).     
 
 ### 144. Binary Tree Preorder Traversal        
 _input_: a binary tree         
@@ -196,6 +198,7 @@ while (true) {
     if (x == to) break;
 //function3: add the reversed tree nodes from -> to 
 reverseAdd(result, from, to); 
+reverse(from, to);
 TreeNode p = to;
 while (true) 
     result.add(p.val);
