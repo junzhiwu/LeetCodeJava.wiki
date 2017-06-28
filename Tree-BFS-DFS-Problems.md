@@ -419,30 +419,32 @@ essence: keep last updated sum when we iterate to the next level, use a pair str
 ### LeetCode 129. Sum Root to Leaf Numbers         
 _input_: root of a tree and integer target, _output_: sum of all paths       
 _corner case_: empty tree -> 0      
-**method 1**: recursion with helper function and parameter is the sum 
+**method 1**: recursion with helper function and parameter is the result              
 ```     
-if root is null, return 0          
-in each recurive call, update the current sum, if the node is leaf node, return the sum    
+if root is null, return 0  //base call        
+update the current sum     //recurive call    
+if the node is leaf node, return the sum    
 return helper(root.left, sum) + helper(root.right, sum)         
 ```
-**method 2**: recursion (sum = 0, result = 0) with helper function and parameter is the sum      
+**method 2**: recursion with two static variablse sum = 0, result = 0 and helper function           
 ```
 if root is null, return           
-in each recurive call, update the current sum, if the node is leaf node, update the result by adding the cur.val    
+update the current sum     //recurive call    
+if the node is leaf node,  update the result by adding the updated sum                  
 helper(root.left, sum)         
 helper(root.right, sum)         
 sum /= 10    
 ``` 
-**method 3**: iterative method       
-essence: keep last updated sum when we iterate to the next level, use a pair structure (node, current value)     
-```
-stack<Pair>  stack, result = 0       
-stack.push(new pair(root, root.val))      
+**method 3**: DFS using stack<NodeWithPathSum> wrapper class NodeWithPathSum(node, pathSum)      
+essence: keep last updated sum when we traverse                       
+```java
+stack<NodeWithPathSum> stack, result = 0       
+stack.offerFirst(new NodeWithPathSum(root, root.val))      
 while (stack is not empty) 
-    Pair pair = stacl.pop
-    if pair.node is a leaf node, result += pair.val       
-    if pair.node.right is not null, stack.push(new Pair(pair.node.right, pair.val * 10 + pair.node.val)  
-    if pair.node.left is not null, stack.push(new Pair(pair.node.left, pair.val * 10 + pair.node.val)      
+    NodeWithPathSum pair = stack.pollFirst
+    if pair.node is a leaf node, result += pair.pathSum       
+    if pair.node.right is not null, stack.offerFirst(new Pair(pair.node.right, pair.pathSum * 10 + pair.node.val)  
+    if pair.node.left is not null, stack.offerFirst(new Pair(pair.node.left, pair.pathSum * 10 + pair.node.val)      
 ```
 ### LeetCode 437. Path Sum III 起点不必是root          
 _constraint_: The path does not need to start or end at the root or a leaf, but it must go downwards (traveling only from parent nodes to child nodes).
