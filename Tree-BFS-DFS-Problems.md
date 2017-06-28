@@ -368,13 +368,38 @@ each time check the level of the traversed node, if the node is at a new level, 
 else update(set) the ith level value with the current maximum         
 
 <a name="b3" />        
+
 ## path sum problem        
-### LeetCode 112. Path Sum II        
+### LeetCode 112. Path Sum                
 _input_: root of a tree and integer target, _output_: true or false (there is a path with sum of target.       
 _corner case_: empty tree -> false           
 **method 1**: recursion with itself as function and parameter is the sum - Parentnode.val        
 if the node is a leaf node, return sum = node.val           
-**method 2**: iterative method           
+**method 2**: iterative method (modified inorder traversal)                  
+```java
+if (root == null) return false;
+Deque<TreeNode> stack = new ArrayDeque<TreeNode>();
+int tempSum = 0;
+TreeNode cur = root, pre = null;
+while (cur != null || !stack.isEmpty()) {
+    while (cur != null) {
+        stack.offerFirst(cur);
+        tempSum += cur.val;
+        cur = cur.left;
+    }
+    cur = stack.peekFirst(); //get last not null node
+    if (cur.left == null && cur.right == null && tempSum == sum) return true; //if it's a valid leaf node
+    if (cur.right != null && pre != cur.right) cur = cur.right; //if right child is not visited (prvious) and not null, go to right
+    else {
+        pre = stack.pollFirst(); //pop this node, set it as previous node
+        tempSum -= cur.val; 
+        cur = null; //set as the termination condition for last step
+    }
+}
+return false;
+```
+
+
 
 ### LeetCode 113. Path Sum II      
 _input_: root of a tree and integer target, _output_: list of paths with sum of target.      
