@@ -129,13 +129,16 @@ return new Status(numOfTargetNode, numOfTargetNode == 2 ? root : null)
 ```
 **method 3**: trace the path from p to root and path from q to root, find the intersection             
 **i. search method**: use DFSstack/DFSrecursion/BFSQueue         
-DFS Stack: add the line before adding left/right child into the stack: map.put(node.left/right, node)           
+DFS Stack: add the line before adding left/right child into the stack:          
+map.put(node.left/right, node)           
 DFS Recursion/ BFS using queue to record the level of p and q for iii.b
-use while (!parent.containsKey(p) || !parent.containsKey(q)) as condition to terminate the dfs search          
-**ii. store the parent relation**: use map(node, parent) to store the path nodes of two paths           
+use !parent.containsKey(p) || !parent.containsKey(q) as condition to end the dfs search          
+**ii. store the parent relation**:          
+use map(node, parent) to store the path nodes of two paths           
 map.put(root, null) as default         
 **iii. check intersection**         
-a. use a set to store all nodes in path of p to root, check the first duplicate node in path of q to root           
+a. use a set:         
+store all nodes in path of p to root, check the first duplicate node in path of q to root           
 b. get the intersection of two linked lists (implemented using map)           
 get the depth of p and q, first traverse the longer list until two lists have the same count of nodes         
 traverse two lists at same step until find the same node         
