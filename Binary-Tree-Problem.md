@@ -107,7 +107,7 @@ return cover(root.left, p) || cover(root.right, p)
 **find LCA for two nodes given p and q are both in the tree**:       
 **method 1**: check if left and right subtree contains p or q:         
 if p and q in different subtrees, return the root, else recursive on that left/right subtree         
-**i. use cover function **       
+**i.use cover function**       
 if covers(root.left, p) && covers(root.left,q) return findLCA(root.left, p, q)
 if covers(root.right, p) && covers(root.right,q) return findLCA(root.right, p, q)       
 return root;
