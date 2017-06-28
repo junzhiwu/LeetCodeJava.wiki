@@ -107,11 +107,11 @@ return cover(root.left, p) || cover(root.right, p)
 **find LCA for two nodes given p and q are both in the tree**:       
 **method 1**: check if left and right subtree contains p or q:         
 if p and q in different subtrees, return the root, else recursive on that left/right subtree         
-i. use cover function        
+**i. use cover function **       
 if covers(root.left, p) && covers(root.left,q) return findLCA(root.left, p, q)
 if covers(root.right, p) && covers(root.right,q) return findLCA(root.right, p, q)       
 return root;
-ii. use findLCA(root, p, q) recursively        
+**ii. use findLCA(root, p, q) recursively**        
 leftLCA = findLCA(root.left, p, q), rightLCA = findLCA(root.right, p, q)       
 if leftLCA != null and rightLCA != null return root         
 return leftLCA = null ? rightLCA : leftLCA           
@@ -128,13 +128,13 @@ int numOfTargetNode = leftResult.numOfTargetNode + rightResult.numOfTargetNode +
 return new Status(numOfTargetNode, numOfTargetNode == 2 ? root : null)         
 ```
 **method 3**: trace the path from p to root and path from q to root, find the intersection             
-i. search method: use DFSstack/DFSrecursion/BFSQueue         
-DFS Stack: add the before adding left/right child into the stack: map.put(node.left/right, node)           
-DFS Recursion/ BFS using queue to record the level of p and q
+**i. search method**: use DFSstack/DFSrecursion/BFSQueue         
+DFS Stack: add the line before adding left/right child into the stack: map.put(node.left/right, node)           
+DFS Recursion/ BFS using queue to record the level of p and q for iii.b
 use while (!parent.containsKey(p) || !parent.containsKey(q)) as condition to terminate the dfs search          
-ii. use map(node, parent) to store the path nodes of two paths           
+**ii. store the parent relation**: use map(node, parent) to store the path nodes of two paths           
 map.put(root, null) as default         
-iii. check intersection          
+**iii. check intersection**         
 a. use a set to store all nodes in path of p to root, check the first duplicate node in path of q to root           
 b. get the intersection of two linked lists (implemented using map)           
 get the depth of p and q, first traverse the longer list until two lists have the same count of nodes         
