@@ -482,6 +482,7 @@ if the node.right is a leaf node, we do not need to add it
 
     
 <a name="b4" />        
+
 ## Change Problems           
 ### 114. Flatten Binary Tree to Linked List           
 _input_: TreeNode root, _output_: flatten it to a linked list in-place       
