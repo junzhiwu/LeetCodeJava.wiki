@@ -93,40 +93,7 @@ recursively get the height of left/right subtree
 check if their difference <= 1 and left/right subtree is balanced        
 **method 2**: bottom up check O(n) time O(n) space                   
 from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we just return -1 instead of height      
-//or use a warpper class to get boolean (isBalanced) and height        
-
-### 114. Flatten Binary Tree to Linked List           
-_input_: TreeNode root, _output_: flatten it to a linked list in-place       
-_corner case:_ null input -> return   
-**method 1**: recursion         
-flatten left subtree and right subtree,      
-set left subtree null, set right subtree the original left subtree,       
-traverse to the right leaf node, set its right child as the original right subtree        
-**method 2**: iterative method  DFS                    
-each time add the child (right child first) into stack if they are not null     
-set the left child to be null, while the stack is not empty, pop the node to the right child    
-until the stack is empty, add the null node as the right leaf        
-
-### LeetCode 404. Sum of Left Leaves     
-_input_: TreeNode root, _output_:  sum of all left leaves in a given binary tree.       
-_corner case:_ null input -> return 0     
-_essence_: check the left leaf, (left node of the parent node, leaf node: children are both null)     
-**method 1**: recursion DFS   
- ```  
-if the node is null return 0      
-result = 0
-if the node's left child node is not null
-    if the node's left child is a leaf node, we add its value to result    
-    else result = result + sumLeftLeaf(node.left)
-result = result + sumLeftLeaf(node.right)
-return result
-  ```     
-**method 2**: BFS/DFS (use queue or stack)     
-if the node.left != null and node.left.left = node.left.right = null, add the value to the result    
-iterate the tree                     
-**method 3**: improve method1 by avoiding nodes below:                         
-if the node.left is a left leaf node, we do not need to add it       
-if the node.right is a leaf node, we do not need to add it           
+//or use a warpper class to get boolean (isBalanced) and height          
 
 ### LeetCode 222. Count Complete Tree Nodes
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
