@@ -1,3 +1,10 @@
+- [Traversal Problems](#b1)         
+- [Sum positions](#b2)         
+- [Change Position positions](#b3)   
+
+<a name="b1" />        
+
+## Traversal Problems           
 ### LeetCode 94. Binary Tree Inorder Traversal        
 _input_: a binary tree         
 _output_: the inorder traversal of its nodes' values.           
@@ -250,45 +257,6 @@ node = level == 1 (leftToRight = true) ? deque.pollFirst() : deque.pollLast()
 level == 1 or leftToRight = true: deque.offerLast(node.left/right)                     
 level == 0 or leftToRight = false: deque.offerFirst(node.left/right)                
 
-
-### 105. Construct Binary Tree from Preorder and Inorder Traversal          
-_input_: preorder and inorder traversal of a tree, _output_: construct the binary tree.                 
-_assumption_: assume that duplicates do not exist in the tree.        
-**idea**: first node in preOrder traversal is the root, no duplicate => position of root in inorder traversal           
-divide the tree into left and right subtree, recursive call           
-**method 1**: divide and conquer => find the root         
-basecase: if (preStart > preEnd || inStart > inEnd) return null; 
-get the root node: root = new TreeNode(preorder[preStart])                     
-get the index of root in inorder array and  count of nodes of left subtree: leftNumOfNode = indexOfRoot - inStart.             	       
-half the range of search and recusively find the root of each subtrees                    
-root.left = helper(preorder, preStart + 1, preStart + leftNumOfNode, inorder, instart, indexOfRoot - 1)             
-root.right = helper(preorder, preStart + leftNumOfNode + 1, preEnd, inorder, indexOfRoot + 1, inEnd)           
-**method 2**: use hashmap to improve the index search to O(1) time          
-add <number, index> of inorder traversal into inMap         
-buildTree(preorder, preStart, preEnd, inMap, inStart, inEnd)          
-**method 3**: iteration using stack           
-i. Keep pushing the nodes from the preorder into a stack (and keep building the tree by adding nodes to the left of the previous node) until the peek of the stack matches the inorder.
-ii. At this point, pop the peek of the stack until the peek does not equal inorder (keep a flag to note that you have made a pop).
-iii.Repeat 1 and 2 until preorder is empty. The key point is that whenever the flag is set, insert a node to the right and reset the flag.
-
-### 106. Construct Binary Tree from Inorder and Postorder Traversal                        
-_input_: inorder and postorder traversal of a tree, _output_: construct the binary tree.                 
-_assumption_: assume that duplicates do not exist in the tree.        
-**idea**: last node in postOrder traversal is the root, no duplicate => position of root in inorder traversal           
-divide the tree into left and right subtree, recursive call           
-**method 1**: divide and conquer => find the root         
-basecase: if (preStart > preEnd || inStart > inEnd) return null; 
-get the root node: root = new TreeNode(preorder[preStart])                     
-get the index of root in inorder array and  count of nodes of left subtree: leftNumOfNode = indexOfRoot - inStart.             	       
-half the range of search and recusively find the root of each subtrees                    
-root.left = helper(inorder, inStart, indexInOrder - 1, postorder, postStart, postStart + leftNumOfNode - 1);             
-root.right = helper(inorder, indexInOrder + 1, inEnd, postorder, postStart + leftNumOfNode, postEnd - 1);           
-**method 2**: use hashmap to improve the index search to O(1) time          
-add <number, index> of inorder traversal into inMap         
-buildTree(inMap, inStart, preEnd, postorder, postStart, postEnd)          
-**method 3**: iteration using stack           
-
-         
 ### LeetCode 199. Binary Tree Right Side View       
 _input_: root of a tree, _output_: the bottom left tree value.       
 _corner case_: empty tree -> minimum  Integer      
@@ -301,6 +269,77 @@ each time before traversing a level (from right to left), record the value of pe
 **method 3**: DFS + helper function      
 each time check the level of the traversed node, if the node is at a new level, add it into the result list,    
 traverse the node from right to left (first insert right child)             
+
+### 105. Construct Binary Tree from Preorder and Inorder Traversal          
+_input_: preorder and inorder traversal of a tree, _output_: construct the binary tree.                 
+_assumption_: assume that duplicates do not exist in the tree.        
+**idea**: first node in preOrder traversal is the root, no duplicate => position of root in inorder traversal           
+divide the tree into left and right subtree, recursive call           
+**method 1**: divide and conquer => find the root         
+basecase: if (preStart > preEnd || inStart > inEnd) return null; 
+get the root node: root = new TreeNode(preorder[preStart])                     
+get the index of root in inorder array and  count of nodes of left subtree: leftNumOfNode = indexOfRoot - inStart.             	       
+half the range of search and recusively find the root of each subtrees                    
+root.left = helper(preorder, preStart + 1, preStart + leftNumOfNode, inorder, instart, indexOfRoot - 1)             
+root.right = helper(preorder, preStart + leftNumOfNode + 1, preEnd, inorder, indexOfRoot + 1, inEnd)   
+ii. use one index for preOrder          
+root.left = buildTree(preorder, indexOfRoot + 1, inorder, inStart, indexInOrder - 1);           
+root.right = buildTree(preorder, indexOfRoot + leftNumOfNode + 1, inorder, indexInOrder + 1, inEnd);             
+**method 2**: use hashmap to improve the index search to O(1) time          
+add <number, index> of inorder traversal into inMap         
+buildTree(preorder, preStart, preEnd, inMap, inStart, inEnd)          
+**method 3**: iteration using stack           
+```
+while (preEnd >= 0)  // each time we iterate in post order from right to left (root, right, left)       
+   while the stack is not empty and  we get to the right leaf node (stack.peek = inorder[inEnd])
+       update preNode = stack.pop //stack.pollFirst() get the preNode for left child
+       inEnd--
+   create a newNode using the preorder[preEnd]
+   if the preNode is not null 
+       set preNode.left = newNode   
+   else if the stack is not empty  
+       get the peek (last node) as curTop node // for new right child
+       set curTop's right = newNode    
+   stack.push(newNode)
+   preNode = null //default or reset 
+   preEnd-- //update preStart
+```
+### 106. Construct Binary Tree from Inorder and Postorder Traversal                        
+_input_: inorder and postorder traversal of a tree, _output_: construct the binary tree.                 
+_assumption_: assume that duplicates do not exist in the tree.        
+**idea**: last node in postOrder traversal is the root, no duplicate => position of root in inorder traversal           
+divide the tree into left and right subtree, recursive call           
+**method 1**: divide and conquer => find the root         
+basecase: if (preStart > preEnd || inStart > inEnd) return null; 
+get the root node: root = new TreeNode(preorder[preStart])                     
+get the index of root in inorder array and  count of nodes of left subtree: leftNumOfNode = indexOfRoot - inStart.             	       
+half the range of search and recusively find the root of each subtrees                    
+root.left = helper(inorder, inStart, indexInOrder - 1, postorder, postStart, postStart + leftNumOfNode - 1);             
+root.right = helper(inorder, indexInOrder + 1, inEnd, postorder, postStart + leftNumOfNode, postEnd - 1);      
+ii. use one index for preOrder           
+root.left = buildTree(inorder, inStart, indexInOrder - 1, postorder, indexOfRoot -  rightNumOfNode - 1);         
+root.right = buildTree(inorder, indexInOrder + 1, inEnd, postorder, indexOfRoot - 1);          
+**method 2**: use hashmap to improve the index search to O(1) time          
+add <number, index> of inorder traversal into inMap         
+buildTree(inMap, inStart, preEnd, postorder, postStart, postEnd)          
+**method 3**: iteration using stack         
+**method 3**: iterative method       
+```
+while (preStart < preorder.length)  // each time we iterate in pre order from left to right (root, left, right)       
+   while the stack is not empty and  we get to the left leaf node (stack.peek = inorder[inStart])
+       update preNode = stack.pop //stack.pollFirst() get the preNode for right child
+       inStart++
+   create a newNode using the preorder[preStart]
+   if the preNode is not null 
+       set preNode.right = newNode   
+   else if the stack is not empty  
+       get the peek (last node) as curTop node // for new left child
+       set curTop's left = newNode    
+   stack.push(newNode)
+   preNode = null //default or reset 
+   preStart++ //update preStart
+```
+        
 
 ### LeetCode 513. Find Bottom Left Tree Value         
 _input_: root of a tree, _output_: the bottom left tree value.       
@@ -326,6 +365,7 @@ each time traverse a level, get the max number and add it into the result list
 each time check the level of the traversed node, if the node is at a new level, add it into the result list,    
 else update(set) the ith level value with the current maximum         
 
+<a name="b2" />        
 ## path sum problem        
 ### LeetCode 112. Path Sum II        
 _input_: root of a tree and integer target, _output_: true or false (there is a path with sum of target.       
@@ -419,70 +459,4 @@ curSum   preSum   curSum - target     count   1  2  -1  -1  2,
 method 1
 二叉树上任意两个节点路径的最大值  124 Binary Tree Maximum Path Sum
     
-
-## Traversal Problem        
-### LeetCode 105. Construct Binary Tree from Preorder and Inorder Traversal       
-_input_: two int[] array of preorder and inorder traversal       
-_output_: root of the tree      
-preorder：root -> left -> right    inorder: left -> root -> right       
-**method 1**: DFS with helper function            
-find the root by iterating in preOrder, then get the index of root in the inorder array      
-get the number of nodes on the left side, which is used to shrink the range of search      
-```
-helper(preorder, preStart, preEnd, inorder, inStart, inEnd)      
-      root = new TreeNode(preorder[preStart])
-      get index of root in inorder as index (linear search for loop)     
-      numLeft = index - inStart       
-      root.left = helper(preorder, preStart + 1, preStart + numLeft, inorder, inStart, index - 1) //leftNum
-      root.left = helper(preorder, preStart + numLeft + 1, preEnd, inorder, index + 1, indEnd)  
-```
-**method 2**: use hashMap to improve the search to O(1)      
-first map all the number in the inorder array with its index, use the map instead of inorder array as the parameter     
-**method 3**: iterative method       
-```
-while (preEnd >= 0)  // each time we iterate in post order from right to left (root, right, left)       
-   while the stack is not empty and  we get to the right leaf node (stack.peek = inorder[inEnd])
-       update preNode = stack.pop //stack.pollFirst() get the preNode for left child
-       inEnd--
-   create a newNode using the preorder[preEnd]
-   if the preNode is not null 
-       set preNode.left = newNode   
-   else if the stack is not empty  
-       get the peek (last node) as curTop node // for new right child
-       set curTop's right = newNode    
-   stack.push(newNode)
-   preNode = null //default or reset 
-   preEnd-- //update preStart
-```
-### LeetCode 106. Construct Binary Tree from Inorder and Postorder Traversal          
-**method 1**: DFS with helper function            
-find the root by iterating in post order, then get the index of root in the inorder array      
-get the number of nodes on the left side, which is used to shrink the range of search      
-```
-helper(postorder, postStart, postEnd, inorder, inStart, inEnd)      
-      root = new TreeNode(postorder[postEnd])
-      get index of root in inorder as index (linear search for loop)     
-      numLeft = index - inStart       
-      root.left = helper(postorder, postStart, postStart + leftNum - 1, inorder, inStart, index - 1)  //leftNum 
-      root.left = helper(postStart + leftNum, postEnd - 1, preEnd, inorder, index + 1, indEnd)  
-```
-**method 2**: use hashMap to improve the search to O(1)      
-first map all the number in the inorder array with its index, use the map instead of inorder array as the parameter     
-**method 3**: iterative method       
-```
-while (preStart < preorder.length)  // each time we iterate in pre order from left to right (root, left, right)       
-   while the stack is not empty and  we get to the left leaf node (stack.peek = inorder[inStart])
-       update preNode = stack.pop //stack.pollFirst() get the preNode for right child
-       inStart++
-   create a newNode using the preorder[preStart]
-   if the preNode is not null 
-       set preNode.right = newNode   
-   else if the stack is not empty  
-       get the peek (last node) as curTop node // for new left child
-       set curTop's left = newNode    
-   stack.push(newNode)
-   preNode = null //default or reset 
-   preStart++ //update preStart
-```
-      
 
