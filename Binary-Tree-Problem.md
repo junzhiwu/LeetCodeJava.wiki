@@ -142,6 +142,16 @@ store all nodes in path of p to root, check the first duplicate node in path of 
 b. get the intersection of two linked lists (implemented using map)           
 get the depth of p and q, first traverse the longer list until two lists have the same count of nodes         
 traverse two lists at same step until find the same node         
+**follow up**:        
+### 235. Lowest Common Ancestor of a Binary Search Tree
+**another method**: use the comparision between value of traversed node with p and q         
+```java
+lowestCommonAncestor(root.right,p,q)             
+if root is null or p is null or q is null return null    
+if (root.val < Math.min(p.val,q.val)) return lowestCommonAncestor(root.right,p,q);
+if (root.val > Math.max(p.val,q.val)) return lowestCommonAncestor(root.left,p,q);
+return root;
+```
 
 ### LeetCode 222. Count Complete Tree Nodes             
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
