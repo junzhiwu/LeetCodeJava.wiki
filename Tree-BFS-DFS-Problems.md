@@ -389,7 +389,7 @@ while (cur != null || !stack.isEmpty()) {
     }
     cur = stack.peekFirst(); //get last not null node
     if (cur.left == null && cur.right == null && tempSum == sum) return true; //if it's a valid leaf node
-    if (cur.right != null && pre != cur.right) cur = cur.right; //if right child is not visited (prvious) and not null, go to right
+    if (cur.right != null && cur.right != pre) cur = cur.right; //if right child is not visited (prvious) and not null, go to right
     else {
         pre = stack.pollFirst(); //pop this node, set it as previous node
         tempSum -= cur.val; 
@@ -398,8 +398,6 @@ while (cur != null || !stack.isEmpty()) {
 }
 return false;
 ```
-
-
 
 ### LeetCode 113. Path Sum II      
 _input_: root of a tree and integer target, _output_: list of paths with sum of target.      
