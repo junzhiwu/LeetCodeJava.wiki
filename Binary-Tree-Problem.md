@@ -110,7 +110,7 @@ if p and q in different subtrees, return the root, else recursive on that left/r
 **i.use cover function**       
 if covers(root.left, p) && covers(root.left,q) return findLCA(root.left, p, q)
 if covers(root.right, p) && covers(root.right,q) return findLCA(root.right, p, q)       
-return root;
+return root;           
 **ii. use findLCA(root, p, q) recursively**        
 leftLCA = findLCA(root.left, p, q), rightLCA = findLCA(root.right, p, q)       
 if leftLCA != null and rightLCA != null return root         
@@ -131,11 +131,11 @@ return new Status(numOfTargetNode, numOfTargetNode == 2 ? root : null)
 **i. search method**: use DFSstack/DFSrecursion/BFSQueue         
 DFS Stack: add the line before adding left/right child into the stack:          
 map.put(node.left/right, node)           
-DFS Recursion/ BFS using queue to record the level of p and q for iii.b
-use !parent.containsKey(p) || !parent.containsKey(q) as condition to end the dfs search          
+DFS Recursion/ BFS using queue to record the level of p and q for iii.b               
+use !parent.containsKey(p) || !parent.containsKey(q) as condition to end the dfs search           
 **ii. store the parent relation**:          
 use map(node, parent) to store the path nodes of two paths           
-map.put(root, null) as default         
+map.put(root, null) as default          
 **iii. check intersection**         
 a. use a set:         
 store all nodes in path of p to root, check the first duplicate node in path of q to root           
