@@ -95,7 +95,52 @@ check if their difference <= 1 and left/right subtree is balanced
 from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we just return -1 instead of height      
 //or use a warpper class to get boolean (isBalanced) and height          
 
-### LeetCode 222. Count Complete Tree Nodes
+### LeetCode 236. Lowest Common Ancestor of a Binary Tree            
+_input_: Given a binary tree and two given nodes p and q                   
+_output_: the lowest common ancestor (LCA) of two given nodes in the tree.           
+**[definition of LCA](https://en.wikipedia.org/wiki/Lowest_common_ancestor)** : The lowest common ancestor is defined between two nodes v and w as the lowest node in T that has both v and w as descendants (where we allow a node to be a descendant of itself).”          
+**corner case**: if root is null or root is p or q, return root          
+**assume p and q maybe not in the tree**: check if tree contains both p and q         
+if the input tree does not contain p or q, return null        
+boolean cover(TreeNode root, TreeNode p/q): if root = p return true, if root = null return false         
+return cover(root.left, p) || cover(root.right, p)          
+**find LCA for two nodes given p and q are both in the tree**:       
+**method 1**: check if left and right subtree contains p or q:         
+if p and q in different subtrees, return the root, else recursive on that left/right subtree         
+i. use cover function        
+if covers(root.left, p) && covers(root.left,q) return findLCA(root.left, p, q)
+if covers(root.right, p) && covers(root.right,q) return findLCA(root.right, p, q)       
+return root;
+ii. use findLCA(root, p, q) recursively        
+leftLCA = findLCA(root.left, p, q), rightLCA = findLCA(root.right, p, q)       
+if leftLCA != null and rightLCA != null return root         
+return leftLCA = null ? rightLCA : leftLCA           
+**method 2**: find the number of targetNodes in each subtree with its root node             
+use wrapper class Status(int numOfTargetNode, TreeNode ancestor)            
+use helper funciton Status LCAHelper(root, p, q), return  LCAHelper(root, p, q).ancestor                    
+```java
+if (root == null) return new Status(0, null);  
+Status leftResult = LCAHelper(root.left, p, q); 
+if (leftResult.numOfTargetNode == 2) return leftResult;
+Status rightResult = LCAHelper(root.right, p, q); 
+if (rightResult.numOfTargetNode == 2) return rightResult;
+int numOfTargetNode = leftResult.numOfTargetNode + rightResult.numOfTargetNode + (root == p ? 1 : 0) + (root == q ? 1 : 0);
+return new Status(numOfTargetNode, numOfTargetNode == 2 ? root : null)         
+```
+**method 3**: trace the path from p to root and path from q to root, find the intersection             
+i. search method: use DFSstack/DFSrecursion/BFSQueue         
+DFS Stack: add the before adding left/right child into the stack: map.put(node.left/right, node)           
+DFS Recursion/ BFS using queue to record the level of p and q
+use while (!parent.containsKey(p) || !parent.containsKey(q)) as condition to terminate the dfs search          
+ii. use map(node, parent) to store the path nodes of two paths           
+map.put(root, null) as default         
+iii. check intersection          
+a. use a set to store all nodes in path of p to root, check the first duplicate node in path of q to root           
+b. get the intersection of two linked lists (implemented using map)           
+get the depth of p and q, first traverse the longer list until two lists have the same count of nodes         
+traverse two lists at same step until find the same node         
+
+### LeetCode 222. Count Complete Tree Nodes             
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
 _input_: TreeNode root of a tree   _output_: the number of all nodes       
 **method 1**: brute force, count all the nodes of a binary tree (dfs: queue/ bfs: stack, recursion)       
