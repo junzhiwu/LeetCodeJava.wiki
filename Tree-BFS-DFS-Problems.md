@@ -1,6 +1,7 @@
 - [Traversal Problems](#b1)         
-- [Sum positions](#b2)         
-- [Change Position positions](#b3)   
+- [Find Problems](#b2)
+- [Sum Problems](#b3)         
+- [Change Position positions](#b4)   
 
 <a name="b1" />        
 
@@ -339,8 +340,9 @@ while (preStart < preorder.length)  // each time we iterate in pre order from le
    preNode = null //default or reset 
    preStart++ //update preStart
 ```
-        
+<a name="b2" />        
 
+## Find Problems         
 ### LeetCode 513. Find Bottom Left Tree Value         
 _input_: root of a tree, _output_: the bottom left tree value.       
 _corner case_: empty tree -> minimum  Integer      
@@ -365,7 +367,7 @@ each time traverse a level, get the max number and add it into the result list
 each time check the level of the traversed node, if the node is at a new level, add it into the result list,    
 else update(set) the ith level value with the current maximum         
 
-<a name="b2" />        
+<a name="b3" />        
 ## path sum problem        
 ### LeetCode 112. Path Sum II        
 _input_: root of a tree and integer target, _output_: true or false (there is a path with sum of target.       
@@ -373,8 +375,6 @@ _corner case_: empty tree -> false
 **method 1**: recursion with itself as function and parameter is the sum - Parentnode.val        
 if the node is a leaf node, return sum = node.val           
 **method 2**: iterative method           
-
-### LeetCode  next node in binary tree       
 
 ### LeetCode 113. Path Sum II      
 _input_: root of a tree and integer target, _output_: list of paths with sum of target.      
@@ -457,6 +457,9 @@ curSum   preSum   curSum - target     count   1  2  -1  -1  2,
 * space complexity最大深度 (list track 当前路径长度)，
 不知道parent，可以pass down value to child/loop up, 但比较麻烦，也可以pass up
 method 1
-二叉树上任意两个节点路径的最大值  124 Binary Tree Maximum Path Sum
+二叉树上任意两个节点路径的最大值  
     
+<a name="b4" />        
+## Change Problems           
+        
 
