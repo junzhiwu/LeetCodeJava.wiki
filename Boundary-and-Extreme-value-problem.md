@@ -105,7 +105,9 @@ for (int i = 0; i < words.length; i++)
 
 ### 228. Summary Ranges           
 _input_: a sorted integer array without duplicates           
-_output_: the summary of its ranges.          
+_output_: the summary of its ranges.      
+_example_: [0,1,2,4,5,7], return ["0->2","4->5","7"].          
+    
 
 
 ### 209. Minimum Size Subarray Sum    
