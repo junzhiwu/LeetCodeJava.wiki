@@ -435,9 +435,10 @@ helper(root.left, sum)
 helper(root.right, sum)         
 sum /= 10    
 ``` 
-**method 3**: DFS using stack<NodeWithPathSum> wrapper class NodeWithPathSum(node, pathSum)      
-essence: keep last updated sum when we traverse                       
+**method 3**: store node with its pathSum into a wrapper class NodeWithPathSum(node, pathSum)        
+i. preorder traversal using stack; ii. bfs using queue; iii. dfs using stack          
 ```java
+preorder traversal using stack          
 stack<NodeWithPathSum> stack, result = 0       
 stack.offerFirst(new NodeWithPathSum(root, root.val))      
 while (stack is not empty) 
@@ -446,6 +447,7 @@ while (stack is not empty)
     if pair.node.right is not null, stack.offerFirst(new Pair(pair.node.right, pair.pathSum * 10 + pair.node.val)  
     if pair.node.left is not null, stack.offerFirst(new Pair(pair.node.left, pair.pathSum * 10 + pair.node.val)      
 ```
+
 ### LeetCode 437. Path Sum III 起点不必是root          
 _constraint_: The path does not need to start or end at the root or a leaf, but it must go downwards (traveling only from parent nodes to child nodes).
 **method 1**: recursion       
