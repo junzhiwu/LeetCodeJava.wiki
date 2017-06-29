@@ -4,19 +4,8 @@ Useful method: HashMap, Two pointers and Union find
 
 ### 485. Max Consecutive Ones        
 
-### highest product of 3
-_input_: int array     
-_output_: find the highest product you can get from three of the integers
-_assume_: not sorted, length > 3
-**method 1**. brute force  O(n^3) time      
-select 3 from the array and get the product, then compare and get the maximum product:       
-**method 2**. better solution sort the array O(nlogn) time        
-largest sum: find the max 3 numbers => largest product: find max 3 number and 1 largest and 2 minimum number      
-redundant work: no need to sort the middle number (no need to sort the whole array)
-**method 3**. improved solution: O(n) time and O(1) space       
-just maintain max1,max2,max3,min1,min2 5 variables
 
-###  215. Kth Largest Element in an Array           
+### 215. Kth Largest Element in an Array           
 **method 1**: selection sort O(kn) time  and O(1) space                           
 repeat k times to find the largest element in the remaining array of size n - i, swap it with nums[i]       
 return nums[k - 1]        
@@ -32,8 +21,7 @@ else  find kth largest number in the left partition (size)
 ### 414. Third Maximum Number       
 _input_: an unsorted array.          
 _output_: the third maximum number in this array. If it does not exist, return the maximum number.        
-**assumption**: Note that it is the kth largest element in the sorted order, not the kth distinct element.         
-The time complexity must be in O(n).         
+**assumption**: the third maximum here means the third maximum distinct number.         
 **method 1**: first sort the array O(nlogn) time and O(1) space                    
 if len < 3 return max
 iterate from right to left and count the unique number, if count = 3 during iteration return         
@@ -45,13 +33,42 @@ if pq.size < 3 remove element until thre remains one element (largest) return pq
 iterate the array and add each number to the treeset, if size > 3, treeset.remove(treeset.first())       
 return treeset.size() == 3 ? treeset.first() : treeset.last()        
 **method 4**: use 3 variales O(n) time and O(1) space        
+```java
 max1, max2, max3 (avoid infinity => null)      
+iterate num in nums         
 if num repeat continue, 
 if max1 is null or met a number > num1  update max1 after store max1's original number to max2 after max3 = max2           
 else (num < max1) if max2 is null or num > num2: update max2 = num after store max2's original number to max3          
 else (num < max2) updae max3         
-return max3 = null? max : max3         
-**trick**: check is null use ==, not equals  
+return max3 = null? max : max3       
+```  
+**trick**: check is null use ==, not equals           
+
+###  628. Maximum Product of Three Numbers           
+_input_: int array     
+_output_: find the highest product you can get from three of the integers
+_assumption_:           
+The length of the given array will be in range [3,104]          
+All elements are in the range [-1000, 1000].          
+Multiplication of any three numbers in the input won't exceed the range of 32-bit signed integer.         
+**method 1**. brute force  O(n^3) time      
+select 3 from the array and get the product, then compare and get the maximum product:       
+**method 2**. better solution sort the array O(nlogn) time        
+return the larger one of nums[0]*nums[1]*nums[len-1] and nums[len-1]*nums[len-2]*nums[len-3]              
+redundant work: no need to sort the middle number (no need to sort the whole array)
+**method 3**. improved solution: O(n) time and O(1) space       
+just maintain max1,max2,max3,min1,min2 5 variables              
+**trick**: the max number or min number may have duplicates          
+```java
+max1, max2, max3 = -∞, min1, min2 = ∞
+iterate num in nums         
+    if max1 < num  update max1 = num after max3 = max2 and max2 = max1               
+    else if max2 < num update max2 = num after store max2's original number to max3          
+    else if max3 < num update max3 = num       
+    if min1 > num  update min1 = num after min2 = min1               
+    else if min2 > num update min2 = num
+return Math.max(min1*min2*max1, max1*max2*max3)       
+```
    
 ### 11. Container With Most Water    
 _input_:  non-negative integer array, each is a point (i, ai) with vertical lines intersect with x-axis  
