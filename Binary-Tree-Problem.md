@@ -164,5 +164,41 @@ leftmost path len = rightmost path len: the subtree is full tree and node count 
 leftmost path len > rightmost path len: nodes count = 1 +  countNode(root.left) + countNode(root.right)          
 **method 3**: 求左右子树的最左节点的深度        
 left_height = right_height: left subtree is complete, return 1 + (2 ^ leftHeight - 1) +countNodes(root.right)       
-leftHeight >rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) +countNodes(root.left)        
-     
+leftHeight >rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) +countNodes(root.left)       
+
+### LeetCode 617. Merge Two Binary Trees         
+_input_: Given two binary trees       
+_output_: merge them into a new binary tree and return the root node      
+_assumption_:       
+imagine that when you put one of them to cover the other           
+some nodes of the two trees are overlapped while the others are not.           
+The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node.          
+Otherwise, the NOT null node will be used as the node of new tree.            
+**method 1**: recursion, O(m) time and O(m) space             
+```java
+if t1/t2 is null return t2/t1;
+t1.val += t2.val;
+t1.left = mergeTrees(t1.left, t2.left);
+t1.right = mergeTrees(t1.right, t2.right);
+return t1;
+```
+m is minimum number of nodes from the two given trees.            
+The depth of the recursion tree can go up to m in the case of a skewed tree. In average case, depth is O(lgm)          
+**method 2**: iteration using dfs (stack) or bfs (queue)          
+change on t1, 
+```java
+if t1 == null return t2           
+stack<TreeNode[]> stack          
+stack.offerFirst({t1, t2});
+while (stack is not empty) {
+    TreeNode[] t = stack.pollFirst();
+    if (t[1] is null) continue; //if t2 is null continue, no change
+    t[0].val += t[1].val;//add t2.val
+   //if t1's child is null, t1.child = t2.child, no need to add
+    if (t[0].left is null) t[0].left = t[1].left  
+    else stack.offerFirst(new TreeNode[]{t[0].left, t[1].left});
+    if (t[0].right is null) t[0].right = t[1].right    
+    else stack.offerFirst(new TreeNode[]{t[0].right, t[1].right});
+}
+return t1;
+```
