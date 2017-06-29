@@ -36,11 +36,12 @@ TreeNode cur = root;
 while (cur != null || !stack.isEmpty()) {
     while (cur != null) {
         stack.offerFirst(cur);
-        cur = cur.left;
+        cur = cur.left; // go left
    }
+   //go up
    cur = stack.pollFirst();
    result.add(cur.val);
-   cur = cur.right;
+   cur = cur.right; // go right
 }
 ```
 **method 3**: Morris Traversal (build a [Threaded binary tree](https://en.wikipedia.org/wiki/Threaded_binary_tree))             
