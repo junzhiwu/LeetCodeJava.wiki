@@ -278,18 +278,23 @@ _assumption_: assume that duplicates do not exist in the tree.
 **idea**: first node in preOrder traversal is the root, no duplicate => position of root in inorder traversal           
 divide the tree into left and right subtree, recursive call           
 **method 1**: divide and conquer => find the root         
+```java
 basecase: if (preStart > preEnd || inStart > inEnd) return null; 
 get the root node: root = new TreeNode(preorder[preStart])                     
-get the index of root in inorder array and  count of nodes of left subtree: leftNumOfNode = indexOfRoot - inStart.             	       
+get the index of root in inorder array and  count of nodes of left subtree: leftSubTreeSize = indexInOrder - inStart.             	       
 half the range of search and recusively find the root of each subtrees                    
-root.left = helper(preorder, preStart + 1, preStart + leftNumOfNode, inorder, instart, indexOfRoot - 1)             
-root.right = helper(preorder, preStart + leftNumOfNode + 1, preEnd, inorder, indexOfRoot + 1, inEnd)   
+root.left = helper(preorder, preStart + 1, preStart + leftSubTreeSize, inorder, instart, indexOfRoot - 1)             
+root.right = helper(preorder, preStart + leftSubTreeSize + 1, preEnd, inorder, indexOfRoot + 1, inEnd)     
+```
 ii. use one index for preOrder          
+```java
 root.left = buildTree(preorder, indexOfRoot + 1, inorder, inStart, indexInOrder - 1);           
-root.right = buildTree(preorder, indexOfRoot + leftNumOfNode + 1, inorder, indexInOrder + 1, inEnd);             
+root.right = buildTree(preorder, indexOfRoot + leftSubTreeSize + 1, inorder, indexInOrder + 1, inEnd);           
+```  
 **method 2**: use hashmap to improve the index search to O(1) time          
 add <number, index> of inorder traversal into inMap         
 buildTree(preorder, preStart, preEnd, inMap, inStart, inEnd)          
+
 **method 3**: iteration using stack           
 ```
 while (preEnd >= 0)  // each time we iterate in post order from right to left (root, right, left)       
@@ -312,20 +317,24 @@ _assumption_: assume that duplicates do not exist in the tree.
 **idea**: last node in postOrder traversal is the root, no duplicate => position of root in inorder traversal           
 divide the tree into left and right subtree, recursive call           
 **method 1**: divide and conquer => find the root         
+```java
 basecase: if (preStart > preEnd || inStart > inEnd) return null; 
 get the root node: root = new TreeNode(preorder[preStart])                     
-get the index of root in inorder array and  count of nodes of left subtree: leftNumOfNode = indexOfRoot - inStart.             	       
+get the index of root in inorder array and  count of nodes of left subtree: leftSubTreeSize = indexInOrder - inStart.             	       
 half the range of search and recusively find the root of each subtrees                    
-root.left = helper(inorder, inStart, indexInOrder - 1, postorder, postStart, postStart + leftNumOfNode - 1);             
-root.right = helper(inorder, indexInOrder + 1, inEnd, postorder, postStart + leftNumOfNode, postEnd - 1);      
+root.left = helper(inorder, inStart, indexInOrder - 1, postorder, postStart, postStart + leftSubTreeSize - 1);             
+root.right = helper(inorder, indexInOrder + 1, inEnd, postorder, postStart + leftSubTreeSize, postEnd - 1);      
+```
 ii. use one index for preOrder           
-root.left = buildTree(inorder, inStart, indexInOrder - 1, postorder, indexOfRoot -  rightNumOfNode - 1);         
+```java        
+int rightSubTreeSize = inEnd - indexInOrder;
+root.left = buildTree(inorder, inStart, indexInOrder - 1, postorder, indexOfRoot -  rightSubTreeSize - 1);         
 root.right = buildTree(inorder, indexInOrder + 1, inEnd, postorder, indexOfRoot - 1);          
+```
 **method 2**: use hashmap to improve the index search to O(1) time          
 add <number, index> of inorder traversal into inMap         
 buildTree(inMap, inStart, preEnd, postorder, postStart, postEnd)          
 **method 3**: iteration using stack         
-**method 3**: iterative method       
 ```
 while (preStart < preorder.length)  // each time we iterate in pre order from left to right (root, left, right)       
    while the stack is not empty and  we get to the left leaf node (stack.peek = inorder[inStart])
