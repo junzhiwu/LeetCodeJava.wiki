@@ -103,8 +103,12 @@ for (int i = 0; i < words.length; i++)
         index = i       
 ```
 
+### 228. Summary Ranges           
+_input_: a sorted integer array without duplicates           
+_output_: the summary of its ranges.          
 
-### P209. Minimum Size Subarray Sum    
+
+### 209. Minimum Size Subarray Sum    
 _input_:  an array of n positive integers and a positive integer target
 _output_: the minimal length of a contiguous subarray of which the sum ≥ s   
 _corner case_: if there isn't one, return 0 instead     
