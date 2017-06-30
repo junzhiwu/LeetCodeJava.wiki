@@ -301,3 +301,7 @@ public boolean remove(Object o) {
     return true;
 }
 ```
+### java library       
+```java    
+PriorityQueue<Map.Entry<Integer, Integer>> maxHeap = new PriorityQueue<>((a, b) -> (b.getValue() - a.getValue()));
+```
