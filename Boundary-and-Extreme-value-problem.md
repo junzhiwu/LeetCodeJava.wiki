@@ -11,13 +11,17 @@ Children with a higher rating get more candies than their neighbors.
 _corner case_:  null input or len = 1 —> return 0            
 **method 1**: O(kn) time ,k is the number of student that has less score the left child         
 first pass: give each child one candy            
-second pass (from left to right) : if the child has score larger than both sides, give the max(l,r) + 1 to the child, else if only has more score than the first child, add one candy, else no candy            
-third pass (from right to left) : if the child has score larger than both sides, give the max(l,r) + 1 to the child, else if only has more score than the first child, add one candy, else no candy            
+second pass (from left to right):           
+if the child has score larger than both sides, give the max(l,r) + 1 to the child,          
+else if only has more score than the first child, add one candy, else no candy            
+third pass (from right to left):          
+if the child has a score larger than both sides, give the max(l,r) + 1 to the child,          
+else if only has more score than the first child, add one candy, else no candy            
 get the max number of the two arrays, then add the sum to return            
 **method 2**: 如果从左往右是递增的话，O(N) time 解决问题，问题出在递减的情况，从右往左扫就是递增了            
 new array candy first pass: give each child one candy            
-2nd pass (from left to right) : if the child has score larger than left side, add one            
-3rd pass (from right to left) : if the child has score larger than right side, num = max(candy[i], candy[i+1]+1)                                                            
+2nd pass (from left to right): if the child has score larger than left side, add one            
+3rd pass (from right to left): if the child has score larger than right side, num = max(candy[i], candy[i+1]+1)                                                                  
 get the sum of the candy array               
 **method 3**: [observe local min/max and slope, count steps O(n) time and O(1) space](https://leetcode.com/articles/candy/#approach-2-using-two-arrays-accepted)            
 ```java
