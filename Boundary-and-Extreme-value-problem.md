@@ -17,14 +17,33 @@ get the max number of the two arrays, then add the sum to return
 **method 2**: 如果从左往右是递增的话，O(N)解决问题，问题出在递减的情况，从右往左扫就是递增了            
 new array candy first pass: give each child one candy            
 2nd pass (from left to right) : if the child has score larger than left side, add one            
-3rd pass (from right to left) : if the child has score larger than right side, num = max(candy[i], candy[i+1]+1)                                                 
-get the sum of the candy array
-method 3: 
-1. the rating is equal to the previous one -> give 1 candy.
-2. the rating is greater than the previous one -> give him (previous + 1) candies.
-3. the rating is less than the previous one -> don't know what to do yet, let's just count the number of such consequent cases.
-When we enter 1 or 2 condition we can check our count from 3. If it's not zero then we know that we were descending before and we have everything to update our total candies amount: number of children in descending sequence of raitings - coundDown, number of candies given at peak - prev (we don't update prev when descending). Total number of candies for "descending" children can be found through arithmetic progression formula (1+2+...+countDown). Plus we need to update our peak child if his number of candies is less then or equal to countDown.
-
+3rd pass (from right to left) : if the child has score larger than right side, num = max(candy[i], candy[i+1]+1)                                                            
+get the sum of the candy array               
+**method 3**: [observation -> localMinMax using slope and count steps O(n) time and O(1) space](https://leetcode.com/articles/candy/#approach-2-using-two-arrays-accepted)            
+```java
+int count(int n)   
+   return (n * (n + 1)) / 2;
+    
+int candy(int[] ratings) {
+   if (ratings.length <= 1)  return ratings.length;
+   int candies = 0, up = 0, down = 0, old_slope = 0;
+   for (int i = 1; i < ratings.length; i++) {
+       //check new change trending
+       int new_slope = (ratings[i] > ratings[i - 1]) ? 1 : (ratings[i] < ratings[i - 1] ? -1 : 0);
+       if ((old_slope > 0 && new_slope == 0) || (old_slope < 0 && new_slope >= 0)) {
+           candies += count(up) + count(down) + Math.max(up, down); //update for new slop = 0 since the difference of up
+           up = 0;
+           down = 0;
+       }
+       if (new_slope > 0) up++;
+       if (new_slope < 0) down++;
+       if (new_slope == 0) candies++;
+       old_slope = new_slope;
+   }
+   candies += count(up) + count(down) + Math.max(up, down) + 1;
+   return candies;
+}
+```         
 
 ### 485. Max Consecutive Ones        
 
