@@ -4,6 +4,7 @@ dfs/bfs
 top-down      
 bottom up       
 
+## Tree's Property            
 ### 100 Same Tree 
 _input_: Given two binary trees                 
 _output_: check if they are equal or not.             
@@ -142,7 +143,7 @@ store all nodes in path of p to root, check the first duplicate node in path of 
 b. get the intersection of two linked lists (implemented using map)           
 get the depth of p and q, first traverse the longer list until two lists have the same count of nodes         
 traverse two lists at same step until find the same node         
-**follow up**:        
+**follow up**:          
 ### 235. Lowest Common Ancestor of a Binary Search Tree
 **another method**: use the comparision between value of traversed node with p and q         
 ```java
@@ -166,6 +167,8 @@ leftmost path len > rightmost path len: nodes count = 1 +  countNode(root.left) 
 left_height = right_height: left subtree is complete, return 1 + (2 ^ leftHeight - 1) +countNodes(root.right)       
 leftHeight >rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) +countNodes(root.left)       
 
+### 
+## reorder binary tree          
 ### LeetCode 617. Merge Two Binary Trees         
 _input_: Given two binary trees       
 _output_: merge them into a new binary tree and return the root node      
