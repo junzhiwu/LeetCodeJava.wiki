@@ -4,6 +4,7 @@
 ### LinkedHashMap          
 
 ### TreeMap           
+[TreeMap sort using its values](https://stackoverflow.com/questions/2864840/treemap-sort-by-value)                        
 
 
 ## [Set](http://www.programcreek.com/2013/03/hashset-vs-treeset-vs-linkedhashset/)       
