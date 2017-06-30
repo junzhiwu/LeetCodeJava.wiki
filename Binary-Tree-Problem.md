@@ -42,9 +42,11 @@ _assumption_:
 A subtree of s is a tree consists of a node in s and all of this node's descendants.           
 The tree s could also be considered as a subtree of itself.             
 **method 1**: check every subtree if it is t or has a subtree of t                       
+```java
 if s is null and t is null return true        
 if t is null or t is null return false          
-return isSame(s,t) || isSubtree(s.left, t) || isSubtree(s.right, t)            
+return isSame(s,t) || isSubtree(s.left, t) || isSubtree(s.right, t)    
+```    
 **method2**: (606) Construct preorder traversal String of s and t, check if sStr contains tStr          
 i. recursion using boolean variable isLeft        
 ```java
