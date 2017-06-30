@@ -369,13 +369,14 @@ l2.next = merge(l2.next, l1)
 ```
 ### 23 merge k sorted list 
 _input_: array of ListNode[lists], each element is a head node of a sorted singly linked list
-_output_:  ListNode  newHeader of the merged linked list  
-**method 1**. each time merge two list node, O(k^2n) time and O(kn) space          
+_output_:  ListNode  newHeader of the merged linked list          
+**method 1**: merge all the elements then sort O(knlog(kn)) n is the average size of each list                    
+**method 2**. each time merge two list node, O(nk^2) time and O(1) space          
 not good especially for the late merge, with one much longer than the other         
-**method 2**: iterate the array O(nk^2)time and O(k) space                     
+**method 3**: iterate the array O(nk^2)time and O(k) space                     
 go through k head element among the array and find the minimum element       
 update the min node to its next       
-**method 3**: divide and conquer         
+**method 4**: divide and conquer O(knlogk) time and O(kn) space                
 base case: if lists = null, lists.length = 0 return null, if lists.length = 1 return lists[0]        
 each time divide the array into two parts        
 DC1: l1 = merge(lists[left, mid])  and l2 = merge(lists[mid + 1, right])        
@@ -391,7 +392,7 @@ while (len > 1) {
 }
 return lists[0];
 ```
-**method 4**: use minHeap O(nkLogk) time and O(k) space           
+**method 5**: use minHeap O(knlogk) time and O(k) space           
 each time insert the head node of k lists into the minHeap, if the list is null , skip                   
 extract the min node, insert back min.next (not null) into heap            
 until the heap is empty         
@@ -402,7 +403,7 @@ PriorityQueue(int initialCapacity, Comparator<? super E> comparator)
 the constructor is initialized with capacity and compare rule.          
 3) Java anonymous class is used to simply create and use this comparator           
 4) The node inside list could be null          
-5) PriorityQueue use poll() method to pop out its first element          
+5) PriorityQueue use poll() method to pop out its first element              
      
   
 <a name="l5" />    
