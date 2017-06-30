@@ -34,7 +34,57 @@ while both stack are not null   pollFirst pstack and qstack,
      if pn.left not null: pstack.offerFirst(pn.left); 
      if qn.left not null: qstack.offerFirst(qn.left) check size   
 return pstack.size() = qstack.size()
-```  
+```   
+### 572. Subtree of Another Tree          
+_input_: Given two non-empty binary trees s and t                   
+_output_: whether tree t has exactly the same structure and node values with a subtree of s.        
+_assumption_:        
+A subtree of s is a tree consists of a node in s and all of this node's descendants.           
+The tree s could also be considered as a subtree of itself.             
+**method 1**: check every subtree if it is t or has a subtree of t                       
+if s is null and t is null return true        
+if t is null or t is null return false          
+return isSame(s,t) || isSubtree(s.left, t) || isSubtree(s.right, t)            
+**method2**: (606) Construct preorder traversal String of s and t, check if sStr contains tStr          
+i. recursion using boolean variable isLeft        
+```java
+getPreorder(TreeNode root, boolean isLeft)
+if (root == null) {
+    if (isLeft) return "lnull";
+    else return "rnull";
+}
+return "#" + root.val + " " + preorder(root.left, true) + " " +preorder(root.right, false);
+```
+ii. recursion without checking if it's left/right node          
+```
+getPreorder(TreeNode root, StringBuilder sb)
+if (cur == null) {
+ sb.append(",#"); 
+} else {
+   sb.append("," + cur.val);
+   serialize(cur.left, res);
+   serialize(cur.right, res);
+}
+```
+iii. use iteration using stack         
+```java
+getPreOrder(TreeNode root) 
+StringBuilder sb = new StringBuilder();
+Deque<TreeNode> stack = new LinkedList<TreeNode>();
+stack.offerFirst(s);
+while (!stack.isEmpty()) {
+    TreeNode node = stack.pollFirst();
+    if (node == null) {
+        sb.append(", #"); // Appending # in order to handle same values but not subtree cases
+    } else {    
+        sb.append("," + node.val);
+        stack.offerFirst(node.right);    
+        stack.offerFirst(node.left);  
+    }
+}
+return sb.toString();
+```
+
 ### 101 Symmetric Tree 
 _input_: TreeNode root           
 _output_: boolean true or false       
