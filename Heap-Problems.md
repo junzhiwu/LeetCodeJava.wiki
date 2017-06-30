@@ -3,7 +3,7 @@ ii. a heap is a good choice for computing the k largest(minHeap) and k smlalest(
       
 ```java
 //java 7
-PriorityQueue<String> minHeap = new PriorityQueue<>(k, new Comparator<String>(){
+PriorityQueue<String> minHeap = new PriorityQueue<>(k, new Comparator<String>(){ // specify a custorm comparator in the heap constructor
     public int compare(String s1, String s2) {
         return Integer.compare(s1.legngth(), s2.length());
     }
@@ -14,6 +14,7 @@ PriorityQueue<ListNode> pq = new PriorityQueue<ListNode>(new Comparator<ListNode
         return l1.val - l2.val;
     }
 });
+// key methods: add(), peek() and poll(), the latter two return null whent he heap is empty.
 ```    
 Java7和Java8不太一样，Java8在传入comparator不再需要给定size。          
 We can use Queue interface to implement PriorityQueue, can we use List?        
