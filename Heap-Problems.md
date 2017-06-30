@@ -58,8 +58,18 @@ PriorityQueue(int initialCapacity, Comparator<? super E> comparator)
 the constructor is initialized with capacity and compare rule.          
 3) Java anonymous class is used to simply create and use this comparator           
 4) The node inside list could be null          
-5) PriorityQueue use poll() method to pop out its first element              
+5) PriorityQueue use poll() method to pop out its first element        
 
+### sort a k increasing-decreasing array         
+_input_: a array that elements increase up to a certain index then decrease, repeate k times        
+_output: the sorted array       
+**method 1**: sort the array without taking advantage of k increasing-decreasing property         
+O(nlogn) time and O(1) space, n is the size of the input array        
+**method 2**: if k is significantly smaller than n, reverse the order of decreasing subarray, then merge         
+use a boolean flag to check if the subarray is decreasing or increasing            
+subList(int fromIndex, int toIndex)         
+Returns a view of the portion of this list between the specified fromIndex, inclusive, and toIndex, exclusive.           
+ 
 ### 215. Kth Largest Element in an Array        
 _input_: an unsorted array.          
 _output_: Find the kth largest element         
