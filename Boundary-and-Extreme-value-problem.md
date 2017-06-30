@@ -1,6 +1,30 @@
 The extreme value is calculated within a range by two ends, use two pointers (when to move)   
 search and check duplicate: use HashTable (additional space) to improve time complexity       
-Useful method: HashMap, Two pointers and Union find          
+Useful method: HashMap, Two pointers, and Union find          
+
+### 135 candy         
+_input_: an integer array representing scores of children           
+_output_: the minimum sum of candy you give according to the score          
+_requirements_:            
+Each child must have at least one candy.            
+Children with a higher rating get more candies than their neighbors.            
+_corner case_:  null input or len = 1 —> return 0            
+**method 1**: O(kn) time ,k is the number of student that has less score the left child         
+first pass: give each child one candy            
+second pass (from left to right) : if the child has score larger than both sides, give the max(l,r) + 1 to the child, else if only has more score than the first child, add one candy, else no candy            
+third pass (from right to left) : if the child has score larger than both sides, give the max(l,r) + 1 to the child, else if only has more score than the first child, add one candy, else no candy            
+get the max number of the two arrays, then add the sum to return            
+**method 2**: 如果从左往右是递增的话，O(N)解决问题，问题出在递减的情况，从右往左扫就是递增了            
+new array candy first pass: give each child one candy            
+2nd pass (from left to right) : if the child has score larger than left side, add one            
+3rd pass (from right to left) : if the child has score larger than right side, num = max(candy[i], candy[i+1]+1)                                                 
+get the sum of the candy array
+method 3: 
+1. the rating is equal to the previous one -> give 1 candy.
+2. the rating is greater than the previous one -> give him (previous + 1) candies.
+3. the rating is less than the previous one -> don't know what to do yet, let's just count the number of such consequent cases.
+When we enter 1 or 2 condition we can check our count from 3. If it's not zero then we know that we were descending before and we have everything to update our total candies amount: number of children in descending sequence of raitings - coundDown, number of candies given at peak - prev (we don't update prev when descending). Total number of candies for "descending" children can be found through arithmetic progression formula (1+2+...+countDown). Plus we need to update our peak child if his number of candies is less then or equal to countDown.
+
 
 ### 485. Max Consecutive Ones        
 
