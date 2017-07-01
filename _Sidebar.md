@@ -34,6 +34,7 @@
 * [Heap Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Heap-Problems)     
 
 **Tree Problems**
+* [Tree Background knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-Background-Knoledge)
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
 * [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems)     
 * [Trier Problems]()     
