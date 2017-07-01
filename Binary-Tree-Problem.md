@@ -1,10 +1,19 @@
-### idea:  
+- [Check problems](#b1)         
+- [Get depth](#b2)
+- [Get specific node](#b3)
+- [Count the nodes](#b4)         
+- [Change Position positions](#b4)   
+
+
+## Traversal Problems  ### idea:  
 > recursion: left/right subtree, use helper function   
 dfs/bfs      
 top-down      
 bottom up       
 
-## Tree's Property            
+<a name="b1" />  
+
+## check symmetric, same, subtree                                 
 ### 100 Same Tree 
 _input_: Given two binary trees                 
 _output_: check if they are equal or not.             
@@ -104,6 +113,19 @@ queue: each time pollFirst the left, right node, then offerLast left.left, right
 deque: enquque and dequeue from two sides         
 each time left = pollFirst(), right = pollLast(), then offerFirst left.right, left.left,right.left, right.right                   
 
+### 110. Balanced Binary Tree     
+_input_: TreeNode root        
+_output_: boolean true or false (diff of left/right subtree <= 1)       
+_corner case:_ null input -> true   
+**method 1**: top down check         
+recursively get the height of left/right subtree       
+check if their difference <= 1 and left/right subtree is balanced        
+**method 2**: bottom up check O(n) time O(n) space                   
+from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we just return -1 instead of height      
+//or use a warpper class to get boolean (isBalanced) and height          
+
+<a name="b2" />  
+
 ### 104. Maximum Depth of Binary Tree
 _input_: the root of a binary tree      
 _output_: the maximum depth of the tree, i.e., the number of nodes along the longest path from the root node down to the farthest leaf node.       
@@ -137,16 +159,8 @@ if at least one is empty, return the larger one + 1
      if (root.right = null) return 1+ minLeftDepth   //longer path
      return 1 + Math.min(minLeftDepth,minRightDepth)
 ```
-### 110. Balanced Binary Tree     
-_input_: TreeNode root        
-_output_: boolean true or false (diff of left/right subtree <= 1)       
-_corner case:_ null input -> true   
-**method 1**: top down check         
-recursively get the height of left/right subtree       
-check if their difference <= 1 and left/right subtree is balanced        
-**method 2**: bottom up check O(n) time O(n) space                   
-from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we just return -1 instead of height      
-//or use a warpper class to get boolean (isBalanced) and height          
+
+<a name="b3" />  
 
 ### LeetCode 236. Lowest Common Ancestor of a Binary Tree            
 _input_: Given a binary tree and two given nodes p and q                   
@@ -206,20 +220,23 @@ if (root.val > Math.max(p.val,q.val)) return lowestCommonAncestor(root.left,p,q)
 return root;
 ```
 
+<a name="b4" />  
+
 ### LeetCode 222. Count Complete Tree Nodes             
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
 _input_: TreeNode root of a tree   _output_: the number of all nodes       
 **method 1**: brute force, count all the nodes of a binary tree (dfs: queue/ bfs: stack, recursion)       
 not use the property of complete binary tree        
 **method 2**: divide and conquer: check leftmost and rightmost path       
-find the full subtreeget the full subtree and add number: 分别求左右最深节点的深度           
-leftmost path len = rightmost path len: the subtree is full tree and node count = 1 >>left_height -1,      
-leftmost path len > rightmost path len: nodes count = 1 +  countNode(root.left) + countNode(root.right)          
+find the full subtree get the full subtree and add number: 分别求左右最深节点的深度           
+if leftmostPathLen = rightmostPathLen: the subtree is full tree and node count = 1 >>left_height - 1,      
+if leftmostPathLen > rightmostPathLen: nodes count = 1 + countNode(root.left) + countNode(root.right)          
 **method 3**: 求左右子树的最左节点的深度        
-left_height = right_height: left subtree is complete, return 1 + (2 ^ leftHeight - 1) +countNodes(root.right)       
-leftHeight >rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) +countNodes(root.left)       
+if leftHeight = rightHeight: left subtree is complete, return 1 + (2 ^ leftHeight - 1) + countNodes(root.right)       
+if leftHeight > rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) + countNodes(root.left)       
 
-### 
+<a name="b5" />  
+
 ## reorder binary tree          
 ### LeetCode 617. Merge Two Binary Trees         
 _input_: Given two binary trees       
