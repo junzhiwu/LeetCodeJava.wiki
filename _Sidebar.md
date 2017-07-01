@@ -36,18 +36,14 @@
 **Tree Problems**
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
 * [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems)     
-* [Topological Sort Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Topological-Sort-Problems)     
-* [Union Find Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Union-Find-Problems)     
 * [Trier Problems]()     
 * [Segment Tree Problems]()     
    
 
 **Graph Problems**       
 * [DFS/BFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
-
-**Union Find Problems**       
-* [BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/LinkedList-sorting-problems)
-* [Union Find Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Union-Find-Problems)
+* [Topological Sort Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Topological-Sort-Problems)     
+* [Union Find Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Union-Find-Problems)     
 
 **Backtracking Problems**
 * [Backtracking Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems) 
