@@ -468,7 +468,10 @@ while (stack is not empty)
 ```
 
 ### LeetCode 437. Path Sum III 起点不必是root          
-_constraint_: The path does not need to start or end at the root or a leaf, but it must go downwards (traveling only from parent nodes to child nodes).          
+_input_: a binary tree in which each node contains an integer value.            
+_output_: the number of paths that sum to a given value.          
+_assumption and constraint_: The path does not need to start or end at the root or a leaf, but it must **go downwards (traveling only from parent nodes to child nodes)**.          
+The tree has no more than 1,000 nodes and the values are in the range -1,000,000 to 1,000,000.        
 **method 1**: modify method in path II: check the sublist of path to a node                    
 ```java
 int helper(root, sum, hasStarted) {
@@ -518,9 +521,65 @@ int helper(root, sum, hasStarted) {
     //if already start, check if current value is that last remainder and check further path      
     return (sum == root.val? 1 : 0) + helper(root.left, sum - root.val, true) + helper(root.right, sum - root.val, true); 
 ```
+**Follow up**:          
+### the max path sum on the subsection of complete path from root to leaf       
+_input_: a binary tree in which each node contains an integer value.            
+_output_: max path sum.          
+_assumption and constraint_: The path does not need to start or end at the root or a leaf, but it **must go downwards (traveling only from parent nodes to child nodes)**.          
+**essence**: use a global max, no need to use list to store path,             
+pass down value to child instead of look up (not given parent node)          
+**trick**: when to update the max, when to return the current result               
+recursion: return max of subtree rooted at current node O(n) time and O(1) space             
+```java
+if root == null return Integer.MIN_VALUE;
+int[] max = {Integer.MIN_VALUE}; //use array[1] as a reference to a integer to update  
+helper(root, max);
+return max[0];
 
-### 二叉树上任意两个节点路径的最大值            
-
+int helper(TreeNode root, int[] max) 
+if root == null return 0;
+int left = helper(root.left, max), right = helper(root.right, max);
+max[0] = Math.max(max[0], Math.max(left, right) + root.val);
+return Math.max(left, right) + root.val;
+```
+**follow up**: max path sum from any node to any node        
+### 124. Binary Tree Maximum Path Sum            
+_input_: root of a binary tree       
+_output_: maximum path sum.                
+_corner case_: empty tree -> 0      
+**assumption**:  a path is defined as any sequence of nodes from some starting node to any node in the tree along the parent-child connections. The path must contain at least one node and does not need to go through the root.
+**method 1**: recursion with global max or int[] max as a parameter        
+computes the maximum path sum with current node as LCA, update maximum if necessary         
+returns the maximum sum of the path that can be extended to input node's parent.       
+```java
+if (root == null) return Integer.MIN_VALUE;
+int[] max = {Integer.MIN_VALUE};
+helper(root, max);
+return max[0];
+int helper(TreeNode root, int[] max) 
+if root == null return 0;
+int left = helper(root.left, max), right = helper(root.right, max); //maxSum of leftpath and right path(pass down) 
+left = Math.max(left, 0);//if < 0, return 0, do not need that subtree  
+right = Math.max(right, 0);
+max[0] = Math.max(max[0], left + right + root.val) //update the current maxSum        
+return Math.max(left, right) + root.val; //return the max path 
+```
+**follow up**:           
+### max sum path from leaf node to other leaf node         
+**trick**: update when meet a leaf node, return the larger path sum and check null first       
+```java
+global max = 0;
+helper(root);
+return max;
+int helper(TreeNode root) 
+if root == null return 0;
+int left = helper(root.left, max), right = helper(root.right);
+if (root.left != null && root.right != null) 
+    max = Math.max(left + right + root.val, max);
+if (root.left == null) return root.val + right;
+if (root.right == null) return root.val + left;
+return Math.max(left, right) + root.val;
+```
 
 ### LeetCode 404. Sum of Left Leaves     
 _input_: TreeNode root, _output_:  sum of all left leaves in a given binary tree.       
