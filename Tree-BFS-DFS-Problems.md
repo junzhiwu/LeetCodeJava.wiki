@@ -423,9 +423,18 @@ helper(root, sum, result, list)
      if root.right is not null helper(root.right, sum - root.val, result, list)
      list.remove(list.size() - 1)      
 ```      
-**method 2** : iterative method       
-essence: keep last updated sum when we iterate to the next level, use a pair structure (node, current value)   
-
+**method 2** : iteration using stack        
+modify the method 2 in Path Sum 1           
+```java
+use a list  
+if cursor node != null, list.add(cur.val) with tmpSum update: tmpSum += cur.val 
+if cursor node is leaf node and tmpSum = sum: result.add(new LinkedList(list)) //mutable   
+when backTrack, 
+    pre = stack.pollFirst()
+    tmpSum -= cur.val
+    list.remove(list.size() - 1) 
+    cur = null
+```   
 ### LeetCode 129. Sum Root to Leaf Numbers         
 _input_: root of a tree and integer target, _output_: sum of all paths       
 _corner case_: empty tree -> 0      
@@ -459,42 +468,48 @@ while (stack is not empty)
 ```
 
 ### LeetCode 437. Path Sum III 起点不必是root          
-_constraint_: The path does not need to start or end at the root or a leaf, but it must go downwards (traveling only from parent nodes to child nodes).
-**method 1**: recursion       
-```
+_constraint_: The path does not need to start or end at the root or a leaf, but it must go downwards (traveling only from parent nodes to child nodes).          
+**method 1**: recursion: #path start from root + #start from root.left + #start from root.right       
+```java
 pathSum(root, sum)
     base case if root = null return 0
-    return  pathSum(root.left,sum) + pathSum(root.right,sum) + pathSumFrom (root, sum)
+    return  pathSum(root.left, sum) + pathSum(root.right,sum) + pathSumFrom (root, sum)
 pathSumFrom(root, sum)
     base case if root = null return 0
     return  (root.val = sum? 1: 0)+ pathSumFrom(root.left,sum - root.val) + pathSumFrom(root.right,sum-root.val) 
 ```
-method 2: use hashMap,类似sum2
-* using HashMap to store ( key : the prefix sum, value : how many ways get to this prefix sum)
-* whenever reach a node, we check if prefix sum - target exists in hashmap or not, if it does, we added up the ways of prefix sum - target into res.
-For instance : in one path we have 1,2,-1,-1,2, then the prefix sum will be: 1, 3, 2, 1, 3, let's say we want to find target sum is 2, then we will have{2}, {1,2,-1}, {2,-1,-1,2} and {2}ways.
-* preSum map<sum,count>, map.put(0,1)
-* helper(root, curSum = 0, target, map)
-    * if root = null, return 0
-    * curSum += root.val, count = map.getOrDefault(curSum - target, 0)
-    * map.put(curSum, map.getOrDefault(curSum,0)+1)
-    * count += helper(root.left,curSum, target, map) + helper(root.right, curSum, target, map)
-    * map.put(curSum, map.get(curSum)-1)
-curSum   preSum   curSum - target     count   1  2  -1  -1  2, 
-0              0, 1                                             0
-1                                      -1                        0 
-3              0:1, 1: 1             1                       1
-2              0:1, 1:1, 3:1      0                        2
-1              0:1,1:1,2:1,3:1   -1                     2
-3              0:1,1:2.2:13:1   1                       3
+method 2: use map<sum, #path with the sum>,        
+for each node, we check if sum - target exists in hashmap, count = map.get(target - sum)            
+For instance : in one path we have 1,2,-1,-1,2, then the prefix sum will be: 1, 3, 2, 1, 3, target = 2,          
+we will have {2}, {1,2,-1}, {2,-1,-1,2} and {2} ways.            
+```java
+map<sum,count>;  map.put(0,1);
+helper(root, target, map, 0)
+int helper(root, target, map, curSum)
+    if root = null, return 0
+    curSum += root.val,     
+    int count = map.getOrDefault(curSum - target, 0)
+    map.put(curSum, map.getOrDefault(curSum, 0) + 1)
+    count += helper(root.left, curSum, target, map) + helper(root.right, curSum, target, map)
+    map.put(curSum, map.get(curSum)-1)
+    return count  
+curSum     curSum      curSum - target     count   1  2  -1  -1  2, 
+0            0                               0
+1            1              -1               0 
+3      map(0:1, 1:1)        1                1
+2      0:1, 1:1, 3:1        0                2
+1     0:1,1:1,2:1,3:1      -1                2
+3     0:1,1:2.2:1,3:1       1                4
+```
+**method 3**: either the path has not started from a node, or it goes all the way to leaves          
+```java
+int helper(root, sum, hasStarted) {
+    if root is null return 0;
+    if (!hasStarted) return helper(root, sum, true) + helper(root.left, sum, false) + helper(root.right, sum, false)     
+    return helper(root.left, sum - root.val, true) + helper(root.right, - root.val, true) + (sum == 0? 1 : 0); 
+```
+### 二叉树上任意两个节点路径的最大值            
 
-* 对每个点都需要一个check函数，路径长度，只增加time complexity，不改变 space complexity
-* 从当前点往上，前面的点可能不包含，当前点一定包含
-* time complexity 是O(n * 平均高度（不一定是logn)），
-* space complexity最大深度 (list track 当前路径长度)，
-不知道parent，可以pass down value to child/loop up, 但比较麻烦，也可以pass up
-method 1
-二叉树上任意两个节点路径的最大值           
 
 ### LeetCode 404. Sum of Left Leaves     
 _input_: TreeNode root, _output_:  sum of all left leaves in a given binary tree.       
