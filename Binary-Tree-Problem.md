@@ -5,7 +5,8 @@
 - [Change Position positions](#b4)   
 
 
-## Traversal Problems  ### idea:  
+## Traversal Problems       
+### idea:  
 > recursion: left/right subtree, use helper function   
 dfs/bfs      
 top-down      
@@ -222,7 +223,7 @@ return root;
 
 <a name="b4" />  
 
-### LeetCode 222. Count Complete Tree Nodes             
+### 222. Count Complete Tree Nodes             
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
 _input_: TreeNode root of a tree   _output_: the number of all nodes       
 **method 1**: brute force, count all the nodes of a binary tree (dfs: queue/ bfs: stack, recursion)       
