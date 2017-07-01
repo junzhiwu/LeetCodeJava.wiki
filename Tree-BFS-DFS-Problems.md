@@ -591,8 +591,8 @@ if the node is null return 0
 result = 0
 if the node's left child node is not null
     if the node's left child is a leaf node, we add its value to result    
-    else result = result + sumLeftLeaf(node.left)
-result = result + sumLeftLeaf(node.right)
+    else result += sumLeftLeaf(node.left)
+result += sumLeftLeaf(node.right)
 return result
 ```     
 **method 2**: BFS/DFS (use queue or stack)     
@@ -602,7 +602,6 @@ iterate the tree
 if the node.left is a left leaf node, we do not need to add it       
 if the node.right is a leaf node, we do not need to add it           
 
-    
 <a name="b4" />        
 
 ## Change Problems           
