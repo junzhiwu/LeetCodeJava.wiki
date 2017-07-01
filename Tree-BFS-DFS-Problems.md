@@ -469,16 +469,14 @@ while (stack is not empty)
 
 ### LeetCode 437. Path Sum III 起点不必是root          
 _constraint_: The path does not need to start or end at the root or a leaf, but it must go downwards (traveling only from parent nodes to child nodes).          
-**method 1**: recursion: #path start from root + #start from root.left + #start from root.right       
+**method 1**: modify method in path II: check the sublist of path to a node                    
 ```java
-pathSum(root, sum)
-    base case if root = null return 0
-    return  pathSum(root.left, sum) + pathSum(root.right,sum) + pathSumFrom (root, sum)
-pathSumFrom(root, sum)
-    base case if root = null return 0
-    return  (root.val = sum? 1: 0)+ pathSumFrom(root.left,sum - root.val) + pathSumFrom(root.right,sum-root.val) 
+int helper(root, sum, hasStarted) {
+    if root is null return 0;
+    if (!hasStarted) return helper(root, sum, true) + helper(root.left, sum, false) + helper(root.right, sum, false)     
+    return helper(root.left, sum - root.val, true) + helper(root.right, - root.val, true) + (sum == 0? 1 : 0); 
 ```
-method 2: use map<sum, #path with the sum>,        
+**method 2**: use map<sum, #path with the sum>,        
 for each node, we check if sum - target exists in hashmap, count = map.get(target - sum)            
 For instance : in one path we have 1,2,-1,-1,2, then the prefix sum will be: 1, 3, 2, 1, 3, target = 2,          
 we will have {2}, {1,2,-1}, {2,-1,-1,2} and {2} ways.            
@@ -501,13 +499,26 @@ curSum     curSum      curSum - target     count   1  2  -1  -1  2,
 1     0:1,1:1,2:1,3:1      -1                2
 3     0:1,1:2.2:1,3:1       1                4
 ```
-**method 3**: either the path has not started from a node, or it goes all the way to leaves          
+**method 3**: recursion: #path start from root + #start from root.left + #start from root.right       
 ```java
+pathSum(root, sum)
+    base case if root = null return 0
+    return  pathSum(root.left, sum) + pathSum(root.right,sum) + pathSumFrom (root, sum)
+pathSumFrom(root, sum)
+    base case if root = null return 0
+    return  (root.val = sum? 1: 0)+ pathSumFrom(root.left,sum - root.val) + pathSumFrom(root.right,sum-root.val) 
+```
+**method 4**: either the path has not started from a node, or it goes all the way to leaves          
+```java
+return helper(root, sum, false)
 int helper(root, sum, hasStarted) {
     if root is null return 0;
-    if (!hasStarted) return helper(root, sum, true) + helper(root.left, sum, false) + helper(root.right, sum, false)     
-    return helper(root.left, sum - root.val, true) + helper(root.right, - root.val, true) + (sum == 0? 1 : 0); 
+    if (!hasStarted) //if not started, we can start from that root or continue to its child
+         return helper(root, sum, true) + helper(root.left, sum, false) + helper(root.right, sum, false);
+    //if already start, check if current value is that last remainder and check further path      
+    return (sum == root.val? 1 : 0) + helper(root.left, sum - root.val, true) + helper(root.right, sum - root.val, true); 
 ```
+
 ### 二叉树上任意两个节点路径的最大值            
 
 
@@ -516,7 +527,7 @@ _input_: TreeNode root, _output_:  sum of all left leaves in a given binary tree
 _corner case:_ null input -> return 0     
 _essence_: check the left leaf, (left node of the parent node, leaf node: children are both null)     
 **method 1**: recursion DFS   
- ```  
+```  
 if the node is null return 0      
 result = 0
 if the node's left child node is not null
@@ -524,7 +535,7 @@ if the node's left child node is not null
     else result = result + sumLeftLeaf(node.left)
 result = result + sumLeftLeaf(node.right)
 return result
-  ```     
+```     
 **method 2**: BFS/DFS (use queue or stack)     
 if the node.left != null and node.left.left = node.left.right = null, add the value to the result    
 iterate the tree                     
