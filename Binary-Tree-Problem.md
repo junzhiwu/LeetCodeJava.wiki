@@ -4,17 +4,16 @@
 
       
 ### idea:  
-> 先序遍历树的所有的节点，然后对每一个节点调用判断是否满足题目条件,用全局变量或者只有一个元素的数组(pass reference)        
-**recursion**:                
-i. 子树问题: recursive call for its left/right subtree; if need other parameter, use helper function           
-e.g. sameTree, symmetric,
-ii. return value is used for recursion, update count or max (using global variable or int[1])           
+> top down: 先序遍历树的所有的节点，然后对每一个节点调用判断是否满足题目条件           
+traverse the input tree more than once, too many checks        
+> bottom up: 后序遍历树的所有子树，然后判断当前节点+左右子树是否满足条件       
+**bottom up recursion**:                
+i. recursive call for its left/right subtree; if need another parameter, use a helper function           
+e.g. sameTree, symmetric,            
+ii. return value is used for recursion, update count or max (using a global variable or int[1])           
 e.g. pathSum, maxFrequency, maxSum, count or max of the subtree         
 iii. recursion with another recursion with result used [difference or condition check(boolean)] in 1st recursion      
-**trick**: top-down has more complexity than bottom up  
-e.g. isBalanced, isSubtree,            
-dfs/bfs      
-   
+e.g. isBalanced, isSubtree,               
    
 
 <a name="b1" />  
