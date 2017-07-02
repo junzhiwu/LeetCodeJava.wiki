@@ -1,6 +1,6 @@
 - [Traversal Problems](#b1)         
 - [Find Problems](#b2)
-- [Sum Problems](#b3)         
+- [Path/Sum Problems](#b3)         
 - [Change Position positions](#b4)   
 
 <a name="b1" />        
@@ -386,9 +386,10 @@ else update(set) the ith level value with the current maximum
 
 <a name="b3" />        
 
-## path sum problem        
+## path/sum problem        
 ### LeetCode 112. Path Sum                
-_input_: root of a tree and integer target, _output_: true or false (there is a path with sum of target.       
+_input_: root of a tree and integer target          
+_output_: if the tree has a **root-to-leaf** path that adding up all the values along the path equals the given sum.                              
 _corner case_: empty tree -> false           
 **method 1**: recursion with itself as function and parameter is the sum - Parentnode.val        
 if the node is a leaf node, return sum = node.val           
@@ -417,7 +418,8 @@ return false;
 ```
 
 ### LeetCode 113. Path Sum II      
-_input_: root of a tree and integer target, _output_: list of paths with sum of target.      
+_input_: root of a tree and integer target           
+_output_: list of all **root-to-leaf** paths where each path's sum equals the given sum.               
 _corner case_: empty tree -> empty list        
 **method 1**: recursion with itself as function         
 ```
@@ -442,7 +444,47 @@ when backTrack,
     list.remove(list.size() - 1) 
     cur = null
 ```   
-### LeetCode 129. Sum Root to Leaf Numbers         
+### 257. Binary Tree Paths        
+_input_: a binary tree  TreeNode root               
+_output_: return all **root-to-leaf** paths in List<String>.(e.g. ["1->2->5", "1->3"])        
+**method 1**: preOrder traversal recursion           
+basecase: meet leaf node, add path string to result         
+recursive call: preOrderTraversal(root.left), preOrderTraversal(root.right)         
+i. using list + stringBuilder         
+cur: list.add(root.val) + leafnode basecase(add path order: a-> + 'lastval' or 'firstval' + '-> a')            
+left/right: if (root.left/right != null) preOrderTraverse(root.left/right, result, list)
+list.remove(list.size() - 1)                    
+ii. stringBuilder only        
+```java
+cur: len = sb.length()       
+     leafnode basecase(sb.append(root.val), result.add(sb.toString), sb.delete(len, sb.length());  
+     sb.append(root.val + "->");   
+left/right: if (root.left/right != null) preOrderTraverse(root.left/right, result, list)
+sb.delete(tmp , sb.length());
+```
+iii. use string without helper function      
+```java
+List<String> result = new ArrayList<String>();
+if (root != null) preOrderTraverse(root, result, "");
+return result;
+void preOrderTraverse(TreeNode root, List<String> result, String path) 
+if (root.left == null && root.right == null) result.add(path + root.val);
+if (root.left != null) preOrderTraverse(root.left, result, path + root.val + "->");
+if (root.right != null) preOrderTraverse(root.right, result, path + root.val + "->");
+```
+**method 2**: postorder traversal recursion without helper function               
+```java
+List<String> result = new LinkedList<>();
+if (root == null) return result;
+if (root is a leaf) result.add(root.val + "") and return result;
+for (String path : binaryTreePaths4(root.left)) result.add(root.val + "->" + path);
+for (String path : binaryTreePaths4(root.right)) result.add(root.val + "->" + path);
+return result;
+```
+**method 3** preorder traversal iteration using stack + pre/cur pointer + list        
+modify method 2 in 113 PathSum II           
+
+### 129. Sum Root to Leaf Numbers         
 _input_: root of a tree and integer target, _output_: sum of all paths       
 _corner case_: empty tree -> 0      
 **method 1**: recursion with helper function and parameter is the result              
@@ -616,14 +658,37 @@ if the node.right is a leaf node, we do not need to add it
 _input_: TreeNode root, _output_: flatten it to a linked list in-place       
 _corner case:_ null input -> return   
 **method 1**: recursion         
-flatten left subtree and right subtree,      
-set left subtree null, set right subtree the original left subtree,       
-traverse to the right leaf node, set its right child as the original right subtree        
-**method 2**: iterative method  DFS                    
-each time add the child (right child first) into stack if they are not null     
-set the left child to be null, while the stack is not empty, pop the node to the right child    
-until the stack is empty, add the null node as the right leaf       
-
+flatten left subtree (left) and right subtree (right), then insert flattened left into right subtree           
+set root.right = left, root.left = null,        
+traverse to the rightmost leaf node, set its right child as right        
+**method 2**: iterative method using pre and cur pointer            
+while _cur_ is not null (default is root)                 
+case1. if _cur_.left != null, insert _cur_.left subtree to _cur_.right subtree        
+use _pre_ to find rightmost leaf node of _cur_.left subtree, set its right child = _cur_.right          
+_cur_.right = _cur_.left, _cur_.left = null         
+case2. _cur_.left is null: _cur_ = _cur_.right                
+**method 3**: preOrder traversal using a stack        
+```
+push root
+while stack is not empty
+    pop a node cur, if its left subtree is not null, find its rightmost leaf, set its right as cur.right
+    set cur.right = cur.left, cur.left = null
+    push new cur.right into the stack if it is not null        
+```
+**method 4**: preOrder traversal to insert left into right         
+```java
+if (root == null) return;
+Deque<TreeNode> stack = new LinkedList<>();
+stack.offerFirst(root);
+while (!stack.isEmpty()) {
+    TreeNode cur = stack.pollFirst();
+    if (cur.right != null) stack.offerFirst(cur.right);
+    if (cur.left != null) stack.offerFirst(cur.left);        
+    if (!stack.isEmpty()) //
+        cur.right = stack.peekFirst();
+    cur.left = null;
+}
+```
 ### 116. Populating Next Right Pointers in Each Node            
 _input_: binary tree          
 _output_: Populate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to NULL.          
