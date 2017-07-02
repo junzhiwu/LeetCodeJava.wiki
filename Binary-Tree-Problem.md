@@ -169,7 +169,7 @@ _note_: The tilt of a tree node is defined as the** absolute difference between 
 **The tilt of the whole tree is defined as the sum of all nodes' tilt.**            
 The sum of node values in any subtree won't exceed the range of 32-bit integer.          
 All the tilt values won't exceed the range of 32-bit integer.           
-**method 1**: use definition and recursion       
+**method 1**: use definition and recursion  O(n ^ 2) time and O(h) = O(n) space      
 ```java
 findTilt(TreeNode root)
 if root is null return 0;
@@ -178,7 +178,8 @@ sum(TreeNode root)
 if root is null return 0;
 return sum(root.left) + sum(root.right) + root.val;
 ```
-**method 2**: dfs tree, for each node update tilt, return subtree summary rooted at that node               
+**method 2**: dfs tree, for each node update tilt, return subtree summary rooted at that node           
+O(n) time and O(h) = O(n) space          
 ```java
 findTilt(TreeNode root)
 int[] result = {0};
