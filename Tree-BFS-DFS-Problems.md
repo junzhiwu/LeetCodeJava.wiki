@@ -647,7 +647,8 @@ recursive(root.left) then recursive(root.right) // the order can reverse
 two variables: levelStart: keep the first node in a level, cur = levelStart to iterate a level           
 while (cur != null) iterate each level using next: cur = cur.next                    
 levelStart = levelStart.left          
-**follow up** ### 117. Populating Next Right Pointers in Each Node II                   
+**follow up** no assumption that the binary tree is perfect binary tree             
+### 117. Populating Next Right Pointers in Each Node II                   
 What if the given tree could be any binary tree? Would your previous solution still work?           
 Note: You may only use constant extra space.          
 **essence**: some nodes are missing, we need to get the leftmost child of parent's next node 
