@@ -1,8 +1,6 @@
 - [Check problems](#b1)         
 - [Get property of tree or subtree](#b2)
-- [Get specific node](#b3)
-- [Count the nodes](#b4)         
-- [Change Position positions](#b4)   
+- [Change Position positions](#b3)   
 
 
 ## Traversal Problems       
@@ -227,8 +225,6 @@ return sum;
 // write all sums with frequency = maxFrequency into the array and return the array 
 ```
 
-<a name="b3" />  
-
 ### LeetCode 236. Lowest Common Ancestor of a Binary Tree            
 _input_: Given a binary tree and two given nodes p and q                   
 _output_: the lowest common ancestor (LCA) of two given nodes in the tree.           
@@ -287,8 +283,6 @@ if (root.val > Math.max(p.val,q.val)) return lowestCommonAncestor(root.left,p,q)
 return root;
 ```
 
-<a name="b4" />  
-
 ### 222. Count Complete Tree Nodes             
 In a complete binary tree every level, except possibly the last, is completely filled, and all nodes in the last level are as far left as possible. It can have between 1 and 2h nodes inclusive at the last level h.
 _input_: TreeNode root of a tree   _output_: the number of all nodes       
@@ -302,7 +296,7 @@ if leftmostPathLen > rightmostPathLen: nodes count = 1 + countNode(root.left) + 
 if leftHeight = rightHeight: left subtree is complete, return 1 + (2 ^ leftHeight - 1) + countNodes(root.right)       
 if leftHeight > rightHeight: right subtree is complete, return 1 + (2 ^ rightHeight - 1) + countNodes(root.left)       
 
-<a name="b5" />  
+<a name="b3" />  
 
 ## reorder binary tree          
 ### 226. Invert Binary Tree         
