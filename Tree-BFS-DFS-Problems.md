@@ -586,7 +586,7 @@ _input_: TreeNode root, _output_:  sum of all left leaves in a given binary tree
 _corner case:_ null input -> return 0     
 _essence_: check the left leaf, (left node of the parent node, leaf node: children are both null)     
 **method 1**: recursion DFS   
-```  
+```java
 if the node is null return 0      
 result = 0
 if the node's left child node is not null
@@ -624,7 +624,7 @@ _assumption_: Initially, all next pointers are set to NULL.
 _constraints_:           
 You may only use constant extra space.           
 You may assume that it is a perfect binary tree (ie, all leaves are at the same level, and every parent has two children).           
-**method 1**: level order traversal (bfs using queue)        
+**method 1**: level order traversal (bfs using queue) O(n) time and space       
 use size to split each level: i. record preNode, ii. or check if i < size - 1 to set next = peekLast()         
 use null to split each level and as next for last node in each level       
 ```java
@@ -638,12 +638,60 @@ while (true)
         if (q is empty) return;
         q.offerFirst(null);
 ```       
-**method 2**: recursion considering 2 cases to connect       
+**method 2**: recursion considering 2 cases to connect O(n) time and O(h) space      
 base case: if root is null return                        
 i. node is a left child, next is parent's right child        
-ii. node is a right child, its next is its parent's next's left (check if parent's next != null)              
+ii. node is a right child, its next is its parent's next's left (check if parent's next != null)           
+recursive(root.left) then recursive(root.right) // the order can reverse    
 **method 3**: iteration using perfect tree's property           
 two variables: levelStart: keep the first node in a level, cur = levelStart to iterate a level           
 while (cur != null) iterate each level using next: cur = cur.next                    
 levelStart = levelStart.left          
- 
+**follow up** ### 117. Populating Next Right Pointers in Each Node II                   
+What if the given tree could be any binary tree? Would your previous solution still work?           
+Note: You may only use constant extra space.          
+**essence**: some nodes are missing, we need to get the leftmost child of parent's next node 
+check if parent's next node is not null and has child          
+**method 1**: level order traversal (bfs using queue)  O(n) time and space                
+use size to split each level: i. record preNode, ii. or check if i < size - 1 to set next = peekLast()         
+use null to split each level and as next for last node in each level       
+same as last problem, since we already skip null nodes using stack, the missing nodes does not affect         
+**method 2**: recursion + find the next node O(n) time and O(h) space                   
+```java
+if root is null return
+TreeLinkNode next = root.next;     
+while (next is not null) 
+    if (next.left is not null) //find the next which is parent's next's left child
+        next = next.left;
+        break;
+    if (next.right is not null) //find the next which is parent's next'right child
+        next = next.right;
+        break;
+    next = next.next; //if next has no child, check children of next'next in the same level  
+}
+//connect next from right to left 
+if (root.right is not null) root.right.next = next;
+if (root.left is not null) root.left.next = root.right == null ? next : root.right; 
+connect(root.right); if right is null we connect left first, we cannot connect it with the 
+connect(root.left); 
+```
+**method 3**: iteration without extra space O(n) time and O(1) space        
+i. considering missing nodes, we need to store the parent node to find the leftmost child of its next notnull node         
+ii. we store nextLevelHead for next level iteration,         
+for current level iteration, we use pre to track last node to connect, cur is to iterate the parent level         
+```java
+TreeLinkNode nextLevelHead = null, pre = null, cur == root;
+while (cur != null) 
+    while (cur != null) //iterate parent level and find the leftmost in the child level to connect
+        if (cur.left != null) 
+            if (pre == null) nextLevelHead = cur.left;
+            else pre.next = cur.left;
+            pre = cur.left;
+        if (cur.right != null)
+            if (pre == null) nextLevelHead = cur.right;
+            else pre.next = cur.right;
+            pre = cur.right;
+        cur = cur.next;
+    cur = nextLevelHead;//go to next level;
+    pre = nextLevelHead = null;
+```
