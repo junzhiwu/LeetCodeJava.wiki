@@ -703,3 +703,47 @@ while (cur != null)
     cur = nextLevelHead;//go to next level;
     pre = nextLevelHead = null;
 ```
+### 623. Add One Row to Tree          
+_input_: the root of a binary tree, then value v and depth d         
+_output_: add a row of nodes with value v at the given depth d. The root node is at depth 1.
+**note**:
+**The adding rule**:        
+given a positive integer depth d, for **each NOT null tree nodes N in depth d-1, create two tree nodes with value v as N's left subtree root and right subtree root**. And **N's original left subtree should be the left subtree of the new left subtree root, its original right subtree should be the right subtree of the new right subtree root.**          
+**If depth d is 1** that means there is no depth d-1 at all, then **create a tree node with value v as the new root of the whole original tree, and the original tree is the new root's left subtree.**          
+**method 1**: BFS level order traversal to the d - 1 level            
+**method 2**: DFS using stack<NodeWithDepth(node, depth)>         
+**trick**: add all nodes into stack, if meet a null node, continue, root is at depth 1                    
+**method 3**: DFS recursion using helper function          
+```java
+addOneRow(root, v, d)
+if d = 1, newRoot(v), newRoot.left = root, return root 
+dfs(root, v, d, 1) //d > 1, root is at 1st depth     
+return root 
+void dfs(TreeNode root, int v, int d, int level)     
+if node is null return 
+if level = d - 1
+    oldLeft = root.left;
+    node.left = new TreeNode(v)
+    node.left.left = oldLeft
+    oldRight = root.right;
+    node.right = new TreeNode(v)
+    node.right.right = oldRight
+else 
+    dfs(root.left, v, d, level + 1)
+    dfs(root.right, v, d, level + 1)
+```
+**method 4**: dfs recursion changing d, add new left using d = 1 and new right using d = 2        
+```java
+addOneRow(root, v, d)
+if (d == 0 or d == 1) {
+    TreeNode newroot = new TreeNode(v);
+    newroot.left = d == 1 ? root : null;
+    newroot.right = d == 0 ? root : null;
+    return newroot;
+}
+if (root != null && d >= 2) {
+    root.left  = addOneRow(root.left,  v, d > 2 ? d - 1 : 1); //d = 2, the next recursion d = 1 for left 
+    root.right = addOneRow(root.right, v, d > 2 ? d - 1 : 0); //d = 2, the next recursion d = 0 for right
+}
+return root;
+```
