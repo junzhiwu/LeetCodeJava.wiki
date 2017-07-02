@@ -126,7 +126,8 @@ from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we
 //or use a warpper class to get boolean (isBalanced) and height          
 
 <a name="b2" />  
-
+## get property of the tree or subtree         
+subproblems for left and right subtrees            
 ### 104. Maximum Depth of Binary Tree
 _input_: the root of a binary tree      
 _output_: the maximum depth of the tree, i.e., the number of nodes along the longest path from the root node down to the farthest leaf node.       
@@ -159,6 +160,41 @@ if at least one is empty, return the larger one + 1
 * 4) if (root.left = null) return 1 + minRightDepth  //longer path
      if (root.right = null) return 1+ minLeftDepth   //longer path
      return 1 + Math.min(minLeftDepth,minRightDepth)
+```
+
+### 508. Most Frequent Subtree Sum           
+_input_: the root of a tree          
+_output_: find the most frequent subtree sum.         
+_note_: The subtree sum of a node is defined as the **sum of all the node values formed by the subtree rooted at that node (including the node itself)**. So what is the most frequent subtree sum value? **If there is a tie, return all the values with the highest frequency in any order.**           
+**subproblems**:        
+get each subtree sum, calculate frequency of all sums into a hashmap,          
+find the maxFrequency and the sums, record them into an array              
+**method 1**: during summary of frequency, use variable to record the maxFrequency         
+```java
+getFreq(root, map)
+if root is null return 0;
+int leftSubtreeSum = getFreq(root.left, map), rightSubtreeSum = getFreq(root.right, map);
+int sum = leftSubtreeSum + rightSubtreeSum + root.val, frequency = map.getOrDefault(sum, 0) + 1;
+map.put(sum, frequency);
+maxFrequency = Math.max(maxFrequency, frequency)     
+return sum;  
+// then add all sums with frequency = maxFrequency into a list, then create a new array of length = list.size() 
+// write all elements of list into the array and return the array 
+```
+**method 2**: during recursion, use variable to record the maxFrequency and its count        
+```java
+getFreq(root, map)
+if root is null return 0;
+int leftSubtreeSum = getFreq(root.left, map), rightSubtreeSum = getFreq(root.right, map);
+int sum = leftSubtreeSum + rightSubtreeSum + root.val, frequency = map.getOrDefault(sum, 0) + 1;
+map.put(sum, frequency);
+if (maxFrequency == frequency) count++;
+else if (maxFrequency > frequency) 
+    maxFrequency = frequency;
+    count = 1;
+return sum;    
+// then create a new array of length = count 
+// write all sums with frequency = maxFrequency into the array and return the array 
 ```
 
 <a name="b3" />  
