@@ -1,6 +1,6 @@
 - [Check problems](#b1)         
 - [Get property of tree or subtree](#b2)
-- [Change Position positions](#b3)   
+- [Change binary tree problems](#b3)   
 
 
 ## Traversal Problems       
@@ -298,7 +298,7 @@ if leftHeight > rightHeight: right subtree is complete, return 1 + (2 ^ rightHei
 
 <a name="b3" />  
 
-## reorder binary tree          
+## Change binary tree problems          
 ### 226. Invert Binary Tree         
 _input_: root of a binary tree        
 _output_: invert the tree and return the root         
