@@ -2,13 +2,20 @@
 - [Get property of tree or subtree](#b2)
 - [Change binary tree problems](#b3)   
 
-
-## Traversal Problems       
+      
 ### idea:  
-> recursion: left/right subtree, use helper function   
+> 先序遍历树的所有的节点，然后对每一个节点调用判断是否满足题目条件,用全局变量或者只有一个元素的数组(pass reference)        
+**recursion**:                
+i. 子树问题: recursive call for its left/right subtree; if need other parameter, use helper function           
+e.g. sameTree, symmetric,
+ii. return value is used for recursion, update count or max (using global variable or int[1])           
+e.g. pathSum, maxFrequency, maxSum, count or max of the subtree         
+iii. recursion with another recursion with result used [difference or condition check(boolean)] in 1st recursion      
+**trick**: top-down has more complexity than bottom up  
+e.g. isBalanced, isSubtree,            
 dfs/bfs      
-top-down      
-bottom up       
+   
+   
 
 <a name="b1" />  
 
@@ -41,8 +48,25 @@ while both stack are not null   pollFirst pstack and qstack,
      if qn.right not null: qstack.offerFirst(qn.right) check size              
      if pn.left not null: pstack.offerFirst(pn.left); 
      if qn.left not null: qstack.offerFirst(qn.left) check size   
-return pstack.size() = qstack.size()
+return pstack.size() = qstack.size()     
 ```   
+### 101 Symmetric Tree 
+_input_: TreeNode root           
+_output_: boolean true or false       
+_corner case:_ null input -> true       
+**method 1**: recursion O(n) time and O(n) space (considering skewed tree)        
+main method: check root = null and isSymmetric(left, right)
+symmetric(left, right): both null or left.val = right.val and isSymmetric(left.left, left.right) and isSymmetric(right.left, right.right)      
+**method 2**: level order traversal  O(n) time O(n) space             
+for each level, use two queues to store the left and right subtree for each node    
+leftSubtree is tracked from left, right subtree is tracked from right      
+**method 3**: improved: use only one Deque/queue/stack       
+initially offerLast(left and right),        
+stack: each time pollLast the right, left node, then offerLast left.left, right.right, right.left, left.right              
+queue: each time pollFirst the left, right node, then offerLast left.left, right.right, left.right, right.left        
+deque: enquque and dequeue from two sides         
+each time left = pollFirst(), right = pollLast(), then offerFirst left.right, left.left,right.left, right.right                   
+
 ### 572. Subtree of Another Tree          
 _input_: Given two non-empty binary trees s and t                   
 _output_: whether tree t has exactly the same structure and node values with a subtree of s.        
@@ -94,23 +118,6 @@ while (!stack.isEmpty()) {
 }
 return sb.toString();
 ```
-
-### 101 Symmetric Tree 
-_input_: TreeNode root           
-_output_: boolean true or false       
-_corner case:_ null input -> true       
-**method 1**: recursion O(n) time and O(n) space (considering skewed tree)        
-main method: check root = null and isSymmetric(left, right)
-symmetric(left, right): both null or left.val = right.val and isSymmetric(left.left, left.right) and isSymmetric(right.left, right.right)      
-**method 2**: level order traversal  O(n) time O(n) space             
-for each level, use two queues to store the left and right subtree for each node    
-leftSubtree is tracked from left, right subtree is tracked from right      
-**method 3**: improved: use only one Deque/queue/stack       
-initially offerLast(left and right),        
-stack: each time pollLast the right, left node, then offerLast left.left, right.right, right.left, left.right              
-queue: each time pollFirst the left, right node, then offerLast left.left, right.right, left.right, right.left        
-deque: enquque and dequeue from two sides         
-each time left = pollFirst(), right = pollLast(), then offerFirst left.right, left.left,right.left, right.right                   
 
 ### 110. Balanced Binary Tree     
 _input_: TreeNode root        
@@ -188,8 +195,55 @@ int helper(TreeNode root, int[] result)
 if (root == null) return 0;
 int leftSubtreeSum = helper(root.left), rightSubtreeSum = helper(root.right);
 result[0] += Math.abs(leftSubtreeSum - rightSubtreeSum)
-return leftSubtreeSum + rightSubtreeSum + root.val;
+return leftSubtreeSum + rightSubtreeSum + root.val;    
 ```
+### 250. Count Univalue Subtrees            
+_input_: a binary tree        
+_output_: count the number of uni-value subtrees.        
+_note_: A Uni-value subtree means all nodes of the subtree have the same value.            
+**method 1**: top down check each node if it is unival (preorder traversal)                  
+```java
+countUnivalSubtrees(TreeNode root)
+if (root == null) return count;
+if (isUnival(root, root.val)) count++;
+countUnivalSubtrees1(root.left);
+countUnivalSubtrees1(root.right);
+return count;
+isUnival(TreeNode root, int root.val)
+if (root == null) return true;
+return root.val == val && isUnival(root.left, val) && isUnival(root.right, val);
+```
+**method 2**: bottom up check (postOrder traversal)        
+if left and right subtree are unival, check current node           
+i. update count and return isUnival for last recursion           
+```java
+int[] result = {0};
+isUnival(root, 0, result); //initial value can be any number 
+return result[0];
+
+boolean isUnival(TreeNode root, int val, int[] result) 
+if (root == null) return true;
+if (!isUnival(root.left, root.val, result) | !isUnival(root.right, root.val, result)) 
+    return false;
+result[0]++;
+return root.val == val;
+
+boolean isUnival(TreeNode root, int[] result) // another recursion helper function
+if (root == null) return true;
+int left = root.left == null ? root.val: root.left.val;
+int right = root.right == null ? root.val: root.right.val;
+boolean leftIsUnival = isUnival(root.left, result);
+boolean rightIsUnival = isUnival(root.right, result);
+boolean isUnival = (left == root.val && right == root.val) &&
+        leftIsUnival && rightIsUnival;
+if (isUnival) result[0]++;
+return isUnival;
+```
+**method 3**:iteration using [postOrder traversal](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems#b1) + set[unival subtreeRoot]                         
+traverse each node          
+if node is leaf node, add node into set           
+if node.left/right is null and set.contains(node.right/left) and node.right/left.val = node.val: add node into set                
+if node.left and node.right are not null and set contains both child and child.val = node.val: add node into set           
 ### 508. Most Frequent Subtree Sum           
 _input_: the root of a tree          
 _output_: find the most frequent subtree sum.         
