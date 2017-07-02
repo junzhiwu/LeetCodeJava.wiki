@@ -1,5 +1,5 @@
 - [Check problems](#b1)         
-- [Get depth](#b2)
+- [Get property of tree or subtree](#b2)
 - [Get specific node](#b3)
 - [Count the nodes](#b4)         
 - [Change Position positions](#b4)   
@@ -125,7 +125,8 @@ check if their difference <= 1 and left/right subtree is balanced
 from the leaf node, if we met a not balanced subtree (-1 or height diff > 1), we just return -1 instead of height      
 //or use a warpper class to get boolean (isBalanced) and height          
 
-<a name="b2" />  
+<a name="b2" />    
+
 ## get property of the tree or subtree         
 subproblems for left and right subtrees            
 ### 104. Maximum Depth of Binary Tree
@@ -161,7 +162,35 @@ if at least one is empty, return the larger one + 1
      if (root.right = null) return 1+ minLeftDepth   //longer path
      return 1 + Math.min(minLeftDepth,minRightDepth)
 ```
+### 563. Binary Tree Tilt          
+_input_: a binary tree        
+_output_: return the tilt of the whole tree.
+_note_: The tilt of a tree node is defined as the** absolute difference between the sum of all left subtree node values and the sum of all right subtree node values. Null node has tilt 0.**           
+**The tilt of the whole tree is defined as the sum of all nodes' tilt.**            
+The sum of node values in any subtree won't exceed the range of 32-bit integer.          
+All the tilt values won't exceed the range of 32-bit integer.           
+**method 1**: use definition and recursion       
+```java
+findTilt(TreeNode root)
+if root is null return 0;
+return findTilt(root.left) + findTilt(root.right) + Math.abs(sum(root.left) - sum(root.right))
+sum(TreeNode root)
+if root is null return 0;
+return sum(root.left) + sum(root.right) + root.val;
+```
+**method 2**: dfs tree, for each node update tilt, return subtree summary rooted at that node               
+```java
+findTilt(TreeNode root)
+int[] result = {0};
+helper(root, result);
+return result[0];
 
+int helper(TreeNode root, int[] result)
+if (root == null) return 0;
+int leftSubtreeSum = helper(root.left), rightSubtreeSum = helper(root.right);
+result[0] += Math.abs(leftSubtreeSum - rightSubtreeSum)
+return leftSubtreeSum + rightSubtreeSum + root.val;
+```
 ### 508. Most Frequent Subtree Sum           
 _input_: the root of a tree          
 _output_: find the most frequent subtree sum.         
