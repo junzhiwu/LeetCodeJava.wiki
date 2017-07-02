@@ -239,7 +239,17 @@ if leftHeight > rightHeight: right subtree is complete, return 1 + (2 ^ rightHei
 <a name="b5" />  
 
 ## reorder binary tree          
-### LeetCode 617. Merge Two Binary Trees         
+### 226. Invert Binary Tree         
+_input_: root of a binary tree        
+_output_: invert the tree and return the root         
+**method 1**: recursion O(n) time and O(h) = O(n) space (skewed tree)                        
+get the inversion of left and right subtree, swap them         
+**trick**: new node to get the inversion, mutable         
+**method 2**: iteration O(n) time and O(n) space           
+iterate each node and swap its two child: i.dfs using stack  ii. bfs using queue          
+n/2 = O(n) leaves stored in queue/stack                  
+
+### 617. Merge Two Binary Trees         
 _input_: Given two binary trees       
 _output_: merge them into a new binary tree and return the root node      
 _assumption_:       
