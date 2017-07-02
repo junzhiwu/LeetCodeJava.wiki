@@ -617,5 +617,33 @@ each time add the child (right child first) into stack if they are not null
 set the left child to be null, while the stack is not empty, pop the node to the right child    
 until the stack is empty, add the null node as the right leaf       
 
-        
-
+### 116. Populating Next Right Pointers in Each Node            
+_input_: binary tree          
+_output_: Populate each next pointer to point to its next right node. If there is no next right node, the next pointer should be set to NULL.          
+_assumption_: Initially, all next pointers are set to NULL.          
+_constraints_:           
+You may only use constant extra space.           
+You may assume that it is a perfect binary tree (ie, all leaves are at the same level, and every parent has two children).           
+**method 1**: level order traversal (bfs using queue)        
+use size to split each level: i. record preNode, ii. or check if i < size - 1 to set next = peekLast()         
+use null to split each level and as next for last node in each level       
+```java
+q.offerFirst(root), q.offerFirst(null)
+while (true)   
+    cur = q.pollLast() 
+    if cur != null
+        cur.next = q.peekLast();//null for end node in the level, or next null node in the level    
+        if (cur.left/right is not null) q.offerFirst(cur.left/right)     
+    else 
+        if (q is empty) return;
+        q.offerFirst(null);
+```       
+**method 2**: recursion considering 2 cases to connect       
+base case: if root is null return                        
+i. node is a left child, next is parent's right child        
+ii. node is a right child, its next is its parent's next's left (check if parent's next != null)              
+**method 3**: iteration using perfect tree's property           
+two variables: levelStart: keep the first node in a level, cur = levelStart to iterate a level           
+while (cur != null) iterate each level using next: cur = cur.next                    
+levelStart = levelStart.left          
+ 
