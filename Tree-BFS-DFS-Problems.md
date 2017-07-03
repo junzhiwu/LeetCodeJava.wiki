@@ -496,7 +496,8 @@ check if node.val = parentVal + 1  => record the parent value
 if root is null return 0;                                //just helper(root, null, 0) 
 helper(root, Integer.MIN_VALUE, 1)                       //return max
 return max   
-void helper(TreeNode root, int parentVal, int len)       //use TreeNode parent instead of parentVal
+void helper(TreeNode root, int parentVal, int len)       //
+void helper(TreeNode root, TreeNode parent, int len)
 if root is null  update max with current len and return  //if root is null  return;
 if root.val = parentVal + 1 len++                        //if (parent is not null and parent.val + 1 = root.val) len++ 
 else max = Math.max(max, len)                           // else len = 1
@@ -509,14 +510,14 @@ return maxLen
 get curMaxLength of path ended at current node, its left child and right child                  
 ```java
 if root is null return 0;
-return helper(root, Integer.MIN_VALUE, 1)  //default parent value of root node is -∞, use parent node is helper(root, null, 0)     
+return helper(root, Integer.MIN_VALUE, 1)  //default parent value of root node is -∞, use parent node: helper(root, null, 0)                                
 int helper(TreeNode root, int parentVal, int curLen) // helper(TreeNode root, TreeNode parent, int curLen)
-if (root is null) return curLen;
+if (root is null) return curLen;                    // if (root is null) return curLen;
 if (root.val == parentVal.len + 1) curLen++;        // if (parent != null and root.val == parent.val + 1) curLen++
-else curLen = 1;
-int left = helper(root.left, root.val, curLen);    
-int right = helper(root.right, root.val, curLen);
-return Math.max(Math.max(left, right), curLen);
+else curLen = 1;                                    // else curLen = 1;
+int left = helper(root.left, root.val, curLen);     // int left = helper(root.left, root, curLen);
+int right = helper(root.right, root.val, curLen);   // int right = helper(root.right, root.val, curLen);
+return Math.max(Math.max(left, right), curLen);     // return Math.max(Math.max(left, right), curLen);
 ```
 **method 3**: use postorder bottom up           
 **trick**: default set leftPathLen(ended at current node) = helper(cur.left) + 1, if not consecutive, reset 1                
