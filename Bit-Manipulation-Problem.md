@@ -20,8 +20,8 @@ Set negation ALL_BITS ^ A or ~A
 Set ith bit A |= (1 << i)         
 Clear ith bit A &= ~(1 << i)          
 Test ith bit (A & 1 << i) != 0         
-Extract last bit A & -A or A & ~(A-1) or x ^ (x & (x-1)): 260 method2       
-Remove last bit A & (A-1)         
+Extract LSB bit A & -A or A & ~(A-1) or x ^ (x & (x-1)): 260 method2       
+Remove LSB bit A & (A-1)         
 Get all 1-bits ~0         
  
 **^ tricks**        
