@@ -484,6 +484,58 @@ return result;
 **method 3** preorder traversal iteration using stack + pre/cur pointer + list        
 modify method 2 in 113 PathSum II           
 
+### 298. Binary Tree Longest Consecutive Sequence          
+_input_:  binary tree         
+_output_: the length of the longest consecutive sequence path.          
+_note_: The path refers to any sequence of nodes from some starting node to any node in the tree along the parent-child connections. The longest consecutive path need to be from parent to child (cannot be the reverse).         
+**essence**: find path => record the start node/ end node         
+longest path size: no need to record the start/end node, just the length up to the current node as end        
+check if node.val = parentVal + 1  => record the parent value              
+**method 1**: top down preorder traverse path ended at every node, update max (global variable)                         
+```java
+if root is null return 0;
+helper(root, Integer.MIN_VALUE, len)
+return max   
+void helper(TreeNode root, int parentVal, int len)      
+if root is null  update max with current len and return 
+if root.val = parentVal + 1 
+    len++
+else max = Math.max(max, len)
+    len = 1  
+helper(root.left, root.val, len)
+helper(root.right, root.val, len)
+```     
+**method 2**: not use global variable (share status for multithread)        
+use return value as maxLen                          
+get curMaxLength of path ended at current node, its left child and right child                  
+```java
+if root is null return 0;
+return helper(root, Integer.MIN_VALUE, 1)  //default parent value of root node is -∞, use parent node is helper(root, null, 0)     
+int helper(TreeNode root, int parentVal, int curLen) // helper(TreeNode root, TreeNode parent, int curLen)
+if (root is null) return curLen;
+if (root.val == parentVal.len + 1) curLen++;        // if (parent != null and root.val == parent.val + 1) curLen++
+else curLen = 1;
+int left = helper(root.left, root.val, curLen);    
+int right = helper(root.right, root.val, curLen);
+return Math.max(Math.max(left, right), curLen);
+```
+**method 3**: use postorder bottom up           
+**trick**: default set leftPathLen(ended at current node) = helper(cur.left) + 1, if not consecutive, reset 1                
+return curLen  update maxLen                  
+```java
+global maxLen = 0;
+helper(root);
+return maxLen;
+int helper(TreeNode root)
+if (root == null) return 0;
+int leftLen = helper(root.left) + 1; //default maxConsecutive len in left is childLen + 1
+int rightLen = helper(root.right) + 1;
+if (root.left == null || root.left.val != root.val + 1) leftLen = 1;//if not consecutive, reset as 1
+if (root.right == null || root.right.val != root.val + 1) rightLen = 1;
+int len = Math.max(leftLen, rightLen);
+maxLen = Math.max(len, maxLen);
+return len;
+```
 ### 129. Sum Root to Leaf Numbers         
 _input_: root of a tree and integer target, _output_: sum of all paths       
 _corner case_: empty tree -> 0      
