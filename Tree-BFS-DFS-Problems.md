@@ -493,17 +493,16 @@ longest path size: no need to record the start/end node, just the length up to t
 check if node.val = parentVal + 1  => record the parent value              
 **method 1**: top down preorder traverse path ended at every node, update max (global variable)                         
 ```java
-if root is null return 0;                                //just helper(root, null, 0) 
-helper(root, Integer.MIN_VALUE, 1)                       //return max
+if root is null return 0;                                 // just helper(root, null, 0) 
+helper(root, Integer.MIN_VALUE, 1)                        // return max
 return max   
-void helper(TreeNode root, int parentVal, int len)       //
-void helper(TreeNode root, TreeNode parent, int len)
-if root is null  update max with current len and return  //if root is null  return;
-if root.val = parentVal + 1 len++                        //if (parent is not null and parent.val + 1 = root.val) len++ 
-else max = Math.max(max, len)                           // else len = 1
-    len = 1                                             // max = Math.max(len, max)
-helper(root.left, root.val, len)                        // helper(root.left, root, len)
-helper(root.right, root.val, len)                       // helper(root.right, root.val, len)
+void helper(TreeNode root, int parentVal, int len)        // void helper(TreeNode root, TreeNode parent, int len)
+if root is null  update max with current len and return;  // if root is null  return;
+if root.val = parentVal + 1 len++                         // if (parent is not null and parent.val + 1 = root.val) len++ 
+else max = Math.max(max, len)                            // else len = 1
+    len = 1                                              // max = Math.max(len, max)
+helper(root.left, root.val, len)                         // helper(root.left, root, len)
+helper(root.right, root.val, len)                        // helper(root.right, root.val, len)
 ```     
 **method 2**: not use global variable (share status for multithread)        
 return maxLen                           
