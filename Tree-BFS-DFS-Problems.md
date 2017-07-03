@@ -493,20 +493,19 @@ longest path size: no need to record the start/end node, just the length up to t
 check if node.val = parentVal + 1  => record the parent value              
 **method 1**: top down preorder traverse path ended at every node, update max (global variable)                         
 ```java
-if root is null return 0;
-helper(root, Integer.MIN_VALUE, len)
+if root is null return 0;                                //just helper(root, null, 0) 
+helper(root, Integer.MIN_VALUE, 1)                       //return max
 return max   
-void helper(TreeNode root, int parentVal, int len)      
-if root is null  update max with current len and return 
-if root.val = parentVal + 1 
-    len++
-else max = Math.max(max, len)
-    len = 1  
-helper(root.left, root.val, len)
-helper(root.right, root.val, len)
+void helper(TreeNode root, int parentVal, int len)       //use TreeNode parent instead of parentVal
+if root is null  update max with current len and return  //if root is null  return;
+if root.val = parentVal + 1 len++                        //if (parent is not null and parent.val + 1 = root.val) len++ 
+else max = Math.max(max, len)                           // else len = 1
+    len = 1                                             // max = Math.max(len, max)
+helper(root.left, root.val, len)                        // helper(root.left, root, len)
+helper(root.right, root.val, len)                       // helper(root.right, root.val, len)
 ```     
 **method 2**: not use global variable (share status for multithread)        
-use return value as maxLen                          
+return maxLen                           
 get curMaxLength of path ended at current node, its left child and right child                  
 ```java
 if root is null return 0;
@@ -535,6 +534,22 @@ if (root.right == null || root.right.val != root.val + 1) rightLen = 1;
 int len = Math.max(leftLen, rightLen);
 maxLen = Math.max(len, maxLen);
 return len;
+```
+**method 4**: not use global variable (share status for multithread)        
+return both curLen and maxLen, use wrapper class to return          
+```java
+CurLenWithMaxLen(int curLen, int maxLen)
+return helper(root).maxLen;
+
+CurLenWithMaxLen helper(TreeNode root)
+if (root == null) return new CurLenWithMaxLen(0, 0);
+CurLenWithMaxLen left = helper6(root.left);
+CurLenWithMaxLen right = helper6(root.right);
+int curLeftLen = (root.left != null && root.left.val == root.val + 1) ? left.curLen + 1: 1;
+int curRightLen = (root.right != null && root.right.val == root.val + 1) ? right.curLen + 1: 1;
+int curLen = Math.max(curLeftLen, curRightLen);
+int maxLen = Math.max(Math.max(left.maxLen, right.maxLen), curLen);
+return new CurLenWithMaxLen(curLen, maxLen);
 ```
 ### 129. Sum Root to Leaf Numbers         
 _input_: root of a tree and integer target, _output_: sum of all paths       
