@@ -155,7 +155,7 @@ _output_: the area of largest rectangle in the histogram
 _essence_: find the boundary of the rectangle and update the maximum area        
 **note**: when the current height is smaller than the peeked value, we need to update the value      
 **method**: find all subarrays using 2 nested for loops **(fails when 中间有坑)**         
-**method 1**: brute force O(n^2) time and O(n) space          
+**method 1**: for each height find the longest range O(n^2) time and O(n) space          
 use two array left/rightEndIndex to store the leftmost and rightmost index with height >= height[i]           
 ```java
 leftEndIndex[0] = 0;                                         // rightEndIndex[len - 1] = len - 1; 
@@ -167,8 +167,10 @@ for (i = 1 to len - 1)                                       // for (i = len - 2
 ```      
 iterate each height, compute the area with this as minimum height and update maxArea                 
 area = (rightEndIndex[i] - leftEndIndex[i] + 1) * heights[i]; maxArea = max(maxArea, area);
-      
-**method 2**: use a stack<index> to record the left boundary, curIndex as right boundary [0 - len]                         
+**method 2**: 遍历数组，每发现一个局部峰值，向前遍历所有的值，算出共同的矩形面积，每次对比保留最大值 O(n^2) time and O(1) space                          
+iterate the array, when find a local maximum, iterate back all height, calculate common area and update maxArea，      
+**method 3**: use a stack<index> to record the left end, curIndex as right end             
+each element is pushed and popped once O(n) time and O(n) space                                         
 **trick**: curIndex cur [0, len], if cur = len, curHeight = 0, else curHeight = heights[cur]           
 i. if curHeight <= height[peek], right boundary r = cur, h = heights[peek]                   
 iterate left while stack is not empty and curHeight <= height[peek]          
