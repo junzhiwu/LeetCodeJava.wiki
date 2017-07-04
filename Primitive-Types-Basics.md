@@ -56,7 +56,7 @@ Integer b = Integer.valueOf("444",16);
 **_interconvert integers, character and string_**       
 character -> integer: Character.getNumericValue(x)//x - '0'        
 integer -> character: (char)(3 + '0') 
-integer -> string:  String.valueOf(123)      
+integer -> string:  [String.valueOf](https://stackoverflow.com/questions/3335737/integer-tostringint-i-vs-string-valueofint-i)(123)      
 string -> integer: Integer.parseInt("42")   
 float -> string: Float.toString(-1.23)        
 _Random library in java_          
