@@ -159,8 +159,14 @@ use recursion and quick select, each time choose a pivot and make numbers into 3
 if the array length <= num/3 no need to check (cannot be the majority)     
 if count of pivot > num/3, add to result     
 the problem size is then reduced and we just need to process samely on left and right partitions       
-
-### P219. Contains Duplicate II
+### 217 Contains Duplicate          
+_input_: an array of integers if the        
+_output_: if the array contains any duplicates.          
+_assumption_: Your function should return true if any value appears at least twice in the array, and it should return false if every element is distinct.         
+**method 1**: iterate array using two nested for loops O(n^2) time and O(1) space                      
+**method 2**: sort the array then iterate in one pass O(nlogn) time and O(1) space           
+**method 3**: use HashSet          
+### 219. Contains Duplicate II
 _input_: int array and k      
 _output_: boolean whether two number apart <= k and are equal     
 _assumption and constraints_: the difference between i and j is at most k (no need and cannot sort)     
