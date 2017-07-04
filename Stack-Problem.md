@@ -152,14 +152,53 @@ if the string is not an operator (default), convert the string to its integer va
 ### 84.  Largest Rectangle in Histogram   
 _input_:  non-negative integer array, each is a histogram's bar height   
 _output_: the area of largest rectangle in the histogram    
-_essence_: find the boundary of the rectangle and update the maximum area    
+_essence_: find the boundary of the rectangle and update the maximum area        
 **note**: when the current height is smaller than the peeked value, we need to update the value      
-**method 1**: brute force O(n^2) time and O(n) space     
-for each number as a height, search and record the left and right end that constrain all the histogram >= height     
-then compute all the areas and get the maximum area      
-**method 2**: stack to record the left boundary (index of array)    
-if the current height is smaller the last one, we get the right boundary r, we need to compare all the areas with right boundary r and the left boundary (0 if stack is empty or last height), and update the current max area until the stack is empty or the peak height is larger than the current height     
-offer the current height
+**method**: find all subarrays using 2 nested for loops **(fails when 中间有坑)**         
+**method 1**: brute force O(n^2) time and O(n) space          
+use two array left/rightEndIndex to store the leftmost and rightmost index with height >= height[i]           
+```java
+leftEndIndex[0] = 0;                                         // rightEndIndex[len - 1] = len - 1; 
+for (i = 1 to len - 1)                                       // for (i = len - 2 to 0) 
+    curLeft = i - 1;                                         // curRight = i + 1
+    while curLeft >= 0 and height[curLeft] >= height[i]      // while curRight < len and height[curRight] >= height[i]
+        curLeft = leftEndIndex[curLeft] - 1;                 //     curRight = rightEndIndex[curRight] + 1;
+    leftEndIndex[i] = curLeft + 1                            // rightEndIndex[i] = curRight - 1; 
+```      
+iterate each height, compute the area with this as minimum height and update maxArea                 
+area = (rightEndIndex[i] - leftEndIndex[i] + 1) * heights[i]; maxArea = max(maxArea, area);
+      
+**method 2**: use a stack<index> to record the left boundary, curIndex as right boundary [0 - len]                         
+**trick**: curIndex cur [0, len], if cur = len, curHeight = 0, else curHeight = heights[cur]           
+i. if curHeight <= height[peek], right boundary r = cur, h = heights[peek]                   
+iterate left while stack is not empty and curHeight <= height[peek]          
+lastIndex = stack.pop, h = min(h, height[lastIndex]) = height[lastIndex]          
+after pop,  l = stack is empty ? 0 : lastIndex = stack.peek() + 1           
+area = h * (r - l)             
+**trick**: the boundary is like substring(i, j), i is inclusive as begin, j is not inclusive as end + 1           
+```java
+stack of index
+cur > stack.peek() -> offer
+cur <= stack.peek() -> continuously poll,      
+3  1  2  4  5  1
+0  1  2  3  4  5                      index                 height
+(0 - 0 + 1) * 3 = (1 - 0) * 3 -> [0, 1)                {*3}  1, 2, 4, 5, 1 
+stack is empty (1 - 0) * 3  -> [0 ,1)                  {}, 1, 2, 4, 5, 1
+~~~~~~~~~~~~~~~~~
+{1}, 2, 4, 5, 1 -> {1, 2}, 4, 5, 1 -> {1, 2, 4}, 5, 1 -> {1, 2, 4, 5}, 1
+~~~~~~~~~~~~~~~~~
+(4 - 4 +1) * 5 = (5 - 4) * 5  -> 1, 2, 3, [4, 5)       {1, 2, 4, *5}, 1 
+(4 - 3 +1) * 4 = (5 - 3) * 4  -> 1, 2, [3, 4, 5)       {1, 2, *4}, 1
+(4 - 2 +1) * 2 = (5 - 2) * 2  -> 1, [2, 3, 4, 5)       {1, *2}, 1
+(4 - 1 +1) * 1 = (5 - 1) * 1  -> [1, 2, 3, 4, 5)       {*1}, 1 //can omit
+stack is empty after pop     
+(4 - 0 +1) * 1 = (5 - 0) * 1  -> [0, 1, 2, 3, 4, 5)   {}, 
+since 1 * (5 - 1) < 1 * (5 - 0), can omit this case, if stack is empty after pop, h is minimum height so far          
+~~~~~~~~~~~~~~~~~  
+{1} end                              
+~~~~~~~~~~~~~~~~~
+(5 - 0 + 1) * 1 = (6 - 0) * 1-> [0, 1, 2, 3, 4, 5, 6)                  {*1}      
+```
 
 ### 42.  Trapping Rain Water   
 _input_:  non-negative integer array, each is a brick with height and width of 1 
