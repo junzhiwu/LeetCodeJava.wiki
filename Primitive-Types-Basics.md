@@ -77,3 +77,8 @@ use masks and create them in a machine independent way
 use a cache to accelerate operations by using it to brute force small inputs    
 commutativity and associativity can be used to perform operations in parallel and reorder operations    
 
+### [Regression Expression Pattern](https://docs.oracle.com/javase/7/docs/api/java/util/regex/Pattern.html)           
++  one or more        
+* zero or more          
+[a-z] range       
+| or          
