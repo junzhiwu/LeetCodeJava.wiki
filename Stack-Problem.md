@@ -154,8 +154,11 @@ _input_:  non-negative integer array, each is a histogram's bar height
 _output_: the area of largest rectangle in the histogram    
 _essence_: find the boundary of the rectangle and update the maximum area        
 **note**: when the current height is smaller than the peeked value, we need to update the value      
-**method**: find all subarrays using 2 nested for loops **(fails when 中间有坑)**         
-**method 1**: for each height find the longest range O(n^2) time and O(n) space          
+**method 1**: for every two boundaries, update the maximum common area O(n^3) time and O(1) space                 
+two nested for loop to select two boundaries, another loop to find the minimum height            
+**improve: find minHeight of the current pair using minHeight of the previous pair** O(n^2) time and O(1) space             
+**trick**: inner loop is to find the right boundary given left boundary in outer loop, the height只会减少          
+**method 2**: for each height find the longest range O(n^2) time and O(n) space          
 use two array left/rightEndIndex to store the leftmost and rightmost index with height >= height[i]           
 ```java
 leftEndIndex[0] = 0;                                         // rightEndIndex[len - 1] = len - 1; 
@@ -167,9 +170,15 @@ for (i = 1 to len - 1)                                       // for (i = len - 2
 ```      
 iterate each height, compute the area with this as minimum height and update maxArea                 
 area = (rightEndIndex[i] - leftEndIndex[i] + 1) * heights[i]; maxArea = max(maxArea, area);
-**method 2**: 遍历数组，每发现一个局部峰值，向前遍历所有的值，算出共同的矩形面积，每次对比保留最大值 O(n^2) time and O(1) space                          
+**method 3**: 遍历数组，每发现一个局部峰值，向前遍历所有的值，算出共同的矩形面积，每次对比保留最大值 O(n^2) time and O(1) space                          
 iterate the array, when find a local maximum, iterate back all height, calculate common area and update maxArea，      
-**method 3**: use a stack<index> to record the left end, curIndex as right end             
+**method 4**: Divide and conquer O(nlogn)-O(n^2) time and O(n) space (Recursion with worst case depth n)             
+The widest possible rectangle with height = minHeight. -> find minHeightIndex in [left, right] and get area                                                 
+The maxArea confined to the left of the minHeight bar(subproblem)-> area(heights, left, minHeightIndex - 1)                          
+The maxArea confined to the right of the minHeight bar(subproblem)-> area(heights, minHeightIndex + 1, right)                 
+return Math.max(area, leftarea, rightarea)           
+**improve**: use segment tree             
+**method 5**: use a stack<index> to record the left end, curIndex as right end             
 each element is pushed and popped once O(n) time and O(n) space                                         
 **trick**: curIndex cur [0, len], if cur = len, curHeight = 0, else curHeight = heights[cur]           
 i. if curHeight <= height[peek], right boundary r = cur, h = heights[peek]                   
@@ -206,9 +215,15 @@ since 1 * (5 - 1) < 1 * (5 - 0), can omit this case, if stack is empty after pop
 _input_:  non-negative integer array, each is a brick with height and width of 1 
 _output_: the area constrained by the bar that could trap water
 _essence_: find the left and right boundary of a container    
-**note**: when the current height is larger than the peeked value, we need to update the value      
-**method 1**:  stack to record the left boundary (index of array)   
+**note**: when the current height is larger than the peeked value, we need to update the value        
+**method 1**: for each position i in [1, len - 1], we get maxWallHeight = min(maxLeftHeight, maxRightHeight)           
+each height contribute maxWallHeight - height[i], O(n^2) time and O(1) space                
+**trick**: find maxLeftHeight in [0, i], maxRightHeight in [i, len - 1]            
+**method 2**: [Dynamic Programming](https://leetcode.com/articles/trapping-rain-water/#approach-2-dynamic-programming-accepted)
+**method 3**:  stack to record the left boundary (index of array)   
 if the current height is larger the last one, we get the right boundary r, we need to calculate the volume     
   if the stack is empty, no left boundary, the volume is 0      
   else: height = min(peekHight, curHeight) - pollLastHeight, width = rightIndex - 1 - leftIndex    
-then push the current height into increment the    
+then push the current height into increment the        
+**method 4**: use [two pointers](https://leetcode.com/articles/trapping-rain-water/#approach-4-using-2-pointers-accepted) to iterate the array in one pass O(n) time and O(1) space        
+
