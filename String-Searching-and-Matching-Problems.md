@@ -57,3 +57,27 @@ reduce the count of letter in the map
 first count all letters in magazine count[magazineLetter - 'a']++        
 if count[ransomNoteLetter - 'a']-- = 0, return false         
    
+### 520. Detect Capital          
+_input_: Given a word, you need to judge whether the use of capitals in it is right or not.        
+_note_: We define the usage of capitals in a word to be right when one of the following cases holds:                      
+All letters in this word are capitals, like "USA".                    
+All letters in this word are not capitals, like "leetcode".                    
+Only the first letter in this word is capital if it has more than one letter, like "Google".                    
+Otherwise, we define that this word doesn't use capitals in a right way.         
+**assumption**: Note: The input will be a non-empty word consisting of uppercase and lowercase latin letters.                     
+**method 1**: use two int variables to count lowerLetter and upperLetter         
+invalid case i: if the count of lower letter > 0 and the current letter is upper case            
+invalid case ii: if the count of upper letter > 1 and the current letter is lower case        
+update lowerCount or upperCount            
+**method 2**: use definition          
+valid case i: word.equals(word.toUpperCase())          
+valid case ii: word.equals(word.toLowerCase())        
+valid case iii: first letter is uppercase and the remaining substring is all lowercase         
+Character.isUpperCase(word.charAt(0)) && word.substring(1).equals(word.substring(1).toLowerCase())         
+**method 3**: combine two cases into one:             
+valid case i: word.equals(word.toUpperCase())          
+valid case ii: first letter is uppercase and the remaining substring is all lowercase         
+Character.isUpperCase(word.charAt(0)) && word.substring(1).equals(word.substring(1).toLowerCase())         
+**method 4**: regression expression match          
+word.matches("[A-Z]+|[a-z]+|[A-Z][a-z]+")           
+
