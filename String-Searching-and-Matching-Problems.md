@@ -65,16 +65,20 @@ All letters in this word are not capitals, like "leetcode".
 Only the first letter in this word is capital if it has more than one letter, like "Google".                    
 Otherwise, we define that this word doesn't use capitals in a right way.         
 **assumption**: Note: The input will be a non-empty word consisting of uppercase and lowercase latin letters.                     
-**method 1**: use two int variables to count lowerLetter and upperLetter         
+**trick**: (Character.isUpperCase/isLowerCase/char <= 'Z')          
+**method 1**: use two int variables to count lowerLetter and upperLetter                  
 invalid case i: if the count of lower letter > 0 and the current letter is upper case            
 invalid case ii: if the count of upper letter > 1 and the current letter is lower case        
 update lowerCount or upperCount            
-**method 2**: use definition          
+**method 2**: just count upper letter (only low and upper case)                         
+iterate the input string and count upper letter          
+return count = 0 or count = len or (count = 1 and first letter is upper case)             
+**method 3**: use definition          
 valid case i: word.equals(word.toUpperCase())          
 valid case ii: word.equals(word.toLowerCase())        
 valid case iii: first letter is uppercase and the remaining substring is all lowercase         
 Character.isUpperCase(word.charAt(0)) && word.substring(1).equals(word.substring(1).toLowerCase())         
-**method 3**: combine two cases into one:             
+**method 4**: combine two cases into one:             
 valid case i: word.equals(word.toUpperCase())          
 valid case ii: first letter is uppercase and the remaining substring is all lowercase         
 Character.isUpperCase(word.charAt(0)) && word.substring(1).equals(word.substring(1).toLowerCase())         
