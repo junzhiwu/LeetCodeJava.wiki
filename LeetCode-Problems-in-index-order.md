@@ -494,7 +494,7 @@
 | [56](https://github1com/junzhiwu/LeetCodeJava/wiki/Find-and-remove-specific-element-problem) | `Merge Intervals` | Hard |
 | [55](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Jump Game` | Medium |
 | [54](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Spiral Matrix` | Medium |
-| [53](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `Maximum Subarray` | Medium |
+| [53](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem/_edit) | `Maximum Subarray` | Medium |
 | `52` | `N-Queens II` | Hard |
 | [51](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem#l4) | `N-Queens` | N-Queens II |
 | [50](https://github1com/junzhiwu/LeetCodeJava/wiki/Stack-Problem) | `Pow(x, n)` | Medium |
