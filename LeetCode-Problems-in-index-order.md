@@ -397,7 +397,7 @@
 | 153 | Find Minimum in Rotated Sorted Array | Medium |
 | 152 | Maximum Product Subarray | Medium |
 | 151 | Reverse Words in a String | Medium |
-| 150 | Evaluate Reverse Polish Notation | Medium |
+| [150](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s2) | Evaluate Reverse Polish Notation | Medium |
 | 149 | Max Points on a Line | Hard |
 | 148 | Sort List | Medium |
 | 147 | Insertion Sort List | Medium |
@@ -463,7 +463,7 @@
 | 87 | Scramble String | Hard |
 | 86 | Partition List | Medium |
 | 85 | Maximal Rectangle | Hard |
-| 84 | Largest Rectangle in Histogram | Hard |
+| [84](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s3) | Largest Rectangle in Histogram | Hard |
 | 83 | Remove Duplicates from Sorted List | Easy |
 | 82 | Remove Duplicates from Sorted List II | Medium |
 | 81 | Search in Rotated Sorted Array II | Medium |
@@ -476,7 +476,7 @@
 | 74 | Search a 2D Matrix | Medium |
 | 73 | Set Matrix Zeroes | Medium |
 | 72 | Edit Distance | Hard |
-| 71 | Simplify Path | Medium |
+| [71](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s1) | Simplify Path | Medium |
 | 70 | Climbing Stairs | Easy |
 | 69 | Sqrt(x) | Medium |
 | 68 | Text Justification | Hard |
@@ -505,7 +505,7 @@
 | [45](https://github1com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | ` | Jump Game II |  ` | Hard |
 | [44](https://github1com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Wildcard Matching` | Hard |
 | [43](https://github1com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Multiply Strings |  ` | Medium |
-| [42](https://github1com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Trapping Rain Water` | Hard |
+| [42](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s3) | `Trapping Rain Water` | Hard |
 | [41](https://github1com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `First Missing Positive` | Hard |
 | `40` | `Combination Sum II` | Medium |
 | [39](https://github1com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2)| `Combination Sum` | Medium |     
