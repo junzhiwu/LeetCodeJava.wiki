@@ -221,16 +221,15 @@ each height contribute maxWallHeight - height[i], O(n^2) time and O(1) space
 **trick**: find maxLeftHeight in [0, i], maxRightHeight in [i, len - 1]            
 **method 2**: improve using [Dynamic Programming](https://leetcode.com/articles/trapping-rain-water/#approach-2-dynamic-programming-accepted) O(n) time and O(n) space           
 improve method 1 using multiple traverse + record to replace inner loop         
-iterate from left to right, use leftWallHeight[] to store the leftwallMaxHeight: wall[0] = height[0]       
-iterate from right to left, use rightWallHeight[] to store the rightWallMaxHeight: wall[len - 1] = height[len - 1]                      
+iterate from left to right, store the leftwallMaxHeight: lwallmax[0] = height[0]       
+iterate from right to left, store the rightWallMaxHeight: rwallmax[len - 1] = height[len - 1]                      
 iterate from left to right, totalwater += lowerWallHeight - height[i]        
 **improve** use one array and two pass        
 **method 3**: stack to record the left boundary index, curIndex as right boundary index          
 ```java
 while i < len             // for (int i = 0; i < len; i++)
     while stack is not empty and height[i] > height[peek]            
-        curHeight = height[stack.pop()] 
-    //if stack is not empty after pop, leftWall = height[peek], rightWall = height[i]       
+        curHeight = height[stack.pop()] //if stack is not empty after pop, leftWall = height[peek], rightWall = height[i]       
         totalWater += stack.isEmpty() ? 0: (min(height[peek], height[i]) - curHeight) * (i - peek - 1)  //in for loop, add i--
     stack.offerFirst(i++)   // in for loop no i++    
 ```
