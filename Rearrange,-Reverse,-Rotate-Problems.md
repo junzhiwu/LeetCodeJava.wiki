@@ -11,7 +11,13 @@ two pointers, reverse, cyclic replacements(189)
 > **check if a character is a vowel**:      
 1 c == 'a' || c == 'A' || ...        
 2 s = 'aeiouAEIOU' return s.indexOf(c) != -1      
+- [One Dimentional Array Problems](#h1)
+- [Two Dimentional Array Problems](#h2)
 
+
+<a name="h1" />      
+
+## One Dimensional Array Problems        
     
 ### 31. Next Permutation           
 _input_:  an integer array                  
@@ -181,7 +187,20 @@ O(n) time and O(n) space
 O(n) time and O(1) space        
  
 
-  
+<a name="h2" />      
+    
+## Two Dimensional Array Problems          
+### 48. Rotate Image      
+_input_: an n x n 2D matrix representing an image.            
+_output_: Rotate the image by 90 degrees (clockwise).          
+**Follow up**: Could you do this in-place?          
+**method 1**: reverse up side down then swap along diagonal         
+**method 2**: transpose the matrix then flip each row horizontally        
+**method 3**: swap one variables on four sides each time        
+n / 2 layer, i -> n - i - 1
+top <- left <- bottom <- right         
+
+
 
    
 
