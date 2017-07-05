@@ -220,7 +220,22 @@ once the sum >= target, repeatedly move start right to decrease the length until
 **method 3**: binary search the length O(nlogn) time and O(1) space       
 if the subarray of midLen has sum >= target, endLen = midLen - 1, update minLen        
 else beginLen = midLen + 1          
-         
+
+### 53. Maximum Subarray           
+_input_: an integer array           
+_output_: find the contiguous subarray within an array (containing at least one number) which has the largest sum.           
+For example, given the array [-2,1,-3,4,-1,2,1,-5,4],          
+the contiguous subarray [4,-1,2,1] has the largest sum = 6.        
+**method 1**: brute force, select two boundary index, add numbers in the range O(n^3) time and O(1) space        
+**improve**: use cumulative sum: O(n^2) time and O(1) space           
+**method 2**: iterate in one pass using sum = 0, maxSum = nums[i]                            
+i. if sum < 0 reset sum = nums[i], else sum += nums[i], update maxSum         
+ii. sum = max(nums[i], sum + nums[i]), update maxSum       
+**method 3**: divide and conquer: f(nums, left, right)         
+leftMax = f(nums, left, mid - 1), rightMax = f(nums, mid + 1, max)
+update the midMax = nums[mid] in left subarray from mid - 1 to left
+update the midMax in right subarray from mid + 1 to right         
+     
 ### 325. Maximum Size Subarray Sum Equals k         
 _input_: an array of integers and an integer k                
 _output_:  the maximum length of a subarray that sums to k.                 
