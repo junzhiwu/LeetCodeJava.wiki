@@ -111,3 +111,11 @@ else (num < max2) updae max3
 return max3 = null? max : max3         
 **trick**: check is null use ==, not equals          
 
+### 347. Top K Frequent Elements             
+_input_:  a non-empty array of integers,        
+_output_:  the k most frequent elements.              
+
+### 451. Sort Characters By Frequency              
+_input_: a string,        
+_output_: sort it in decreasing order based on the frequency of characters.           
+
