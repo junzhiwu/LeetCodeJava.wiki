@@ -7,7 +7,8 @@
 
 **Array & String Problems**
 * [Array and String BackGround Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-and-String-Back-ground-knowledge)         
-* [Map&Set Background](https://github.com/junzhiwu/LeetCodeJava/wiki/MapvsSet)
+* [Map&Set Background](https://github.com/junzhiwu/LeetCodeJava/wiki/MapvsSet)             
+* [Basic Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Basic-Problems)            
 * [Angrams and Palindrome](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)
 * [nested problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-Problems-with-nested-index)      
 * [boundary & extreme value](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem)
