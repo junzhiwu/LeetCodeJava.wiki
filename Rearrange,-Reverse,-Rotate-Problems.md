@@ -200,6 +200,15 @@ _output_: Rotate the image by 90 degrees (clockwise).
 n / 2 layer, i -> n - i - 1
 top <- left <- bottom <- right         
 
+### 58. Spiral Matrix           
+_input_:  a matrix of m x n elements (m rows, n columns),           
+_output_: Return all elements of the matrix in spiral order.           
+find the rule, find subproblems: repeat loop, find start node in four sides       
+**trick**: not n * n, row size and column size may not equal          
+**method 1**:         
+
+
+
 
 
    
