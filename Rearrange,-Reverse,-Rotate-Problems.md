@@ -200,12 +200,40 @@ _output_: Rotate the image by 90 degrees (clockwise).
 n / 2 layer, i -> n - i - 1
 top <- left <- bottom <- right         
 
-### 58. Spiral Matrix           
+### 54. Spiral Matrix           
 _input_:  a matrix of m x n elements (m rows, n columns),           
 _output_: Return all elements of the matrix in spiral order.           
 find the rule, find subproblems: repeat loop, find start node in four sides       
 **trick**: not n * n, row size and column size may not equal          
-**method 1**:         
+iterate each layer [0 - min(m,n) / 2], each layer has m or n elements,             
+we iterate each side with m - 1 or n - 1 elements          
+**corner case**, if m = 1 or n = 1, add the remaining row/column            
+**method 1**: recursion                  
+**basecase**:  if m = 0 or n = 0 return           
+if m = 1 add the last column and return;  if n = 1 add the last row and return            
+**recursive call**: upper row (n - 1), right column (m - 1), bottom row (n - 1), left column (m - 1)                    
+m -= 2, n -= 2, layer++         
+**method 2**: iteration, for each layer = 0 to min(m, n) / 2            
+add m elements in the upper row, n elements in the right column,         
+check if m = 1 or n = 1, if so, we iterate the last side and break the for loop         
+m elements in the bottom row, n elements in left column, m -= 2, n -= 2         
+**method 3**: use a iteration to track the next element to process and the direction         
+move right{0, 1} -> down{1, 0} -> left{0, -1} -> up{-1, 0}          
+
+### 59. Spiral Matrix II            
+_input_:  an integer n           
+_output_: a square matrix filled with elements from 1 to n^2 in spiral order.          
+**essence**: iterate the created array  n / 2 layers, each time we write n - 1 elements on four sides          
+**method 1**: iteration, for each layer = 0 to min(m, n) / 2          
+up row, right column, bottom row, left column           
+**corner case**: if n is odd number, in the end we write matrix[layer][layer] = val++        
+**method 2**: use a iteration to track the next element to process and the direction            
+move right{0, 1} -> down{1, 0} -> left{0, -1} -> up{-1, 0},         
+SHIFT[][] = {{0, 1}, {1, 0}, {0, - 1}, {-1, 0}, dir = (dir + 1) % 4;             
+
+          
+
+
 
 
 
