@@ -94,19 +94,24 @@ iterate two arrays, if new start > last end, add into result, use two indices to
 
 ### 57. Insert Interval        
 _input_: a set of non-overlapping intervals,                
-_output_: insert a new interval into the intervals (merge if necessary).        
+_output_: insert a new interval into the intervals (merge if necessary).          
 _assumptions_: the intervals were initially sorted according to their start times.         
-_essence_: check overlap of new interval and interval list, 
-**method 1**: iterate the interval lists and merge  
-if cur.end < newInteval.start, no overlap (left to new interval) add to result        
-elif cur.start > newInt.end, already overlap, add the merged newInt to result, update newInt as the next interval         
-else these two intervals overlap, update the start (min start) and end (max end) for the merged interval         
+_essence_: check overlap of new interval and interval list,          
+**method 1**: iterate the interval lists and merge           
+```java
+if newInterval is null or cur.end < newInteval.start // no overlap (cur is left to new)
+    add cur interval to result        
+elif cur.start > newInt.end // no overlap anymore (cur is right to new)        
+  i. add newInt to result, newInt = curInt            
+  ii. add newInt to result and newInt = null    
+else these two intervals overlap, update the start (min start) and end (max end) for the merged interval   
+```       
 **method 2**: add intervals before new interval starts, update merged interval, add intervals after new intervals           
-cur.end < newInterval.start, add to result list        
+cur.end < newInterval.start, add cur to result list  (cur is left to newInterval)                    
 cur.start <= newInterval.end, overlap, update min start and max end, then add to result list      
 the remain intervals (cur.start > newInterval.end) are added to result list         
+make the merged interval as new interval incase of overlapping with following intervals            
 
- make the merged interval as new interval incase of overlapping with following intervals            
 ### 75 sort colors     
 _input_: an integer array with valus of three numbers 0, 1, 2      
 _output_: the sorted input       
