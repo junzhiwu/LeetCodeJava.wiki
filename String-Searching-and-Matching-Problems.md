@@ -49,11 +49,13 @@ _input_: an arbitrary ransom note string and another string containing letters f
 _output_: return true if the ransom note can be constructed from the magazines; else false.        
 _note_: Each letter in the magazine string can only be used once in your ransom note.          
 **essence**: check if all letters in ransomNote has count <= that in magazine         
-**method 1**: use map<letter, count>         
+**method 1**: brute force, check for each character in letter whether the frequency is larger in magazine       
+O(n^2) time and O(1) space, check all characters(not in letter) and multiple passes                    
+**method 2**: use map<letter, count>         
 first count all letters in magazine, then check ransomNote        
 if map does not contain letter or the count is 0, return false         
 reduce the count of letter in the map              
-**method 2**: use int array count                  
+**method 3**: use int array count                  
 first count all letters in magazine count[magazineLetter - 'a']++        
 if count[ransomNoteLetter - 'a']-- = 0, return false         
    
