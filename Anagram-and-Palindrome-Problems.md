@@ -102,9 +102,9 @@ for each string in the input, if it is not null, iterate the remain of the array
 if met an anagram, add to the anagram list and set that string to null            
 **method for checking anagram to each other**: use count[26], sort charArrays and check euqals            
 **method 2**: use HashMap O(cn) time and O(n) space      
-map<sortString, indexInResultList>
-map<hash<letter>multiplication, indexInResultList>, prime[26] stores the first 26 primes, which is hash(c - 'a')         
-map<letterCountToString, indexInResultList>, count each letter, append them as a string                    
+map<sortString, indexInResultList>              
+map<hash<letter>multiplication, indexInResultList>, prime[26] stores the first 26 primes, which is hash(c - 'a')                   
+map<letterCountToString, indexInResultList>, count each letter, append them as a string                     
 ```
 new map<hash, index>(), new resultList
 if (strs == null || strs.length == 0) return result;
