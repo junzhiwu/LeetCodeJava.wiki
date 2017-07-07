@@ -95,13 +95,12 @@ rMax is the rightmost letter of the longest palindrome
 use maxLen and maxStrCenter to get the length and center index of longest palindrome             
 ```
 p[i] = rMax > i ? Math.min(p[2 * idx - i], rMax - i) : 1;            
-case 1. if rMax > i, P[i] = min(p[2 * idx - i], rMax - i), [reference] 
-(http://www.cnblogs.com/grandyang/p/4475985.html)             
+**case 1**. if rMax > i, P[i] = min(p[2 * idx - i], rMax - i), [reference](http://www.cnblogs.com/grandyang/p/4475985.html)             
 i. 当 rMax - i > P[j] 的时候，以S[j]为中心的回文子串包含在以S[idx]为中心的回文子串中，           
 由于 i 和 j 对称，以S[i]为中心的回文子串必然包含在以S[idx]为中心的回文子串中，所以必有 P[i] = P[j]            
 ii. 当 rMax - i <= P[j] 的时候，以S[j]为中心的回文子串不一定完全包含于以S[idx]为中心的回文子串中。           
-基于对称性可知以S[i]为中心的回文子串，向右至少会扩张到rMax的位置，即P[i] >= mx - i。至于rMax之后的部分是否对称，需要继续匹配才知。          
-case 2. rMax <= i 的情况，无法对 P[i]做更多的假设，只能set P[i] = 1，然后再去匹配了          
+基于对称性可知以S[i]为中心的回文子串向右至少会扩张到rMax的位置，即P[i] >= mx - i。rMax之后的部分是否对称需要继续匹配才知。          
+**case 2**. rMax <= i 的情况，无法对 P[i]做更多的假设，只能set P[i] = 1，然后再去匹配了          
 ```
 // update P[i] idx, rMax, rmaxLen and maxStrCenter
 if (i + P[i] and i - P[i] is int boundary and S[i + P[i]] == S[i - P[i]]) P[i]++ 
