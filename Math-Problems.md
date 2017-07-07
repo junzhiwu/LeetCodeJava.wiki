@@ -68,8 +68,8 @@ _output_: Add the two numbers and return it as a linked list.
 The digits are stored in reverse order and each of their nodes contain a single digit.            
 assume the two numbers do not contain any leading zero, except the number 0 itself.           
 _corner case_:           
-1) both null and carrier = 0 return null, 2) one is null, return the other           
-2) at least one is not null: sum and mod, update the carrier                        
+i. both null and carrier = 0 return null, 2) one is null, return the other           
+ii. at least one is not null: sum and mod, update the carrier                        
 **method 1**. calculate the sum and convert it into the linked list: 如果超过最大值 Integer.MAX_VALUE，overflow          
 **method 2**. as long as one list is not null or carrier != 0, get the sum, new node and update the carrier           
 use iteration (can change one input, if that list is longer reduce space)          
