@@ -186,9 +186,10 @@ _example_: [0,1,2,4,5,7], return ["0->2","4->5","7"].
 _input_:  string     
 _output_: the length of the longest substring without repeating characters.     
 _corner case_: string is null or empty return 0            
-**method 1**: brute force: O(n^2) time and O(1) space     
-for each number char as head, get the length of the longest non-repeating substring     
-update the max length if it is larger than the current length     
+**method 1**: brute force: O(n^2) time and O(n) space           
+for each number char as head, get the length of the longest non-repeating substring           
+update the max length if it is larger than the current length,          
+use HashSet to check duplicate for each starting index              
 each iteration, move only head or tail   
 **another brute force method:**
 for each number char as the tail (from right to left), get the length of the longest non-repeating substring        
