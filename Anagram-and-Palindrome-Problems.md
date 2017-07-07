@@ -79,7 +79,37 @@ checkPalindromeExtendFrom(s, l, r)
       maxLen = r - l - 1    
 ```
 **method 5**: [Manacher’s Algorithm](http://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/) O(n) [time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)               
-
+```
+1. add # and $ to string S to create a transformed string T like "$ l # l # l # ... # l #"      
+在每一个字符的左右都加上一个特殊字符，比如加上'#, 由于第一个和最后一个字符都是#号，且也需要搜索回文，为了防止越界，我们还需要在首尾再加上非#号字符，实际操作时我们只需给开头加上个非#号字符，结尾不用加的原因是字符串的结尾标识为'\0'，等于默认加过了。           
+tLen = SLen * 2 + 1, S[i] = T[i] / 2        
+2. create a array P of tLen to store the radius of palindrome centered at T[i],       
+P[i] = 1 + length of mirrored part, if palindrome is the letter itself, P[i] = 1 + 0 = 1          
+i        0   1   2   3   4   5
+S        1   2   2   1   2   2 
+T      # 1 # 2 # 2 # 1 # 2 # 2 #
+P      1 2 1 2 5 2 1 6 1 2 3 2 1
+3. to update array P, we use two variables rMax and idx,          
+idx is the center of the longest palindrome, the mirrored index i to idx is 2 * idx - i          
+rMax is the rightmost letter of the longest palindrome          
+use maxLen and maxStrCenter to get the length and center index of longest palindrome             
+```
+p[i] = rMax > i ? Math.min(p[2 * idx - i], rMax - i) : 1;            
+case 1. if rMax > i, P[i] = min(p[2 * idx - i], rMax - i), [reference] 
+(http://www.cnblogs.com/grandyang/p/4475985.html)             
+i. 当 rMax - i > P[j] 的时候，以S[j]为中心的回文子串包含在以S[idx]为中心的回文子串中，           
+由于 i 和 j 对称，以S[i]为中心的回文子串必然包含在以S[idx]为中心的回文子串中，所以必有 P[i] = P[j]            
+ii. 当 rMax - i <= P[j] 的时候，以S[j]为中心的回文子串不一定完全包含于以S[idx]为中心的回文子串中。           
+基于对称性可知以S[i]为中心的回文子串，向右至少会扩张到rMax的位置，即P[i] >= mx - i。至于rMax之后的部分是否对称，需要继续匹配才知。          
+case 2. rMax <= i 的情况，无法对 P[i]做更多的假设，只能set P[i] = 1，然后再去匹配了          
+```
+// update P[i] idx, rMax, rmaxLen and maxStrCenter
+if (i + P[i] and i - P[i] is int boundary and S[i + P[i]] == S[i - P[i]]) P[i]++ 
+if (rMax < i + p[i]) rMax = i + p[i]; idx = i;
+if (maxLen < p[i]) maxLen = p[i]; maxStrCenter = i; //maxLen = mirrored part size + 1
+int start = (maxStrCenter - maxLen) / 2;
+return s.substring(start, start + maxLen - 1);
+```
 ### 242 Valid Anagram    
 _input_: two String s and t      
 _output_: whether t is an anagram of s        
