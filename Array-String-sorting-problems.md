@@ -85,10 +85,11 @@ startTime[i] < endTime[i - 1] return false: O(nlogn) time and O(n) space
 
 ### 56 Merge Intervals         
 _input_:  a collection of intervals,            
-_output_: merge all overlapping intervals(start, end).
-**method 1**: (pq, list) sort the list with start, end in increasing order O(n logn) time                   
-iterate the sorted intervals, if the current intervals'end <= last interval, update max end for the last interval       
-otherwise, add the last interval into the result list               
+_output_: merge all overlapping intervals(start, end).             
+**method 1**: (pq, list) sort the list of start, end in increasing order O(nlogn) time                   
+add the first interval into the result as pre                        
+iterate the sorted intervals, if the curIntervals.end <= pre.end, pre.end is updated as the max one                 
+otherwise, add the current interval into result, add reset pre = cur                           
 **method 2**: use two arrays to store start and end time, sort two arrays,        
 iterate two arrays, if new start > last end, add into result, use two indices to iterate start and end array                   
 
