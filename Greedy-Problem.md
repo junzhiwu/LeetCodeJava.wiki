@@ -1,4 +1,22 @@
-## Greedy Problem
+## Greedy Problem            
+### 55. Jump Game         
+_input_: an array of non-negative integers,         
+_output_: Determine if you are able to reach the last index.           
+_assumption_:           
+You are initially positioned at the first index of the array.        
+Each element in the array represents your maximum jump length at that position.          
+**essence**: reach the farthest position we can reach                 
+**method 1**: O(n) time and O(1) space                    
+iterate the steps, each time update the farthest position we can reach             
+if we already pass the farthest position, we cannot go to the next step, return false          
+**method 2**: track the farthest position each time it can reach                   
+if it already reaches the farthest position and the farthest position < lastIndex return false          
+if the possible farthest position is already >= the last index, true           
+otherwise, keep going until we met one of the above situations         
+**method 3**: walk backward from the last index.           
+Keep track of the smallest index that can "jump" to the last index.             
+Check whether the current index can jump to this smallest index.           
+
 ### 121. Best Time to Buy and Sell Stock     
 input: integer array, each element is a price of each date     
 output: the maximum profit       
