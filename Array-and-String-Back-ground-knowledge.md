@@ -105,12 +105,13 @@ String is an immutable data structure.
 Each assignment and concatenation operation will result in allocation for new String 
 It supports location, substring, comparing operation.
 
-## Properties     
+## Properties            
 If we know that the charset is rather small, we can replace the Map with an integer array as direct access table.             
-Commonly used tables are:          
+Commonly used tables are:            
 int[26] for Letters 'a' - 'z' or 'A' - 'Z'            
 int[128] for ASCII            
 int[256] for Extended ASCII            
+
 ### Java library   
 - **length**: String: s.length() (StringBuilder: s.length(), StringBuffer: s.length())     
 static utility methods:        
