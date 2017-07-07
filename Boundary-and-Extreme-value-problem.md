@@ -1,6 +1,12 @@
 The extreme value is calculated within a range by two ends, use two pointers (when to move)   
 search and check duplicate: use HashTable (additional space) to improve time complexity       
 Useful method: HashMap, Two pointers, and Union find          
+If we know that the charset is rather small, we can replace the Map with an integer array as direct access table.             
+Commonly used tables are:          
+int[26] for Letters 'a' - 'z' or 'A' - 'Z'            
+int[128] for ASCII            
+int[256] for Extended ASCII            
+
 
 ### 135 candy         
 _input_: an integer array representing scores of children           
