@@ -173,15 +173,33 @@ repeat k times: each time find the largest one in the remaining array of size le
 **method 5**: use partition in quick select until the size > pivot = k - 1, return the pivot        
 select pivot improved: swap mid/random item with last before using the last item as pivot to make it random      
 
-### 274. H-Index (bucket sort)         
+### 274/275. H-Index I/II (bucket sort)         
 _input_: an unsorted integer array of citations                           
 _output_: compute the researcher's h-index             
 **definition**: h of all papers have >= h citations each, and the other N − h papers have < h citations each      
 _corner case_ : if the input is null or empty return 0         
-**method 1**: sort the array and iterate from left to find the first citation[i] >= (len - i), return len - i      
-**method 2**: bucket sort using hashmap/array O(n) time and O(n) space     
+**essence**: sort the array in descending order, iterate the array from left to right              
+if i >= citations[i] return i, after iterating all elements, return len          
+**method 1**: sort the array in increasing order + iteration                           
+```java
+// i. iterate from right to left  h 篇 >= h                    // ii. iterate from left to right  N - h篇 <= h
+for i = len - 1 to 0                                           for i = 0  to len - 1 
+    if (len - i - 1 >= citations[i]) return len - i - 1;           if (citations[i] >= len - i return len - i
+return len                                                     return 0
+```
+**method 2**:sort the array in increasing order + binary search            
+```java
+int len = citations.length, left = 0, right = len - 1;
+while (left <= right) 
+    int mid = left + (right - left) / 2;
+    if (citations[mid] == len - mid) return len - mid      
+    else if (citations[mid] > len - mid) right = mid - 1;
+    else left = mid + 1
+return len - left
+```    
+**method 3**: bucket sort using hashmap/array O(n) time and O(n) space     
 count papers for citation of 0 - len - 1 and citation >= len,    
-accumulate paper for citation <= i from high to low citation and if found accumulation > i return i       
+accumulate paper with citation from high to low, if find accumulation# >= i return i       
 
 ### 164. Maximum Gap         
 _input_ : a unsorted integer array 
