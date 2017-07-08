@@ -1,4 +1,23 @@
-### 4. Median of Two Sorted Arrays   
+i. search for an element in an array (if duplicate appears, return a random one)           
+l = 0, r = len - 1, m = (l + r) / 2 if nums[m] = e, return m, else if nums[m] < e l = m + 1, else r = m - 1        
+ii. search for the first index of an element in an array            
+l = 0, r = len - 1, if l = r check l, m = (l + r) / 2, if nums[m] >= e r = m, else l = m + 1                    
+iii. search for the last index of an element in an array           
+l = 0, r = len - 1, if l = r check l, m = (l + r + 1) / 2, if nums[m] <= e l = m, else r = m - 1         
+or return iv(e + 1) - 1       
+iv. search for the first index of an element > target in an array             
+l = 0, r = len, if l = r return l, m = (l + r) / 2, if nums[m] <= e l = m + 1, else r = m                              
+
+### 34. Search for a Range          
+_input_: an array of integers sorted in ascending order,           
+_output_: find the starting and ending position of a given target value.            
+_assumption_: Your algorithm's runtime complexity must be in the order of O(log n).           
+**method 1**: linear search iterate the array to find the two boundary index O(n) time         
+**method 2**: binary search: find the first index and last index of the target        
+first index:                   
+last index: l = 0, r = len - 1, m = (l + r + 1) / 2 if nums[m] <= target, l = m + 1, else r = m
+If the target is not found in the array, return [-1, -1].          
+### 4. Median of Two Sorted Arrays    
 _input_: two sorted arrays nums1 and nums2 of size m and n respectively.     
 _output_: the median of the two sorted arrays      
 _corner case_: if one array is null or empty return the median of the other array             
