@@ -113,6 +113,8 @@ cur.start <= newInterval.end, overlap, update min start and max end, then add to
 the remain intervals (cur.start > newInterval.end) are added to result list         
 make the merged interval as new interval incase of overlapping with following intervals            
 
+### [436. Find Right Interval](https://github.com/junzhiwu/LeetCodeJava/wiki/Searching-Problems)            
+
 ### 75 sort colors     
 _input_: an integer array with valus of three numbers 0, 1, 2      
 _output_: the sorted input       
