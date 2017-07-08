@@ -6,6 +6,7 @@
 ### TreeMap is simply a Red-Black Tree(a kind of balanced Binary Search Tree                      
 [TreeMap sort using its values](https://stackoverflow.com/questions/2864840/treemap-sort-by-value)                        
 **Libraries in java**                
+java.util.NavigableMap<Integer, Integer>         
 **ceilingEntry(k)** Searching using ceilingEntry in TreeMap takes O(logn) time.                
 returns the element of the TreeMap just with its key larger than the passed k        
 returns null if no such element exists.        
