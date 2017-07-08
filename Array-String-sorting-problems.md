@@ -193,8 +193,8 @@ int len = citations.length, left = 0, right = len - 1;
 while (left <= right) 
     int mid = left + (right - left) / 2;
     if (citations[mid] == len - mid) return len - mid      
-    else if (citations[mid] > len - mid) right = mid - 1;
-    else left = mid + 1
+    else if (citations[mid] > len - mid) right = mid - 1; // citations[mid] is too small 
+    else left = mid + 1//citations[mid] is too large
 return len - left
 ```    
 **method 3**: bucket sort using hashmap/array O(n) time and O(n) space     
