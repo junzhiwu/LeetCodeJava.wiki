@@ -38,4 +38,43 @@ else Keep [bRight + aLeft]
 **method 3**: O(log(min(M,N))) time         
 O(n+m) time and O(n + m) space         
 
-### 33 Search in Rotated Sorted Array          
+### 33 Search in Rotated Sorted Array           
+
+### 436. Find Right Interval          
+_input_: a set of intervals          
+_output: the set of index of right intervals of each element in input          
+**right interval**: for each of the interval i in input, if there exists an interval j whose start point is bigger than or equal to the end point of the interval i, we call that j is on the "right" of i.
+**assumption and constraint**:            
+For any interval i, you need to store the minimum interval j's index, which means that the interval j has the minimum start point to build the "right" relationship for interval i.          
+If the interval j doesn't exist, store -1 for the interval i.          
+Finally, you need output the stored value of each interval as an array.             
+You may assume the interval's end point is always bigger than its start point.            
+You may assume none of these intervals have the same start point.              
+**method 1**: brute force, iterate the other intervals for each interval             
+search: O(n^2) time and O(n) space, use a minStart and minIndex for each possible right interval               
+**method 2**: Sort the intervals by start time, use map<Interval, index> to keep the original index          
+linear search right interval: for ith interval, search interval from i + 1 to len - 1, once found break           
+map + sort + search:  O(nlogn) + O(n^2) = O(n^2) time and O(n) space          
+**method 3**: Sort the intervals by start time, use map<Interval, index> to keep the original index         
+binary search right interval: for ith interval, search interval in [left, right] = [i + 1, len - 1]                
+```java
+binaySearch(intervals, target, left, right) 
+if left >= right return intervals[left].start >= target ? intervals[left] : null         
+int mid = left + (right - left) / 2;
+if (intervals[mid].start < target) return binaySearch(intervals, target, mid + 1, right) 
+else return binaySearch(intervals, target, left, mid);
+```
+rightInterval[map.get(intervals[i])] = search result == null ?  -1 : map.get(result);          
+**method 4**: TreeMap<Interval.start, index>          
+**trick**: use condition that no duplicate start, we can use it as key in treeMap                         
+for each interval, use TreeMap.ceilingEntry(interval.end) to obtain the interval in the TreeMap with its Key (start) just larger than the end point of the currently chosen interval.         
+```java
+rightInterval[map.get(intervals[i].start)] = map.ceilingEntry(intervals[i].end) == null ? -1 : map.ceilingEntry(intervals[i].end).getValue();
+```       
+**method 5**: sort intervals by start and end respectively + hashMap + [iterating two sorted arrays](https://leetcode.com/articles/find-right-interval/#approach-5-using-two-arrays-without-binary-searchaccepted)             
+sort input into two arrays by start time and end time respectively       
+```java
+for int i = 0 to end.len - 1
+    while (j < start.len and start[j].start < end[i].end) j++       
+    rightInterval[map.get(end[i])] = j == intervals.length ? -1 : map.get(start[j]);   
+```   
