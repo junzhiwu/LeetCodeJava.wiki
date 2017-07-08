@@ -69,7 +69,7 @@ ArrayList<Element> arraylist = new ArrayList<Element>(Arrays.asList(array))
 - **Arrays.binarySearch(A, x)**
      - search the sorted array A for value x, returning the index found, else the index where it could be inserted while maintaining the sorted order
 - **Arrays.copyOf(Type[] A, int n)**
-     - return an array of size n such that the first k elements of their array are copied from a, where k = min(n,A.length)
+     - return an array of size n such that the first k elements of their array are copied from a, where k = min(n,A.length) e.g. int[] copy = Arrays.copyOf(org, 5);
      - if n > A.length, then the last n - A.length element in this array will be padded with default values, 0 for an array of int and null for array of objects
 - **Arrays.copyOfRange(A,s,t)**
      returns an array of size t - s such that the elements of this array are copied in order from A[s] to A[t-1], where s < t, padded as with copy() if t > A.length
