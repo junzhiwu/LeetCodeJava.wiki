@@ -23,6 +23,37 @@ int RabinKarp(String s, String t, n, m) {
 **KMP**:
 **Boyer-Moore**:          
 
+### 299. Bulls and Cows          
+_input_: given two strings secret and guess         
+_output_: return bullNum and cowNum in forsmat bullNum + "A" + cowNum + "B"       
+bullNum: how many digits in guess string match secret number exactly in both digit and position (called "bulls")         cowNum: how many digits match the secret number but locate in the wrong position (called "cows").    
+**assumption**: the secret "number" and guess string only contain digits, and their lengths are always equal.           
+**fail method**: use map<digit, list of index>, two passes         
+iterate secret digit, then iterate guess, if index of guess digit in map, list.remove(new Integer(index)         
+if list is empty remove that entry         
+fail on case 1234, 0111, **cowNum may over count for mismatch position cases **        
+**trick**: bull check one time, cow maybe check more times            
+**essence**: for matched case, bullCount will record the exact same times                   
+**for unmatched cases, digit exist n times in secret, we can only minus n times (not affected by guess) **        
+use hashMap => count[10] (only digits => 0 - 9)               
+**method 1**: use two digitCount for secret and guess respectively + 2 passes               
+iterate digit in secret and guess at the same pace, if matched bullCount++             
+else update digit in coresponding count array       
+iterate 10 digits in two count arrays, cowCount += min(secretDigitCount[i], guessDigitCount[i])           
+**method 2**: use one digitCount array + 2 passes
+iterate two string in 1st pass 
+i. update mismatched number in secret digitCount[secret[digit]]++          
+ii. update bullCount for matched case bullCount++          
+iterate two string again to          
+if two digits mismatch and count[guess[digit]] >0, cowCount++, digitCount[guess.charAt(i) - '0']--;          
+**method 3**: one pass + one digitCount array                 
+iterate guess and secret, update digitCount[digit] and cowCount if not match, else update bullCount       
+```java
+if two digit matches, bullCount++        
+else 
+    if count[secret[i]] >< 0, cowCount++        
+    count[secret[i]]++, count[guess[i]]--            
+```
 ### 28. Implement strStr()        
 _input_: string haystack, string needle        
 _output_: the index of the first occurrence of needle in haystack, or -1 if needle is not part of haystack. 
