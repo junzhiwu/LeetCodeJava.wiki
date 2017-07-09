@@ -1,4 +1,5 @@
-
+118 Hard   319 Medium    175 Easy             
+     
 | Queue Method | Title | Difficulty |
 |--------|--------|--------|
 | 561 | Array Partition I | Easy |
@@ -77,7 +78,7 @@
 | 486 |Predict the Winner | Medium |
 | 485 |Max Consecutive Ones | Easy |
 | 484 |Find Permutation $ | Medium |
-| 483 |Smallest Good Base | Hard |
+| [483](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Search-Problems) |Smallest Good Base | Hard |
 | 482 |License Key Formatting | Medium |
 | 481 |Magical String | Medium |
 | 480 |Sliding Window Median | Hard |
@@ -118,7 +119,7 @@
 | 439 | Ternary Expression Parser $ | Medium |
 | 438 | Find All Anagrams in a String | Easy | 
 | 437 | Path Sum III | Easy |
-| 436 | Find Right Interval | Medium |
+| [436](https://github.com/junzhiwu/LeetCodeJava/wiki/Searching-Problems) | Find Right Interval | Medium |
 | 435 | Non-overlapping Intervals  | Medium |
 | 434 | Number of Segments in a String | Easy | 
 | 432 | All O`one Data Structure | Hard |
@@ -248,7 +249,7 @@
 | 302 | Smallest Rectangle Enclosing Black Pixels $ | Hard |
 | 301 | Remove Invalid Parentheses | Hard |
 | 300 | Longest Increasing Subsequence | Medium |
-| 299 | Bulls and Cows | Easy |
+| [299](https://github.com/junzhiwu/LeetCodeJava/wiki/String-Searching-and-Matching-Problems) | Bulls and Cows | Medium |
 | 298 | Binary Tree Longest Consecutive Sequence $ | Medium |
 | 297 | Serialize and Deserialize Binary Tree | Medium |
 | 296 | Best Meeting Point $ | Hard |
