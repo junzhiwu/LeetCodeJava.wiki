@@ -7,6 +7,126 @@ int[26] for Letters 'a' - 'z' or 'A' - 'Z'
 int[128] for ASCII            
 int[256] for Extended ASCII            
 
+- [Substring Problems](#b1)            
+- [Subarray Problems](#b2)
+- [Sliding window Problems](#b3)
+- [Optimal Problems](#b4)         
+
+<a name="b1" />
+
+### 14. Longest Common Prefix              
+_input_:  an array of strings            
+_output_:  the longest common prefix string              
+**method 1**: horizontal scanning O(n*k) time O(1) space          
+n is the array length, k is the average length of the string               
+use 2 loops, for each string update the current longest common prefix                         
+**method 2**: vertical scanning: Imagine a very short string is at the end of the array.           
+check each letter in the first string, iterate other strings if found no matching or smaller length update          
+**method 3**: iterate consecutive two string, check the letter with first string                       
+**method 4**: sort the array, get the common prefix of the first and last string              
+**method 5**: binary search the length of the common prefix from [1, strings[0].length]           
+each time check if the prefix of length in each string is the same        
+**method 6**: divide and conquer longestCommonPrefix(input, begin: 0, end: len - 1)                  
+if begin = end return ""        
+if begin = end - 1 return input[begin]        
+prefix1 = findCommonPrefix(input, begin, mid), prfix2 = findCommonPrefix(input, mid, end)       
+find the max consecutive common letters of prefix1 and prefix2 as len           
+return prefix1.substring(0, len)         
+
+### 3. longest substring without repeating characters 
+_input_:  string     
+_output_: the length of the longest substring without repeating characters.     
+_corner case_: string is null or empty return 0            
+**method 1**: brute force: O(n^2) time and O(n) space           
+for each number char as head, get the length of the longest non-repeating substring           
+update the max length if it is larger than the current length,          
+use HashSet to check duplicate for each starting index              
+each iteration, move only head or tail   
+**another brute force method:**
+for each number char as the tail (from right to left), get the length of the longest non-repeating substring        
+the start index is updated as the last duplicate index       
+case 1: all the chars before the tail is unique, the length is i + 1       
+case 2: there is a duplicate (at index i) char before the tail, the maximum length of unique character is tail - i          
+**method 2**: HashSet and sliding window O(n) time and O(k) space      
+HashSet is used to check duplicate, (can also use charMap, an integer array that stores the character count)
+sliding window:    
+1 use queue to store the current substring of unique characters O(n) space    
+2 use two pointers to represent the start and end index of the substring O(1) space      
+**method 3**: binary search the length O(nlogn) time and O(1) space   
+length is reduced by the scale of 2, checking substring of length costs O(n) time      
+**method 4**: improve method 2: map the character to its index. keep the start index of unique char-substring                       
+We can skip the characters immediately when we found a repeated character: if s[j] have a duplicate in the range[i,j) with index j', we don't need to increase i little by little. We can skip all the elements in the range [i, j'] and let i be j' + 1 directly     
+```
+for i = 0, j = 0, j < n, j++
+if map.containsKey(s.charAt(j))                  //left = max(left, m[s[i]]);            
+    i = Math.max(map.get(s.charAt(j)), i)        
+update maxLen if j - i + 1 > maxLen              //maxLen = max(maxLen, i - left);
+map.put(s.charAt(j), j + 1)                      //map[s.charAt(i)] = i;
+```
+use constant space int[128] to improve the space complexity of HashMap     
+
+### 76. Minimum Window SubString    
+_input_:  String s and String t
+_output_: minimum substring of s that contains all the characters of t    
+_subproblem_: find the substring that contains all the characters and get the smallest length     
+we can use a counter to track how many characters are contained, and which char is covered or not            
+**method 1**: use two pointers O(n^2) time and O(n) space     
+use two pointers as the begin and end of subString **_tmp_**, each time move one pointer to add (reduce) one char     
+use hashMap to track the count change of each char in **_tmp_**, when met matched char after moving start (end) right, decrease (increase) the count
+use _totalCount_ to track whether all the characters in String t is covered in the **_tmp_**          
+trick: to avoid overmatch, update totalCount only when count for a char in String t is a positive    
+**method 2**: use int array **_charMap_** instead of hashMap O(n) time and O(1) space   
+
+<a name="b2" />
+
+### 243. Shortest Word Distance          
+_input_:  a list of words and two words word1 and word2       
+_output_: return the shortest distance between these two words in the list.               
+_assumption_: You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.            
+**method 1**: stores the positions in two arrayList, use two nested for loops to find min distance       
+O(n ^ 2) time and O(n) space        
+**method 2**: each time update the index if found a new matched element, then update the minDifference        
+index1 = index2 = -1, if words[i].equals(word1) index1 = i, else if words[i].equals(word2) index2 = i        
+if abs(index2 - index1) is smaller, we update it as the minDifference         
+**method 3**: use one variable index (default -1), since each time we can update at most one element            
+```java
+for (int i = 0; i < words.length; i++) 
+    if (words[i].equals(word1) || words[i].equals(word2))
+        if (index != -1 && !words[i].equas(words[index]) 
+            update minDifference if it > abs(index - i)
+        index = i       
+```
+
+### 228. Summary Ranges           
+_input_: a sorted integer array without duplicates           
+_output_: the summary of its ranges.      
+_example_: [0,1,2,4,5,7], return ["0->2","4->5","7"].          
+
+### P128. Longest Consecutive Sequence    
+_input_:  an unsorted array of integers  
+_output_: the length of the longest consecutive elements sequence.     
+_constraints_: and assumption: run in O(n) complexity, no need to remain the order          
+_corner case_:  null input or len <= 1 —> return (do nothing)             
+**method 1**: sort the array and find the length of longest consecutive integers O(nlogn) time       
+trick: duplicate      
+**method 2**: HashSet or HashMap<num, num + 1> O(n) time and O(n) space     
+in the first pass: add all the unique number into the HashTable        
+in the second pass: if number + 1 is in the array, we increase the length by 1     
+trick: avoid repeated work: record the path of visiting number (additional space)       
+improvement: check the start number, if number - 1 is not in the hashSet, number is the start point    
+then we count the consecutive number from start number, and update the maxLen      
+trick: use hashmap, iterate entry<K,V> and use mapped value(V) to get the next consecutive number, which is simplified using HashSet: just iterate the num array      
+**method 3**: Union Find O(n) time and O(n) space     
+union find set: deal with the merge and search for isolated sets, put the elements of same category into one set. 
+essence: put the consecutive number into one group, then get the maxLen from the groups
+trick: assign the max consecutive length to two end of the consecutive list and the current number
+1 get length of numbers contains num -1 (c1) and length of numbers contains num + 1(c2)   
+2 update the current consecutive length: c = c1 + c2 + 1    
+3 map the num, num - c1, num + c2 to c
+
+<a name="b3" />
+
+<a name="b4" />       
 
 ### 135 candy         
 _input_: an integer array representing scores of children           
@@ -144,115 +264,15 @@ maxArea = max (maxArea, min(height[left], height[right]) * (right - left)
 while (i < j && h == height[i]) ++i;
 while (i < j && h == height[j]) --j;            
 
-### 14. Longest Common Prefix              
-_input_:  an array of strings            
-_output_:  the longest common prefix string              
-**method 1**: horizontal scanning O(n*k) time O(1) space          
-n is the array length, k is the average length of the string               
-use 2 loops, for each string update the current longest common prefix                         
-**method 2**: vertical scanning: Imagine a very short string is at the end of the array.           
-check each letter in the first string, iterate other strings if found no matching or smaller length update          
-**method 3**: iterate consecutive two string, check the letter with first string                       
-**method 4**: sort the array, get the common prefix of the first and last string              
-**method 5**: binary search the length of the common prefix from [1, strings[0].length]           
-each time check if the prefix of length in each string is the same        
-**method 6**: divide and conquer longestCommonPrefix(input, begin: 0, end: len - 1)                  
-if begin = end return ""        
-if begin = end - 1 return input[begin]        
-prefix1 = findCommonPrefix(input, begin, mid), prfix2 = findCommonPrefix(input, mid, end)       
-find the max consecutive common letters of prefix1 and prefix2 as len           
-return prefix1.substring(0, len)          
+        
 
-### 243. Shortest Word Distance          
-_input_:  a list of words and two words word1 and word2       
-_output_: return the shortest distance between these two words in the list.               
-_assumption_: You may assume that word1 does not equal to word2, and word1 and word2 are both in the list.            
-**method 1**: stores the positions in two arrayList, use two nested for loops to find min distance       
-O(n ^ 2) time and O(n) space        
-**method 2**: each time update the index if found a new matched element, then update the minDifference        
-index1 = index2 = -1, if words[i].equals(word1) index1 = i, else if words[i].equals(word2) index2 = i        
-if abs(index2 - index1) is smaller, we update it as the minDifference         
-**method 3**: use one variable index (default -1), since each time we can update at most one element            
-```java
-for (int i = 0; i < words.length; i++) 
-    if (words[i].equals(word1) || words[i].equals(word2))
-        if (index != -1 && !words[i].equas(words[index]) 
-            update minDifference if it > abs(index - i)
-        index = i       
-```
 
-### 228. Summary Ranges           
-_input_: a sorted integer array without duplicates           
-_output_: the summary of its ranges.      
-_example_: [0,1,2,4,5,7], return ["0->2","4->5","7"].          
     
 
 
-### 3. longest substring without repeating characters 
-_input_:  string     
-_output_: the length of the longest substring without repeating characters.     
-_corner case_: string is null or empty return 0            
-**method 1**: brute force: O(n^2) time and O(n) space           
-for each number char as head, get the length of the longest non-repeating substring           
-update the max length if it is larger than the current length,          
-use HashSet to check duplicate for each starting index              
-each iteration, move only head or tail   
-**another brute force method:**
-for each number char as the tail (from right to left), get the length of the longest non-repeating substring        
-the start index is updated as the last duplicate index       
-case 1: all the chars before the tail is unique, the length is i + 1       
-case 2: there is a duplicate (at index i) char before the tail, the maximum length of unique character is tail - i          
-**method 2**: HashSet and sliding window O(n) time and O(k) space      
-HashSet is used to check duplicate, (can also use charMap, an integer array that stores the character count)
-sliding window:    
-1 use queue to store the current substring of unique characters O(n) space    
-2 use two pointers to represent the start and end index of the substring O(1) space      
-**method 3**: binary search the length O(nlogn) time and O(1) space   
-length is reduced by the scale of 2, checking substring of length costs O(n) time      
-**method 4**: improve method 2: map the character to its index. keep the start index of unique char-substring                       
-We can skip the characters immediately when we found a repeated character: if s[j] have a duplicate in the range[i,j) with index j', we don't need to increase i little by little. We can skip all the elements in the range [i, j'] and let i be j' + 1 directly     
-```
-for i = 0, j = 0, j < n, j++
-if map.containsKey(s.charAt(j))                  //left = max(left, m[s[i]]);            
-    i = Math.max(map.get(s.charAt(j)), i)        
-update maxLen if j - i + 1 > maxLen              //maxLen = max(maxLen, i - left);
-map.put(s.charAt(j), j + 1)                      //map[s.charAt(i)] = i;
-```
-use constant space int[128] to improve the space complexity of HashMap     
+  
 
-### 76. Minimum Window SubString    
-_input_:  String s and String t
-_output_: minimum substring of s that contains all the characters of t    
-_subproblem_: find the substring that contains all the characters and get the smallest length     
-we can use a counter to track how many characters are contained, and which char is covered or not            
-**method 1**: use two pointers O(n^2) time and O(n) space     
-use two pointers as the begin and end of subString **_tmp_**, each time move one pointer to add (reduce) one char     
-use hashMap to track the count change of each char in **_tmp_**, when met matched char after moving start (end) right, decrease (increase) the count
-use _totalCount_ to track whether all the characters in String t is covered in the **_tmp_**          
-trick: to avoid overmatch, update totalCount only when count for a char in String t is a positive    
-**method 2**: use int array **_charMap_** instead of hashMap O(n) time and O(1) space     
 
-### P128. Longest Consecutive Sequence    
-_input_:  an unsorted array of integers  
-_output_: the length of the longest consecutive elements sequence.     
-_constraints_: and assumption: run in O(n) complexity, no need to remain the order          
-_corner case_:  null input or len <= 1 —> return (do nothing)             
-**method 1**: sort the array and find the length of longest consecutive integers O(nlogn) time       
-trick: duplicate      
-**method 2**: HashSet or HashMap<num, num + 1> O(n) time and O(n) space     
-in the first pass: add all the unique number into the HashTable        
-in the second pass: if number + 1 is in the array, we increase the length by 1     
-trick: avoid repeated work: record the path of visiting number (additional space)       
-improvement: check the start number, if number - 1 is not in the hashSet, number is the start point    
-then we count the consecutive number from start number, and update the maxLen      
-trick: use hashmap, iterate entry<K,V> and use mapped value(V) to get the next consecutive number, which is simplified using HashSet: just iterate the num array      
-**method 3**: Union Find O(n) time and O(n) space     
-union find set: deal with the merge and search for isolated sets, put the elements of same category into one set. 
-essence: put the consecutive number into one group, then get the maxLen from the groups
-trick: assign the max consecutive length to two end of the consecutive list and the current number
-1 get length of numbers contains num -1 (c1) and length of numbers contains num + 1(c2)   
-2 update the current consecutive length: c = c1 + c2 + 1    
-3 map the num, num - c1, num + c2 to c
 
 
 
