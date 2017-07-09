@@ -150,6 +150,7 @@ k's range: k >= 2, n = 1 + k + k^2 + k^3 + ... + k^(m-1) > k^(m-1) => k < n^(1 /
 => **k in [2, power(n, (1 / (m - 1)) + 1)**       
 **essence**: search m in decreasing order from mMax to 2, binary search k             
 **trick**: use long to avoid overflow, Long.parseLong(String), String.valueOf(int/long)           
+log2(num) = (Math.log(num + 1) / Math.log(2)          
  
 <a name="b3" />    
 
