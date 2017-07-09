@@ -14,6 +14,7 @@ int[256] for Extended ASCII
 
 <a name="b1" />
 
+## Substring Problems          
 ### 14. Longest Common Prefix              
 _input_:  an array of strings            
 _output_:  the longest common prefix string              
@@ -79,6 +80,7 @@ trick: to avoid overmatch, update totalCount only when count for a char in Strin
 
 <a name="b2" />
 
+## Subarray Problems          
 ### 243. Shortest Word Distance          
 _input_:  a list of words and two words word1 and word2       
 _output_: return the shortest distance between these two words in the list.               
@@ -128,6 +130,7 @@ trick: assign the max consecutive length to two end of the consecutive list and 
 
 <a name="b4" />       
 
+## Optimal problems         
 ### 135 candy         
 _input_: an integer array representing scores of children           
 _output_: the minimum sum of candy you give according to the score          
