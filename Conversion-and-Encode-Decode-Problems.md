@@ -1,5 +1,6 @@
 - [conversion between different bases ](#b1)         
 - [change positions](#b2)         
+- [word pattern] (#b3) 
 
 <a name="b1" />        
 
@@ -203,4 +204,17 @@ _output_: the nth term of the count-and-say sequence.
 _Note_: Each term of the sequence of integers will be represented as a string.              
 **method**: repeat n times, the current result depends on the last result
 for each digit, count the consecutive number and write count + digit for next iteration         
+
+
+<a name="b3" />        
+
+## word pattern problems       
+### 205. Isomorphic Strings         
+_input_: two strings s and t,           
+_output_: determine if they are isomorphic.          
+_definition_: Two strings are isomorphic if the characters in s can be replaced to get t.          
+_assumption_: All occurrences of a character must be replaced with another character while preserving the order of characters. No two characters may map to the same character but a character may map to itself.           
+
+
+        
 
