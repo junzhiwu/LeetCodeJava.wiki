@@ -133,6 +133,24 @@ the method is only applid for prime number num,
 **method 4**: logn(num) is an integer       
 (log10(num)/log10(n)) % 1 == 0        
 
+### 483. Smallest Good Base         
+_input_: given a string representing n,          
+_output_: return the smallest good base of n in string format.           
+_definition_: an integer n, we call k>=2 a good base of n, if all digits of n base k are 1.          
+_assumption_: The range of n is [3, 10^18].          
+The string representing n is always valid and will not have leading zeros.            
+**subproblems*: smallest base k >= 2, if n can be formed by m 1s, we can get         
+n = 1 + k + k^2 + k^3 + ... + k^(m-1)            
+sum of [Geometric progression](https://en.wikipedia.org/wiki/Geometric_progression):n = (k^m - 1) / (k - 1)         
+k decrease, m increase =>  smallest base k, m is as large as possible          
+m's range: **n in [3, 10^18]**, k >= 2 => m >= 2 (3 = 11 if base k = 2)          
+largest m => smallest k = 2 => mMax = log2(n + 1) => m in **[2, log2(n + 1)]**          
+**trick**: k = n - 1, n = 11 => if not found k, return n - 1           
+k's range: k >= 2, n = 1 + k + k^2 + k^3 + ... + k^(m-1) > k^(m-1) => k < n^(1 / (m - 1))       
+=> **k in [2, power(n, (1 / (m - 1)) + 1)**       
+**essence**: search m in decreasing order from mMax to 2, binary search k             
+**trick**: use long to avoid overflow, Long.parseLong(String), String.valueOf(int/long)           
+ 
 <a name="b3" />    
 
 ## Find specific number          
