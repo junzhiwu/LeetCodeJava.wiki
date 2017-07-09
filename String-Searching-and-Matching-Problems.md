@@ -34,7 +34,7 @@ if list is empty remove that entry
 fail on case 1234, 0111, **cowNum may over count for mismatch position cases **        
 **trick**: bull check one time, cow maybe check more times            
 **essence**: for matched case, bullCount will record the exact same times                   
-**for unmatched cases, digit exist n times in secret, we can only minus n times (not affected by guess) **        
+**for unmatched cases, digit exist n times in secret, we can only minus n times (not affected by guess)**        
 use hashMap => count[10] (only digits => 0 - 9)               
 **method 1**: use two digitCount for secret and guess respectively + 2 passes               
 iterate digit in secret and guess at the same pace, if matched bullCount++             
