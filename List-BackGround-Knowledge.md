@@ -53,6 +53,7 @@ retainAll(C)
 set(index, value)
 subList(i,j)
 toArray()
+toString(), list of 1 -> 2 -> 3 => [1, 2, 3]          
 **note** both add(element) and remove(index) are not supported by Arrays.asList()           
 
 
