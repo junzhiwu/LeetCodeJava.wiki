@@ -2,6 +2,43 @@
      
 | Queue Method | Title | Difficulty |
 |--------|--------|--------|
+| 630 | Course Schedule III | Medium |
+| 629 | K Inverse Pairs Array | Hard |
+| 628 | Maximum Product of Three Numbers | Easy |
+| 625 | Minimum Factorization | Medium |
+| 624 | Maximum Distance in Arrays $ | Easy | 
+| 623 | Add One Row to Tree | Medium |
+| 621 | Task Scheduler | Medium |
+| 617 | Merge Two Binary Trees | Easy |
+| 616 | Add Bold Tag in String $ | Medium |
+| 611 | Valid Triangle Number | Medium |
+| 609 | Find Duplicate File in System | Medium |
+| 606 | Construct String from Binary Tree | Easy |
+| 605 | Can Place Flowers | Easy |
+| 604 | Design Compressed String Iterator | Easy |
+| 600 | Non-negative Integers without Consecutive Ones | Hard |
+| 599 | Minimum Index Sum of Two Lists | Easy |
+| 598 | Range Addition II | Easy |
+| 594 | Longest Harmonious Subsequence | Easy |
+| 593 | Valid Square | Medium |
+| 592 | Fraction Addition and Subtraction | Medium |
+| 591 | Tag Validator | Hard |
+| 588 | Design In-Memory File System $ | Hard |
+| 587 | Erect the Fence | Hard |
+| 583 | Delete Operation for Two Strings | Medium |
+| 582 | Kill Process $ | Medium |
+| 581 | Shortest Unsorted Continuous Subarray | Easy |
+| 576 | Out of Boundary Paths | Medium |
+| 575 | Distribute Candies | Easy |
+| 573 | Squirrel Simulation | Medium |
+| 572 | Subtree of Another Tree | Easy |
+| 568 | Maximum Vacation Days $ | Hard |
+| 567 | Permutation in String | Medium |
+| 566 | Reshape the Matrix | Easy |
+| 565 | Array Nesting | Medium |
+| 564 | Find the Closest Palindrome | Hard |
+| 563 | Binary Tree Tilt | Easy |
+| 562 | Longest Line of Consecutive One in Matrix $ | Medium |
 | 561 | Array Partition I | Easy |
 | 560 | Subarray Sum Equals K | Medium |
 | 559^ | Reverse Words in a String III | Easy |
