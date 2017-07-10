@@ -31,7 +31,7 @@ dfs in tree uses backTrack
    【recursion】: backTrack(input, result, path, pos), find the relation between nth and n+1 th level          
 ```
     pos: recursion index, path: tempPartialResult          
-    if we need mapping list, we need to create a private static final variable outside of the backTrack function               
+    if we need to map list, we need to create a private static final variable outside of the backTrack function               
     the primitive parameter state is not stored in recursion      
     while the state of a global variable or a reference variable is stored    
         if we need to add the current result List<mutable Object> into the result， we need to new ArrayList<mutable Object>(list) to store the state    
@@ -41,7 +41,7 @@ dfs in tree uses backTrack
 
 ## general backtrack problems        
 ### permutation (w/o valid condition)          
-backTrack(input, output, tmpResult, recIndex), someTimes change input as updating recIndex          
+backTrack(input, output, tmpResult, recIndex), sometimes change input as updating recIndex          
 recIndex can be curLen, or startIndex in sorted unique candidates array (to avoid duplicate combination)         
 for candidates with duplicates, we can use conditions in for loop or a boolean array to check visit state         
 ```
@@ -139,12 +139,14 @@ condition in for loop: candidates[pos] <= target to prune invalid candidate
 
 ### 401 binary watch: 用4digit表示hour, 6digit 表示minute
 _input_: int num    
-_output_: all possible time using the 10 digits      
-**method1**: enumerate all possible minutes and hours with bit of i and num - i (backTracking)          
-use two loops to generate the valid time (check if hour <12 and minute < 60) from the minites and hours list      
-**method2**: bitset get all possible hours and possible minutes and filter the result by bitcount = num
-use two loops to get all possible time, calculate the bit number of (hour << 6 + minute)   
-if Integer.bitCount(time) = num, add to result
+_output_: all possible time using the 10 digits         
+**method 1**: count set bit number of all possible cases, if the number = n, add into result         
+hour [0, 11], minute [0, 59], hour << 6 + minute = number represented by 10 digits        
+countBit Integer.bitCount(time) = num             
+**method 2**: enumerate all possible minutes and hours with bit set number of i and num - i respectively                    
+create two arrays h[4] and m[6], ith number is 1 << i (ith bit value)           
+backTrack to get all possible value of time for hours and minutes in two lists       
+use two nested loops to generate the valid time list, skip invalid number (hour >= 12 and minute >= 60)               
 
 ### 89 Gray Code:
 _input_: int num  
