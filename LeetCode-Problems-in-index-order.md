@@ -1,4 +1,10 @@
-118 Hard   319 Medium    175 Easy             
+118 Hard   319 Medium    175 Easy           
+reference:        
+http://www.cnblogs.com/grandyang/p/4606334.html         
+http://blog.unieagle.net/?s=leetcode            
+http://www.cnblogs.com/lautsie/tag/leetcode/          
+source: http://vlsi1217.github.io/2015/01/15/Leetcode/LeetcodeBlogs/          
+   
      
 | Queue Method | Title | Difficulty |
 |--------|--------|--------|
@@ -184,7 +190,7 @@
 | 404 | Sum of Left Leaves | Easy |
 | 403 | Frog Jump | Hard |
 | 402 | Remove K Digits | Medium |
-| 401 | Binary Watch | Easy |
+| [401](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b3) | Binary Watch | Easy |
 | 400 | Nth Digit | Easy |
 | 399 | Evaluate Division | Medium |
 | 398 | Random Pick Index | Medium |
@@ -495,7 +501,7 @@
 | 93 | Restore IP Addresses | Medium |
 | 92 | Reverse Linked List II | Medium |
 | 91 | Decode Ways | Medium |
-| 90 | Subsets II | Medium |
+| [90](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2) | Subsets II | Medium |
 | 89 | Gray Code | Medium |
 | 88 | Merge Sorted Array | Easy |
 | 87 | Scramble String | Hard |
@@ -507,8 +513,8 @@
 | 81 | Search in Rotated Sorted Array II | Medium |
 | 80 | Remove Duplicates from Sorted Array II | Medium |
 | 79 | Word Search | Medium |
-| 78 | Subsets | Medium |
-| 77 | Combinations | Medium |
+| [78](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2) | Subsets | Medium |
+| [77](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b3) | Combinations | Medium |
 | 76 | Minimum Window Substring | Hard |
 | 75 | Sort Colors | Medium |
 | 74 | Search a 2D Matrix | Medium |
@@ -525,7 +531,7 @@
 | 63 | Unique Paths II | Medium |
 | 62 | Unique Paths | Medium |
 | 61 | Rotate List | Medium |
-| `60` | `Permutation Sequence` | Medium |
+| [60](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems#m2) | `Permutation Sequence` | Medium |
 | [59](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems#h2) | `Spiral Matrix II` | Medium |     
 | [58](https://github.com/junzhiwu/LeetCodeJava/wiki/Basic-Problems) | `Length of Last Word` | Easy |
 | [57](https://github.com/junzhiwu/LeetCodeJava/wiki/Array-String-sorting-problems#h1) | `Insert Interval` | Hard |
