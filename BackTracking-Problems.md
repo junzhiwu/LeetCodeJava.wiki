@@ -58,19 +58,26 @@ _input_: int array num
 _output_: permutation list     
 _assumption and constraints_: no duplicates     
 _corner case_: null input -> empty list        
-_essence_: build and traverse the solution tree, return the list of the leaves nodes                
+_essence_: build and traverse the solution tree, return the list of the leaves nodes             
 **method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
+每次更新list,复制当前list并在不同的位置加上新数字 -> 新的list  **直到list.len = len**                  
 for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
-adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)        
-**method 2**: based on the position for each element O(n*n!) time and O(n) space      
+adding an element results in a new layer, which depends on last layer (additional space for the immediate layer)        
+**method 2**: based on the position for each element O(n*n!) time and O(n) space       
+每次从nums[0 ~ len-1]中选一个放在ith位置, 用list.contain()或者boolean array check 是否有重复元素 **直到list.len = len**                    
 ending condition: when the temp list has the same size as the input length, we add it into result list      
 for each number in the input, if it has not been added into the temp list, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
 **to improve**: check if added before in list costs O(n) time      
 **one improvement**: use boolean array as flag O(n) space        
-**method 3**: improve method 2 by swapping the element in place  O(n*n!) time and O(n) space    
+**method 3**: improve method 2 by swapping the element in place  O(n*n!) time and O(n) space         
+每次从nums[0 ~ len-1]中选一个放在ith位置,交换start和ith[start ~ len - 1]元素,recursion后再换回来**直到list.len = len**          
+1 2 3 -> 1 **2** 3  -> 1 **3** **2**              
+      -> **2** **1** 3  -> 2 **3** **1**              
+      -> **3** **2** 1  -> 3 **1** **2**              
 parameter: **_start_** is the position to add number, _**index**_ is the position of number currently iterated   
 avoid checking duplicate: after we add a new number, we swap **_start_** with _**index**_ in the array      
-**method 4**: same as method 3  O(n*n!) time and O(n) space     
+**method 4**: same as method 3  O(n*n!) time and O(n) space       
+直接改变input array, **直到start = len**, 把换位后的array复制到新建的临时list中，加入result         
 only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
 no need to add and remove in the iteration
 
@@ -81,20 +88,24 @@ _assumption and constraints_: the array has duplicates
 _corner case_: null input -> empty list        
 _essence_: build and traverse the solution tree, return the list of the leaves nodes       
 **method 1**: based on the element for each position O(n*n!) time and O(n^2) space          
-for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.     
-adding an element results in a new layer, which depends on last layer (additional space needed for the immediate layer)    
-_trick_: use set to avoid duplicate     
-**method 2**: based on the position for each element O(n*n!) time and O(n) space      
+每次更新list,复制当前list并在不同的位置加上新数字 -> 新的list  **直到list.len = len** + Set<List> result 去重                                        
+for each list on the current level, there are (list.len + 1) possible lists on next level, each with a new element (iterated input) added at the position of from 0 to (list.len)th position in the current list.        
+_trick_: use set<List> to avoid duplicate, set -> list new List<List<>> (result)              
+**method 2**: based on the position for each element O(n*n!) time and O(n) space          
+每次从**sorted** nums[0 ~ len-1]中选一个放在ith位置, 用boolean array check是否有重复元素 **直到list.len = len**                    
 ending condition: when the temp list has the same size as the input length, we add it into result list      
-for each number in the input, if it has not been added into the temp list and not a duplicate, we add it and make a recursive call and after the recursion, we remove that number and save position for the next iterated number     
+for each number in the input, if it has **not been added into the temp list and not a duplicate,** add it and make a recursive call and after the recursion, remove that number and save position for the next iterated number       
 **check if added before**: use boolean array as flag O(n) space   
 **check duplicate value**: first sort the array, then use index to locate value in array        
 **method 3**: use set and swapping the element in place  O(n*n!) time and O(n^2) space     
+每次从nums[0 ~ len-1]中选一个放在ith位置,用set去重, 交换start和ith[start ~ len - 1]元素,recursion后再换回来**直到list.len = len**          
 parameter: **_pos_** is the position to add the number, _**index**_ is the position of current number         
 avoid checking added before or not: after we add a new number, we swap **_pos_** with _**index**_ in the array    
 use set to check if we met a duplicate number    
 **method 4**: same as method 3  O(n*n!) time and O(n^2) space     
-only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
+直接改变input array, set<List>, 把unique的元素换位后复制array到新建的临时list中，加入result**直到start = len**          
+查重：if (i != start && nums[i] == nums[start]) continue                  
+only when the array is iterated once (start == nums.length), 复制元素新建list到result中                 
 no need to add and remove in the iteration            
 use set<List<Integer>> result to store lists, return new ArrayList<List<Integer>>(result)           
 
@@ -104,25 +115,27 @@ _output_: return all possible subsets.
 _Note_: The solution set must not contain duplicate subsets.           
 **trick**: 每个subset 非降序， **sort nums, start**           
 **method 1**: iteration, each time add a new number based on last result         
+每次对所有的list加入新的元素，作为新的list加入result (keep original list)         
 [] -> [] **[1]** -> [] [1] **[2] [1, 2]** -> [] [1] [2] [1, 2] **[3] [2, 3] [1, 2, 3]**           
-**method 2**: recursion, each time choose a nums[i] or not choose nums[i]        
+**method 2**: recursion, each time choose a nums[i] or not choose nums[i]         
 ```java 
 backTrack1(int[] nums, List<List<Integer>> result, int start, List<Integer> tmpResult) 
-result.add(new ArrayList<Integer>(tmpResult));                                               
-for int i = start to nums.len                                                           
-    tmpResult.add(nums[i])
-    helper(nums, result, i + 1, tmpResult);
-    tmpResult.remove(list.size() - 1);
+result.add(new ArrayList<Integer>(tmpResult));  //加入当前list                                             
+for int i = start to nums.len                   //从start到len                                        
+    tmpResult.add(nums[i])                      //select nums[i]作为当前元素
+    helper(nums, result, i + 1, tmpResult);     //下一步recursion(start + 1)
+    tmpResult.remove(list.size() - 1);          //删除startth元素让位给下一个iterated元素
 
 backTrack2(int[] nums, List<List<Integer>> result, int index, List<Integer> tmpResult) 
-if (index == nums.length) result.add(new ArrayList<Integer>(tmpResult));                                               
-tmpResult.add(nums[index]);
-backTrack1(nums, result, index + 1, tmpResult); //choose indexth number
-tmpResult.remove(tmpResult.size() - 1);
+if (index == nums.length) result.add(new ArrayList<Integer>(tmpResult));       //直到index = len 加入list                                        
+tmpResult.add(nums[index]);                                                    //选择num[index]放入当前list
+backTrack1(nums, result, index + 1, tmpResult); //choose indexth number        //下一步recursion(选择/跳过num[index+1])
+tmpResult.remove(tmpResult.size() - 1);                                        //不想做num[index]放入当前list
 backTrack1(nums, result, index + 1, tmpResult); //not choose indexth number
 ```        
 **method 3**: use bit manipulation of radix 2       
-each digit is 0 or 1, nums.len digit -> 2 ^ len states (values), each number is a subset       
+n个digit组成一个数字0 ~ 2^n - 1, 对每个数字如果ith bit is 1, nums[i]在当前的list中         
+each digit is 0 or 1, nums.len digit -> 2 ^ len states (values), each number is a subset        
 we record the position of 1s of each value as a subset        
 ```java 
 for i = 0 to 1 << len - 1//number of states 
@@ -305,9 +318,11 @@ allow duplicate number: not start from each "start" but 0
 _input_: int num    
 _output_: all possible time using the 10 digits         
 **method 1**: count set bit number of all possible cases, if the number = n, add into result         
+从00：00 ~ 23:59中找set bit个数为n的时间作为result 
 hour [0, 11], minute [0, 59], hour << 6 + minute = number represented by 10 digits        
 countBit Integer.bitCount(time) = num             
-**method 2**: enumerate all possible minutes and hours with bit set number of i and num - i respectively                    
+**method 2**: enumerate all possible minutes and hours with bit set number of i and num - i respectively       
+D&C:每次找到ibit set的hour set和n - ibit set的minute set, 组合其中valid的时间                      
 create two arrays h[4] and m[6], ith number is 1 << i (ith bit value)           
 backTrack to get all possible value of time for hours and minutes in two lists       
 use two nested loops to generate the valid time list, skip invalid number (hour >= 12 and minute >= 60)               
