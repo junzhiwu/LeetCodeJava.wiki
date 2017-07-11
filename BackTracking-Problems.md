@@ -95,7 +95,64 @@ avoid checking added before or not: after we add a new number, we swap **_pos_**
 use set to check if we met a duplicate number    
 **method 3**: same as method 3  O(n*n!) time and O(n^2) space     
 only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
-no need to add and remove in the iteration
+no need to add and remove in the iteration            
+
+### 78. Subsets           
+_input_: a set of distinct integers, nums,          
+_output_: return all possible subsets.           
+_Note_: The solution set must not contain duplicate subsets.           
+**trick**: 每个subset 非降序， **sort nums, start**           
+**method 1**: iteration, each time add a new number based on last result         
+[] -> [] **[1]** -> [] [1] **[2] [1, 2]** -> [] [1] [2] [1, 2] **[3] [2, 3] [1, 2, 3]**           
+**method 2**: recursion, each time choose a nums[i] or not choose nums[i]        
+```java 
+backTrack1(int[] nums, List<List<Integer>> result, int start, List<Integer> tmpResult) 
+result.add(new ArrayList<Integer>(tmpResult));                                               
+for int i = start to nums.len                                                           
+    tmpResult.add(nums[i])
+    helper(nums, result, i + 1, tmpResult);
+    tmpResult.remove(list.size() - 1);
+
+backTrack2(int[] nums, List<List<Integer>> result, int index, List<Integer> tmpResult) 
+if (index == nums.length) result.add(new ArrayList<Integer>(tmpResult));                                               
+tmpResult.add(nums[index]);
+backTrack1(nums, result, index + 1, tmpResult); //choose indexth number
+tmpResult.remove(tmpResult.size() - 1);
+backTrack1(nums, result, index + 1, tmpResult); //not choose indexth number
+```        
+**method 3**: use bit manipulation of radix 2       
+each digit is 0 or 1, nums.len digit -> 2 ^ len states (values), each number is a subset       
+we record the position of 1s of each value as a subset        
+```java 
+for i = 0 to 1 << len - 1//number of states 
+    new List<Integer>() as subset                    //new subset, new index = 0 
+    for (int j = 0 to len) //len 个 digit            //for (int j = i; j > 0; j >>= 1, index++)
+        if ((i & (1 << j)) != 0) //jth digit is 1    //     if ((j & 1) == 1) 
+            subset.add(nums[j])                      //         subset.add(nums[index])                          
+    result.add(subset)                               
+```
+
+### 90. Subsets II               
+_input_:  a collection of integers that might contain duplicates, nums,         
+_output_: return all possible subsets.          
+_Note_: The solution set must not contain duplicate subsets.           
+**method 1**: iteration, each time add a new number based on last result (lastNum, lastSize)         
+[] -> [] **[1]** -> [] [1] **[2] [1, 2]** -> [] [1] _[2] [1, 2]_ **[2, 2] [1, 2, 2]**        
+if unique number: for [0 ~ newSize - 1]th list + nums[i]          
+else for each list in [size ~ newSize - 1]th list + nums[i]        
+=> for unique number, update lastSize = result.size(), [not updated in first iteration lastNum = nums[0]]                                
+size = result.size();         
+for (int i = size - lastSize; i < size; i++)          
+**method 2**: recursion, each time choose a nums[i] or not choose nums[i]        
+```java 
+backTrack1(int[] nums, List<List<Integer>> result, int start, List<Integer> tmpResult) 
+result.add(new ArrayList<Integer>(tmpResult));                                               
+for int i = start to nums.len                                                           
+    tmpResult.add(nums[i])
+    helper(nums, result, i + 1, tmpResult);
+    tmpResult.remove(list.size() - 1);
+    while (i < len - 1 && nums[i] == nums[i + 1]) i++;
+```
 
 ### P254. Factor Combinations
 _input_: int number       
