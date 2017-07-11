@@ -16,9 +16,10 @@ if we concatenate a letter in a string [immutable] we keep the original one befo
 dfs in tree uses backTrack         
 
 - [BackTracking general idea](#b1)     
-- [general backtracking problems](#b2)
-- [Combination with mapping array or selection of fixed size ](#b3)
-- [Combination with Partition](#b4)
+- [general backtracking problems](#b2)        
+- [Combination of Factors or Sum component](#b3)
+- [Combination with mapping array or selection of fixed size ](#b4)
+- [Combination with Partition](#b5)
 <a name="b1" />    
      
 ## BackTracking general idea: solve the problem to find all possible valid cases       
@@ -193,52 +194,9 @@ _input_: String s
 _output_: all possible palindrome substring List<List<String>> list     
 **method 1:** backtracking      
 
-
-
 <a name="b3" />    
      
-## Combination with mapping array or selection of fixed length               
-### 17. Letter Combinations of a Phone Number           
-_input_: a digit string             
-_output_: all possible letter combinations that the number could represent.         
-_assumption and constraints_: Although the above answer is in lexicographical order, your answer could be in any order you want.           
-_corner case_: null input -> empty list        
-_essence_: build and traverse the solution tree, return the list of the leaves nodes        
-for each index of input, there are mapping[digits.charAt(index)].length() possibilities             
-**method 1**: backTracking with recursion + private static final mapping string[]               
-backtrack(input, output, tempResult, digitIndex), recIndex is current digit index                   
-```  
-if digitIndex = digits.length  
-  result.add(tempResult) and return   //base case  
-for each letter of all mapping[digits[recIndex] - '0']  //recursive call
-  tempResult[recIndex] = letter //update tempResult
-  backTrack(input, output, tempResult, recIndex + 1)         
-```
-**method 2**: nested loops + FIFO + new tmpResult each time         
-```java
-List<String> result = Arrays.asList("");
-String[] numbers = new String[] {"0", "1", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
-for i = 0 up to digit.length - 1 
-    int index = Character.getNumericValue(digits.charAt(i)); 
-    List<String> tmpResult = new ArrayList<>();
-    for (String str: result) 
-         for (char c: numbers[index].toCharArray)
-             tmpResult.add(str + c)
-    result = tmpResult;
-return result;
-```        
-**method 3**: nested loops + FIFO without new tmpResult list each time                      
-for each iteration (index), extract the non-updated tempResult from last iteration (result.peek().length == i)         
-for the current digit, get the mapped all possibilities, add all possiblities of tempResult + currentLetter            
-```
- for i = 0 up to digit.length - 1   
-     int index = Character.getNumericValue(digits.charAt(i)); 
-     // size = result.size, for i = 0 to size, extract the element, check and update      
-     while (result.peek().length() == i) {//when the tempResult is from last iteration     
-        String tmpResult = result.remove();//extract the non-updated element
-        for (char c : numbers[index].toCharArray())
-            result.add(tmpResult + c);
-``` 
+## Combination of Factors or Sum component                   
 ### 77. Combinations  【杨辉三角】                      
 _input_: two integers n and k           
 _output_:  all possible combinations of k numbers out of 1 ... n.         
@@ -341,6 +299,53 @@ D&C:每次找到ibit set的hour set和n - ibit set的minute set, 组合其中val
 create two arrays h[4] and m[6], ith number is 1 << i (ith bit value)           
 backTrack to get all possible value of time for hours and minutes in two lists       
 use two nested loops to generate the valid time list, skip invalid number (hour >= 12 and minute >= 60)               
+
+
+
+<a name="b4" />    
+     
+## Combination with mapping array or selection of fixed length               
+### 17. Letter Combinations of a Phone Number           
+_input_: a digit string             
+_output_: all possible letter combinations that the number could represent.         
+_assumption and constraints_: Although the above answer is in lexicographical order, your answer could be in any order you want.           
+_corner case_: null input -> empty list        
+_essence_: build and traverse the solution tree, return the list of the leaves nodes        
+for each index of input, there are mapping[digits.charAt(index)].length() possibilities             
+**method 1**: backTracking with recursion + private static final mapping string[]               
+backtrack(input, output, tempResult, digitIndex), recIndex is current digit index                   
+```  
+if digitIndex = digits.length  
+  result.add(tempResult) and return   //base case  
+for each letter of all mapping[digits[recIndex] - '0']  //recursive call
+  tempResult[recIndex] = letter //update tempResult
+  backTrack(input, output, tempResult, recIndex + 1)         
+```
+**method 2**: nested loops + FIFO + new tmpResult each time         
+```java
+List<String> result = Arrays.asList("");
+String[] numbers = new String[] {"0", "1", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+for i = 0 up to digit.length - 1 
+    int index = Character.getNumericValue(digits.charAt(i)); 
+    List<String> tmpResult = new ArrayList<>();
+    for (String str: result) 
+         for (char c: numbers[index].toCharArray)
+             tmpResult.add(str + c)
+    result = tmpResult;
+return result;
+```        
+**method 3**: nested loops + FIFO without new tmpResult list each time                      
+for each iteration (index), extract the non-updated tempResult from last iteration (result.peek().length == i)         
+for the current digit, get the mapped all possibilities, add all possiblities of tempResult + currentLetter            
+```
+ for i = 0 up to digit.length - 1   
+     int index = Character.getNumericValue(digits.charAt(i)); 
+     // size = result.size, for i = 0 to size, extract the element, check and update      
+     while (result.peek().length() == i) {//when the tempResult is from last iteration     
+        String tmpResult = result.remove();//extract the non-updated element
+        for (char c : numbers[index].toCharArray())
+            result.add(tmpResult + c);
+``` 
 
 ### 247. Strobogrammatic Number II        
 _input_: an integer                    
@@ -531,7 +536,7 @@ if remainNumOf( > 0  backTrack(leftNum - 1, rightNum, tmpResult + "(", result)
 if remainNumOf( < remainNumOf)  backTrack(leftNum, rightNum - 1, tmpResult + ")", result)           
 
 
-<a name="b4" />    
+<a name="b5" />    
      
 ## Combination with Partition            
 ### 93. Restore IP Addresses          
