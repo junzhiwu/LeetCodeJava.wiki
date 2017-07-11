@@ -286,6 +286,17 @@ use start index to indicate current index:
 next recursion** use index + 1** to avoid duplicate list of different order            
 condition in for loop: candidates[i] <= target to prune and avoid recursion on negative target            
 
+### 216. Combination Sum III      
+_input_: integer n and k         
+_output_: Find all possible combinations of k numbers that add up to a number n,         
+_note_: given that **only numbers from 1 to 9** can be used.         
+each combination should be **a unique set of numbers**.              
+**essence**: 1 - 9 no duplicate, unique set of k numbers from [1, 9] with sum = n        
+个数是固定为k, 类似 77.Combinations(只是排序，对k个数字之和又没有要求)   
+**trick**: use start as current startNumber until 9              
+backtrack(k, n - i, result, tmpResult, i + 1) **i + 1 instead of start + 1 **       
+iteration in for loop: i = start to 9 (**inclusive**)          
+prune recursion on negative target (i <= 9 and i <= n)            
 
 ### 401 binary watch: 用4digit表示hour, 6digit 表示minute
 _input_: int num    
