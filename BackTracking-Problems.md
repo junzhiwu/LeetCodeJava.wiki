@@ -68,8 +68,8 @@ for each number in the input, if it has not been added into the temp list, we ad
 **to improve**: check if added before in list costs O(n) time      
 **one improvement**: use boolean array as flag O(n) space        
 **method 3**: improve method 2 by swapping the element in place  O(n*n!) time and O(n) space    
-parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
-avoid checking duplicate: after we add a new number, we swap **_pos_** with _**index**_ in the array      
+parameter: **_start_** is the position to add number, _**index**_ is the position of number currently iterated   
+avoid checking duplicate: after we add a new number, we swap **_start_** with _**index**_ in the array      
 **method 4**: same as method 3  O(n*n!) time and O(n) space     
 only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
 no need to add and remove in the iteration
@@ -90,12 +90,13 @@ for each number in the input, if it has not been added into the temp list and no
 **check if added before**: use boolean array as flag O(n) space   
 **check duplicate value**: first sort the array, then use index to locate value in array        
 **method 3**: use set and swapping the element in place  O(n*n!) time and O(n^2) space     
-parameter: **_pos_** is the position to add number, _**index**_ is the position of number currently iterated   
+parameter: **_pos_** is the position to add the number, _**index**_ is the position of current number         
 avoid checking added before or not: after we add a new number, we swap **_pos_** with _**index**_ in the array    
 use set to check if we met a duplicate number    
-**method 3**: same as method 3  O(n*n!) time and O(n^2) space     
+**method 4**: same as method 3  O(n*n!) time and O(n^2) space     
 only when the array is iterated once, we copy the swapped array nums into a temp list and add into the result       
 no need to add and remove in the iteration            
+use set<List<Integer>> result to store lists, return new ArrayList<List<Integer>>(result)           
 
 ### 78. Subsets           
 _input_: a set of distinct integers, nums,          
@@ -147,11 +148,12 @@ for (int i = size - lastSize; i < size; i++)
 ```java 
 backTrack1(int[] nums, List<List<Integer>> result, int start, List<Integer> tmpResult) 
 result.add(new ArrayList<Integer>(tmpResult));                                               
-for int i = start to nums.len                                                           
+for int i = start to nums.len              
+    //if(i > start && nums[i] == nums[i-1]) continue; // skip duplicates                                        
     tmpResult.add(nums[i])
     helper(nums, result, i + 1, tmpResult);
     tmpResult.remove(list.size() - 1);
-    while (i < len - 1 && nums[i] == nums[i + 1]) i++;
+    // while (i < len - 1 && nums[i] == nums[i + 1]) i++;
 ```
 
 ### P254. Factor Combinations
