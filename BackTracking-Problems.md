@@ -174,37 +174,29 @@ _assumption and constraints_: Although the above answer is in lexicographical or
 _corner case_: null input -> empty list        
 _essence_: build and traverse the solution tree, return the list of the leaves nodes        
 for each index of input, there are mapping[digits.charAt(index)].length() possibilities             
-**method 1**: backTracking with recursion + private static final mapping list       
-backtrack(input, output, tempResult, recIndex), recIndex is current digit index                   
+**method 1**: backTracking with recursion + private static final mapping string[]               
+backtrack(input, output, tempResult, digitIndex), recIndex is current digit index                   
 ```  
-if recIndex = digits.length  
+if digitIndex = digits.length  
   result.add(tempResult) and return   //base case  
 for each letter of all mapping[digits[recIndex] - '0']  //recursive call
   tempResult[recIndex] = letter //update tempResult
   backTrack(input, output, tempResult, recIndex + 1)         
 ```
-**method 2**: backTrack(input, result, map, tmpResult, index) 
-```
-if (index = input.length()) result.add(tmpResult.toString) and return 
-string number = numbers[digits.charAt(index))
-for char c: number.toCharArray()
-    tmpResult.add(c) //tmpResult[index] = c, each time change the digit at charArray[index] 
-    backTrack(input, result, map, tmpResult, index + 1) 
-    tmpResult.remove(c)  
-``` 
-**method 3**: nested loops + FIFO + new tmpResult each time         
-```
-List<String> odd = Arrays.asList("1", "8", "0"), even = Arrays.asList("");
-List<String> result = (n & 1) == 1 ? odd : even;
-for i = 0 up to digit.length - 1  
+**method 2**: nested loops + FIFO + new tmpResult each time         
+```java
+List<String> result = Arrays.asList("");
+String[] numbers = new String[] {"0", "1", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+for i = 0 up to digit.length - 1 
+    int index = Character.getNumericValue(digits.charAt(i)); 
     List<String> tmpResult = new ArrayList<>();
     for (String str: result) 
-         for (char c: numbers[digits.charAt(i) - '0'].toCharArray)
+         for (char c: numbers[index].toCharArray)
              tmpResult.add(str + c)
     result = tmpResult;
 return result;
 ```        
-**method 4**: nested loops + FIFO without new tmpResult list each time                      
+**method 3**: nested loops + FIFO without new tmpResult list each time                      
 for each iteration (index), extract the non-updated tempResult from last iteration (result.peek().length == i)         
 for the current digit, get the mapped all possibilities, add all possiblities of tempResult + currentLetter            
 ```
