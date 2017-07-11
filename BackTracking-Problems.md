@@ -295,6 +295,12 @@ result = combine(n - 1, k - 1)
 for (list: result) list.add(n) //choose n in k th         
 result.addAll(combine(n - 1, k))//add situation not choose n in kth
 ``` 
+**follow up**: allow duplicate       
+e.g. [1,2], [2,1]       
+**essence**: allow duplicate number with different sequence        
+avoid duplicate sequence: use boolean array or set             
+allow duplicate number: not start from each "start" but 0             
+
 ### 401 binary watch: 用4digit表示hour, 6digit 表示minute
 _input_: int num    
 _output_: all possible time using the 10 digits         
