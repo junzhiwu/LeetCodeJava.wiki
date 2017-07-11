@@ -39,12 +39,12 @@ for (i = 2 up to n)
 ```   
 **method 3**: DP with bottom up iteration  (improve the space complexity to O(1)    
 ```
-int i0 = 1, i1 = 1
+int Num0 = 1, Num1 = 1
 for (i = 2 up to n) 
-  tmp = i1 + i0
-  i0 = i1
-  i1 = tmp
-return i1   
+  tmp = Num0 + Num1
+  Num0 = Num1
+  Num1 = tmp
+return Num1   
 ``` 
 ### LeetCode 338.[ Counting Bits](http://mp.weixin.qq.com/s?__biz=MzAwMDk1MTUyNw==&mid=2247484822&idx=1&sn=ec293aec713cc7ca0f956faad83a86be&chksm=9ae0501ead97d90801cdf3f1e5ca0d81b8c7ce8d9331677b2f4d2c50a715954b60603d467c9a&scene=42#wechat_redirect)       
 _input_: a non negative integer number num          
