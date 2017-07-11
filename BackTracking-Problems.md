@@ -17,7 +17,7 @@ dfs in tree uses backTrack
 
 - [BackTracking general idea](#b1)     
 - [general backtracking problems](#b2)
-- [Combination with mapping array and fixed length](#b3)
+- [Combination with mapping array or selection of fixed size ](#b3)
 - [Combination with Partition](#b4)
 <a name="b1" />    
      
@@ -141,16 +141,6 @@ iterate element at position [startIndex, len - 1] to avoid duplicate
 condition in for loop: candidates[pos] <= target to prune invalid candidate         
               
 
-### 401 binary watch: 用4digit表示hour, 6digit 表示minute
-_input_: int num    
-_output_: all possible time using the 10 digits         
-**method 1**: count set bit number of all possible cases, if the number = n, add into result         
-hour [0, 11], minute [0, 59], hour << 6 + minute = number represented by 10 digits        
-countBit Integer.bitCount(time) = num             
-**method 2**: enumerate all possible minutes and hours with bit set number of i and num - i respectively                    
-create two arrays h[4] and m[6], ith number is 1 << i (ith bit value)           
-backTrack to get all possible value of time for hours and minutes in two lists       
-use two nested loops to generate the valid time list, skip invalid number (hour >= 12 and minute >= 60)               
 
 ### 89 Gray Code:
 _input_: int num  
@@ -173,39 +163,10 @@ _output_: all possible palindrome substring List<List<String>> list
 **method 1:** backtracking      
 
 
-## the next layer result depends on the last iteration (layer)          
-### 77. Combinations  【杨辉三角】                      
-_input_: two integers n and k           
-_output_:  all possible combinations of k numbers out of 1 ... n.         
-_assumption: k >= 0 and k <= n           
-_essence_: 1 2 3 4   12 13 14  23 24 34              
-**method 1**: backTracking with recursion          
-backtrack(input, result, tempResult, start)          
-to avoid duplicate, we keep start number increase in order, recIndex is tempResult.size and start       
-in each combination, former number is smaller than the following number.                
-```
-basecase: if tempResult.size = k, add current tempResult into result and return        
-for (int i = start; i <= n; i++) // i <= n is a condition to break case that start > n         
-    tempResult.add(i)
-    backTrack(n, k, result, tempResult, start + 1)
-    tempResult.remove(size - 1)
-```    
-**method 2**: use the mathematical formula C(n,k)=C(n-1,k-1)+C(n-1,k).          
-C(n,k) is divided into two situations.       
-i. number n is selected, we only need to select k-1 from n-1 next numbers.          
-ii. number n is not selected, and the rest job is selecting k from n-1.         
-```
-result = new ArrayList<List<Integer>>()
-if (k < 0 or k > n) return result
-if k = 0 reuslt.add(new empty arraylist)
-result = combine(n - 1, k - 1)
-for (list: result) list.add(n) //choose n in k th         
-result.addAll(combine(n - 1, k))//add situation not choose n in kth
-``` 
 
 <a name="b3" />    
      
-## Combination with mapping array and fixed length               
+## Combination with mapping array or selection of fixed length               
 ### 17. Letter Combinations of a Phone Number           
 _input_: a digit string             
 _output_: all possible letter combinations that the number could represent.         
@@ -255,6 +216,45 @@ for the current digit, get the mapped all possibilities, add all possiblities of
         for (char c : numbers[index].toCharArray())
             result.add(tmpResult + c);
 ``` 
+### 77. Combinations  【杨辉三角】                      
+_input_: two integers n and k           
+_output_:  all possible combinations of k numbers out of 1 ... n.         
+_assumption: k >= 0 and k <= n           
+_essence_: 1 2 3 4   12 13 14  23 24 34              
+**method 1**: backTracking with recursion          
+backtrack(input, result, tempResult, start)          
+to avoid duplicate, we keep start number increase in order, recIndex is tempResult.size and start       
+in each combination, former number is smaller than the following number.                
+```
+basecase: if tempResult.size = k, add current tempResult into result and return        
+for (int i = start; i <= n; i++) // i <= n is a condition to break case that start > n         
+    tempResult.add(i)
+    backTrack(n, k, result, tempResult, start + 1)
+    tempResult.remove(size - 1)
+```    
+**method 2**: recution + mathematical formula C(n,k)=C(n-1,k-1)+C(n-1,k).          
+C(n,k) is divided into two situations.       
+i. number n is selected, we only need to select k-1 from n-1 next numbers.          
+ii. number n is not selected, and the rest job is selecting k from n-1.         
+```
+result = new ArrayList<List<Integer>>()
+if (k < 0 or k > n) return result
+if k = 0 reuslt.add(new empty arraylist)
+result = combine(n - 1, k - 1)
+for (list: result) list.add(n) //choose n in k th         
+result.addAll(combine(n - 1, k))//add situation not choose n in kth
+``` 
+### 401 binary watch: 用4digit表示hour, 6digit 表示minute
+_input_: int num    
+_output_: all possible time using the 10 digits         
+**method 1**: count set bit number of all possible cases, if the number = n, add into result         
+hour [0, 11], minute [0, 59], hour << 6 + minute = number represented by 10 digits        
+countBit Integer.bitCount(time) = num             
+**method 2**: enumerate all possible minutes and hours with bit set number of i and num - i respectively                    
+create two arrays h[4] and m[6], ith number is 1 << i (ith bit value)           
+backTrack to get all possible value of time for hours and minutes in two lists       
+use two nested loops to generate the valid time list, skip invalid number (hour >= 12 and minute >= 60)               
+
 ### 247. Strobogrammatic Number II        
 _input_: an integer                    
 _output_: all possible letter combinations that has digits size of number.         
