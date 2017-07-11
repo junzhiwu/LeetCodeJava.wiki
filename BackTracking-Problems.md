@@ -169,48 +169,7 @@ for int i = start to nums.len
     // while (i < len - 1 && nums[i] == nums[i + 1]) i++;
 ```
 
-### P254. Factor Combinations
-_input_: int number       
-_output_: all possible combinations of its factors     
-_assumption and constraints_:  **n is always positive**; Factors should be **greater than 1 and less than n**     
-_essence_: build and traverse the solution tree, return the list of the leaves nodes           
-avoid duplicate factors in different order => use a start variable, the factor after the start should > start          
-factor of itself?  12 = 1 * 12 = 2 * 6, factors of 6 should contains 6 but not 1 => unified case including itself                                         
-**method 1**:  factors are chosen **from 2 to number**  
-base case: the number is 1, if the factor list is more than one number, add to the result     
-**avoid duplicate** (pruning): we set the startFactor to increase when we recurse further    
-**unified base case**: add number itself as a factor, but we constrain the list size > 1    
-**method 2**:  factors are chosen from **2 to sqrt(number)**  
-similar to method 1, we add a corner case: n < 3, return result        
-**prune out the case when the factor is larger than sqrt(num)**, which needs to be added back          
-specifically, **factor is n**, list.add(n); helper(1, result, list, n);list.remove(list.size() - 1);              
-**method 3**: factors are iterated from 2 to sqrt(n)         
-if i in [2, sqrt(n)] is a factor, we recursively call getFactors(n / i) and get tmpResult <List<List<int>>                
-we create a new list {i, n / i}, save it in result,          
-iterate each factor list in tmpResult, if i <= list.get(0), list.add(0, i), result.add(list)                   
-
-
-### 39. Combination Sum               
-_input_: a set of candidate numbers (C) (without duplicates) and a target number (T)        
-_output_:   all unique combinations in C where the candidate numbers sums to T.                 
-_assumption:        
-The same repeated number may be chosen from C unlimited number of times.         
-All numbers (including target) will be positive integers.
-The solution set must not contain duplicate combinations                    
-_example_: [2, 3, 6, 7] target = 7 => [[7], [2, 2, 3]]                     
-**method**: backTracking with recursion          
-sort candidates, each time add a new candidate in list[..., last] we make last >= candidate to avoid duplicate          
-prune cases (continue) if candidate <= target         
-**trick**:     
-list are mutable, each time add a list into result we need to create a new ArrayList<Integer>(tmpResult)        
-**way 1**:           
-backtrack(candidates, target, result, tmpResult)        
-for case that current candidate > target, we use continue not break  [1,2] for [4] ([2,2] will be skip if break)          
-if (tmpResult.size() > 0 && last element > candidate) break (all remaining candidates are not valid)          
-**way 2**:           
-backtrack(candidates, target, result, tmpResult, startIndex) use a variable                  
-iterate element at position [startIndex, len - 1] to avoid duplicate        
-condition in for loop: candidates[pos] <= target to prune invalid candidate         
+        
               
 
 
@@ -313,6 +272,55 @@ e.g. [1,2], [2,1]
 **essence**: allow duplicate number with different sequence        
 avoid duplicate sequence: use boolean array or set             
 allow duplicate number: not start from each "start" but 0             
+
+### P254. Factor Combinations
+_input_: int number       
+_output_: all possible combinations of its factors     
+_assumption and constraints_:  **n is always positive**; Factors should be **greater than 1 and less than n**     
+_essence_: build and traverse the solution tree, return the list of the leaves nodes           
+avoid duplicate factors in different order => use a start variable, the factor after the start should > start          
+factor of itself?  12 = 1 * 12 = 2 * 6, factors of 6 should contains 6 but not 1 => unified case including itself                                         
+**method 1**:  factors are chosen **from 2 to number**  
+base case: the number is 1, if the factor list is more than one number, add to the result     
+**avoid duplicate** (pruning): we set the startFactor to increase when we recurse further    
+**unified base case**: add number itself as a factor, but we constrain the list size > 1    
+**method 2**:  factors are chosen from **2 to sqrt(number)**  
+similar to method 1, we add a corner case: n < 3, return result        
+**prune out the case when the factor is larger than sqrt(num)**, which needs to be added back          
+specifically, **factor is n**, list.add(n); helper(1, result, list, n);list.remove(list.size() - 1);              
+**method 3**: factors are iterated from 2 to sqrt(n)         
+if i in [2, sqrt(n)] is a factor, we recursively call getFactors(n / i) and get tmpResult <List<List<int>>                
+we create a new list {i, n / i}, save it in result,          
+iterate each factor list in tmpResult, if i <= list.get(0), list.add(0, i), result.add(list)                   
+
+### 39. Combination Sum               
+_input_: a set of candidate numbers (C) (without duplicates) and a target number (T)        
+_output_:   all unique combinations in C where the candidate numbers sum to T.                 
+_assumption:        
+**The same repeated number may be chosen from C unlimited number of times.  **       
+All numbers (including the target) will be positive integers.
+The solution set must not contain duplicate combinations                    
+_example_: [2, 3, 6, 7] target = 7 => [[7], [2, 2, 3]]                     
+**method**: backTracking with recursion          
+sort candidates, each time add a new candidate in list[..., last] we make last >= candidate to avoid duplicate          
+prune cases (continue) if candidate <= target         
+**trick**:      
+list are mutable, each time add a list into result we need to create a new ArrayList<Integer>(tmpResult)        
+**way 1**: backtrack(candidates, target, result, tmpResult)               
+if (target <= 0) if target = 0, result add tmpResult else return         
+when iterate candidate in candidates (e.g. [1,2] for 4, if we break when met 1, we miss 2nd 2 of [2, 2]                     
+if current candidate < tmpResult(last), we use continue instead of break incase of missing larger candidate                           
+we can prune the target < 0 case during iteration: if candidate > target return (not recursion to next level)           
+**way 2**: backtrack(candidates, target, result, tmpResult, start)                    
+iterate element at position [start, len - 1] to avoid duplicate and tmpResult[last] <= candidates[start]          
+condition in for loop: candidates[i] <= target to prune and avoid recursion on negative target            
+next recursion: backtrack(candidates, target, result, tmpResult, **i) (not i + 1 considering repeat use)**         
+**follow up**: no repeat use of the same candidate           
+### 40. Combination Sum II        
+avoid repeat use: sort the candidates, **if meet a duplicate number continue (same as 90. Subsets II)**         
+use start index to indicate current index, next recursion** use index + 1** to avoid duplicate list of different order            
+condition in for loop: candidates[i] <= target to prune and avoid recursion on negative target            
+
 
 ### 401 binary watch: 用4digit表示hour, 6digit 表示minute
 _input_: int num    
