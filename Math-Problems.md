@@ -275,4 +275,72 @@ For 12346: 3, for 12347: 3, for 12348: 6, for 12349: 4
 **method**: len: number of digits, count: size of numbers in each range, start: 1, 10, 100....          
 each time we decrease input from len * count and update len++, count *= 10, start *= 10           
 when input < len*count, input is a digit in the number start + (input - 1)/len, we convert it to string                     
-the position in the range is (input - 1)% len, so we return the (input - 1) % len th letter            
+the position in the range is (input - 1)% len, so we return the (input - 1) % len th letter             
+
+### 60. Permutation Sequence          
+_input_: Given n and k,        
+_output_: By listing and labeling all of the permutations in order, return the kth permutation sequence.            
+_note_: The set [1,2,3,…,n] contains a total of n! unique permutations.           
+Given n will be between 1 and 9 inclusive             
+**method 1**: get [nextPermutation](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems#h1) k times for "123...n"          
+**method 2**: find the rule         
+```java        
+n = 4, k = 17 (3!= 6, 4!= 24) 
+1234
+1243
+1324
+1342
+1423
+1432
+--------------
+2134
+2143
+2314 
+2341
+2413
+2431
+--------------
+3124
+3142
+3214
+3241
+3412	<--- k = 17
+3421
+--------------
+4123
+4132
+4213
+4231
+4312
+4321  
+--------------
+1,2,3,4 on the first digit appears 6 (3!) times,           
+given fix first digit, each of the other 3 remaining numbers appear 2 (2!) ( on the second digit,        
+given fix first and second digit, the other 2 remainign numbers appear once,           
+given fix 1st, 2nd and 3rd digit, the 4th digit appears only once.          
+17th sequence is 16th (0 based)       
+the 1st digit: one of 1,2,3,4，each appears 3！= 6 times, 16 / 6 = 2，i.e. 1, 2, [3], 4           
+the 2nd digit，k -> 16 % (3!) = 4，each of the remaing numbers appears 2！= 2 times，4 / 2 = 2，i.e. 1, 2, [4]
+the 3rd digit，k -> 4 % (2!) = 0，each of the remaing numbers appear 1！= 1 time, 0 / 1 = 0，i.e. [1], 2
+the 4th digit，k -> 0 % (1!) = 0，each of the remaing numbers appear 0！= 1 time, 0 / 1 = 0，i.e. [2] 
+```
+so the **rule** is:             
+a1 = k / (n - 1)!             
+k1 = k % (n - 1)!             
+a2 = k1 / (n - 2)!             
+k2 = k1 % (n - 2)!             
+...             
+an-1 = kn-2 / 1!             
+kn-1 = kn-2 / 1!             
+an = kn-1 / 0!             
+kn = kn-1 % 0!             
+**trick**: store factorial of 0 - n into factorial[n]           
+```java
+for (int i = 1; i < n; i++) factorial[i] = factorial[i - 1] * i;            
+for (int i = n; i >= 1; i--) {
+    int j = k / factorial[i - 1];
+    k %= factorial[i - 1];
+    result.append(num.charAt(j));
+    num.deleteCharAt(j);
+}                       
+```
