@@ -296,8 +296,8 @@ iterate each factor list in tmpResult, if i <= list.get(0), list.add(0, i), resu
 ### 39. Combination Sum               
 _input_: a set of candidate numbers (C) (without duplicates) and a target number (T)        
 _output_:   all unique combinations in C where the candidate numbers sum to T.                 
-_assumption:        
-**The same repeated number may be chosen from C unlimited number of times.  **       
+_assumption_:        
+**The same repeated number may be chosen from C unlimited number of times.**       
 All numbers (including the target) will be positive integers.
 The solution set must not contain duplicate combinations                    
 _example_: [2, 3, 6, 7] target = 7 => [[7], [2, 2, 3]]                     
@@ -316,9 +316,16 @@ iterate element at position [start, len - 1] to avoid duplicate and tmpResult[la
 condition in for loop: candidates[i] <= target to prune and avoid recursion on negative target            
 next recursion: backtrack(candidates, target, result, tmpResult, **i) (not i + 1 considering repeat use)**         
 **follow up**: no repeat use of the same candidate           
-### 40. Combination Sum II        
-avoid repeat use: sort the candidates, **if meet a duplicate number continue (same as 90. Subsets II)**         
-use start index to indicate current index, next recursion** use index + 1** to avoid duplicate list of different order            
+### 40. Combination Sum II          
+_input_: a collection of candidate numbers (C) and a target number (T),      
+_output_: find all unique combinations in C where the candidate numbers sums to T.          
+_note_: Each number in C may **only be used once** in the combination.
+All numbers (including the target) will be positive integers.           
+The solution set must not contain duplicate combinations.            
+**avoid repeat use**:        
+sort the candidates, **if meet a duplicate number continue (same as 90. Subsets II)**         
+use start index to indicate current index:   
+next recursion** use index + 1** to avoid duplicate list of different order            
 condition in for loop: candidates[i] <= target to prune and avoid recursion on negative target            
 
 
