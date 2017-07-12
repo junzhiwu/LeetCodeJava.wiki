@@ -167,7 +167,26 @@ use string indexOf: if "00 11 88 69 96".indexOf(a + "" + b) >= 0 return true
 _input_:  a string                  
 _output_: if a permutation of the string could form a palindrome.      
 _essence_: check if the number of odd count character is 0 or 1      
-**method 1**: use hashSet to add and remove duplicate, check if the size <= 1 O(n) time and O(n) space              
+**method 1**: brute force: count the oddCount letter                 
+The given string could contain atmost all the ASCII characters from 0 to 127.         
+Thus, we iterate over all the characters from 0 to 127.             
+count each char in string, if count is odd, oddCount++, return oddCount <= 1          
 **method 2**: use hashMap to count each char then iterate the k-v to check if <= 1 char has odd count         
-**method 3**: use countMap[256] to replace hashMap, improve space in method 2 to O(1)    
+**method 3**: use countMap[128] to replace hashMap, improve space in method 2 to O(1)     
+**improve**: use one pass          
+**method 4**: use HashSet to add and remove duplicate, check if the size <= 1 O(n) time and O(n) space              
+
+### 267. Palindrome Permutation II         
+_input_: Given a string s,          
+_output_: return all the palindromic permutations (without duplicates) of it.        
+Return an empty list if no palindromic permutation could be form.       
+_hint_: If a palindromic permutation exists, we just need to generate the first half of the string.          
+_hint_: To generate all distinct permutations of a (half of) string, use a similar approach from: Permutations II or Next Permutation.            
+**essence**: palindrome size can be odd (odd count letter <= 1) and even           
+use hashMap to count each letter, add the letter of odd count into String mid, if the mid's size > 1 return empty          
+add each letter of half of its original size into another list (first half of the possible palindrome)         
+**trick**: remove half the size of odd count letters will make 1 / 2 = 0. 3 / 2 = 1            
+then permutation of the first half, add middle letter + reversed first half         
+permutation refer to [permutationII](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2)           
+
 
