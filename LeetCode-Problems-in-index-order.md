@@ -375,7 +375,7 @@ source: http://vlsi1217.github.io/2015/01/15/Leetcode/LeetcodeBlogs/
 | 219 | Contains Duplicate II | Easy |
 | 218 | The Skyline Problem | Hard |
 | 217 | Contains Duplicate | Easy |
-| 216 | Combination Sum III | Medium |
+| [216](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b3) | Combination Sum III | Medium |
 | 215 | Kth Largest Element in an Array | Medium |
 | 214 | Shortest Palindrome | Hard |
 | 213 | House Robber II | Medium |
@@ -544,15 +544,15 @@ source: http://vlsi1217.github.io/2015/01/15/Leetcode/LeetcodeBlogs/
 | [50](https://github1com/junzhiwu/LeetCodeJava/wiki/Stack-Problem) | `Pow(x, n)` | Medium |
 | [49](https://github1com/junzhiwu/LeetCodeJava/wiki/LinkedList-Basic-Problem/_edit) | `Group Anagrams` | Medium |     
 | [48](https://github.com/junzhiwu/LeetCodeJava/wiki/Rearrange,-Reverse,-Rotate-Problems#h2) | `Rotate Image` | Medium |
-| [47](https://github1com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems) | `Permutations II` | Hard |
-| [46](https://github1com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `Permutations` | Medium |
+| [47](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2) | `Permutations II` | Hard |
+| [46](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2) | `Permutations` | Medium |
 | [45](https://github1com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `Jump Game II ` | Hard |
 | [44](https://github1com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Wildcard Matching` | Hard |
 | [43](https://github1com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Multiply Strings |  ` | Medium |
 | [42](https://github.com/junzhiwu/LeetCodeJava/wiki/Stack-Problem#s3) | `Trapping Rain Water` | Hard |
 | [41](https://github1com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `First Missing Positive` | Hard |
-| `40` | `Combination Sum II` | Medium |
-| [39](https://github1com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2)| `Combination Sum` | Medium |     
+| [40](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b3) | `Combination Sum II` | Medium |
+| [39](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b3)| `Combination Sum` | Medium |     
 | [38](https://github1com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems) | `Count and Say` | Easy |
 | [37*](t) | `Sudoku Solver` | Hard |
 | [36*](t) | ` | Valid Sudoku` | Easy |
