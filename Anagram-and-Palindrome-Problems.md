@@ -187,6 +187,26 @@ use hashMap to count each letter, add the letter of odd count into String mid, i
 add each letter of half of its original size into another list (first half of the possible palindrome)         
 **trick**: remove half the size of odd count letters will make 1 / 2 = 0. 3 / 2 = 1            
 then permutation of the first half, add middle letter + reversed first half         
-permutation refer to [permutationII](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2)           
+permutation refer to [permutationII](https://github.com/junzhiwu/LeetCodeJava/wiki/BackTracking-Problems#b2)        
+**improve**: use countMap[256] instead of hashMap           
+after get each letter's count, iterate countMap to find mid letter and half the size, add into len         
+map[c] / = 2;  len += map[c];        
+get permutation                       
+```java
+private void permute(int[] map, String mid, int len, List<String> result, StringBuilder tmpResult) {
+    if (tmpResult.length() == len) {              
+        result.add(tmpResult.toString() + mid + tmpResult.reverse().toString());            // StringBuilder reverse = new StringBuilder(s).reverse();      
+        tmpResult.reverse(); //remember to reverse back                                     // result.add(s + mid + reverse);
+        return;
+    }
+    for (int i = 0; i < 256; i++) { // backtracking just like permutation
+        if (map[i] > 0) {
+            map[i]--; tmpResult.append((char) i);                                           //tmpResult (String) is immutable, no need to add then remove 
+            permute(map, mid, len, result, tmpResult);                                      //permute(map, mid, len, result, tmpResult + (char) i);
+            map[i]++; tmpResult.deleteCharAt(tmpResult.length() - 1);
+        } 
+    }
+}
+```    
 
 
