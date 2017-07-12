@@ -253,7 +253,7 @@ iterate each factor list in tmpResult, if i <= list.get(0), list.add(0, i), resu
 
 ### 39. Combination Sum               
 _input_: a set of candidate numbers (C) (without duplicates) and a target number (T)        
-_output_:   all unique combinations in C where the candidate numbers sum to T.                 
+_output_: all unique combinations in C where the candidate numbers sum to T.                 
 _assumption_:        
 **The same repeated number may be chosen from C unlimited number of times.**       
 All numbers (including the target) will be positive integers.
@@ -273,7 +273,7 @@ we can prune the target < 0 case during iteration: if candidate > target return 
 iterate element at position [start, len - 1] to avoid duplicate and tmpResult[last] <= candidates[start]          
 condition in for loop: candidates[i] <= target to prune and avoid recursion on negative target            
 next recursion: backtrack(candidates, target, result, tmpResult, **i) (not i + 1 considering repeat use)**         
-**follow up**: no repeat use of the same candidate           
+**follow up**: no repeated use of the same candidate and no duplicate sequence of diff order                   
 ### 40. Combination Sum II          
 _input_: a collection of candidate numbers (C) and a target number (T),      
 _output_: find all unique combinations in C where the candidate numbers sums to T.          
@@ -286,6 +286,12 @@ use start index to indicate current index:
 next recursion** use index + 1** to avoid duplicate list of different order            
 condition in for loop: candidates[i] <= target to prune and avoid recursion on negative target            
 
+**follow up of 39**: allow duplicate sequence of different order       
+e.g. [1, 2] 4 => 1 1 1 1, 1 1 2, 1 2 1, 2 1 1, 2 2          
+### 377. Combination Sum IV (DP)     
+_input_: an integer array with **all positive numbers and no duplicates**,         
+_output_: find the number of possible combinations that add up to a positive integer target.           
+
 ### 216. Combination Sum III      
 _input_: integer n and k         
 _output_: Find all possible combinations of k numbers that add up to a number n,         
@@ -294,9 +300,10 @@ each combination should be **a unique set of numbers**.
 **essence**: 1 - 9 no duplicate, unique set of k numbers from [1, 9] with sum = n        
 个数是固定为k, 类似 77.Combinations(只是排序，对k个数字之和又没有要求)   
 **trick**: use start as current startNumber until 9              
-backtrack(k, n - i, result, tmpResult, i + 1) **i + 1 instead of start + 1 **       
+backtrack(k, n - i, result, tmpResult, i + 1), **i + 1 instead of start + 1**       
 iteration in for loop: i = start to 9 (**inclusive**)          
 prune recursion on negative target (i <= 9 and i <= n)            
+
 
 ### 401 binary watch: 用4digit表示hour, 6digit 表示minute
 _input_: int num    
