@@ -148,8 +148,9 @@ if the string is not an operator (default), convert the string to its integer va
 ### 227. Basic Calculator II              
 implement a basic calculator to evaluate a simple expression string.            
 The expression string contains only non-negative integers, +, -, *, / operators and empty spaces.                
-The integer division should truncate toward zero.             
-**method 1**: two stacks for op and nums respectively.         
+The integer division **should truncate toward zero**.             
+You may assume that** the given expression is always valid**              
+**method 1**: two stacks for op and nums respectively.           
 ```java   
 for (int i = 0, i < s.length())
     if s[i] is white spaces: i++, continue         
@@ -201,6 +202,25 @@ same as method 3, difference in switch
 * : preResult *= number         
 / : preResult /= number          
 return result + preResult          
+
+**follow up**: add parentheses -> use two stacks num and op              
+```java
+iterate char in s          
+    if meet ( push into op        
+    else if meet ) while opStack.peek != (:
+        pop 2 number and 1 operator, calculate and push the result into num , then op.pop() // (
+    else if meet operator not ()
+        while (op is not empty and operator has lower precedence than opStack.peek)
+            //lower precedence: （ +- < */, +- < -, */ < /, / < *)
+	    pop 2 number and 1 operator, calculate and push the result into num 
+        op.push(operator)
+    else meet a digit
+        b = i, update i until s[i] is not a digit
+        num.push(s.substring(b, i))
+while op is not empty //finish calculating low precedence
+    pop 2 number and 1 operator, calculate and push the result into num
+return num.pop
+``` 
  
 <a name="s3" />   
 
