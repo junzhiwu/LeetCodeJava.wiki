@@ -30,14 +30,14 @@ _output_: number of distinct ways can you climb to the top
 if (n <= 1) return 1;
 return climbStairs(n - 1) + climbStairs(n - 2);
 ```
-**method 2**: DP with top down memoization     
+**method 2**: recursion with top down memoization     
 ```
 use an array result[n+1]
 result[0] = result[1] = 1;
 for (i = 2 up to n) 
    result[n] = result[n - 1] + result[n - 2]
 ```   
-**method 3**: DP with bottom up iteration  (improve the space complexity to O(1)    
+**method 3**: recursion with bottom up iteration (DP)  (improve the space complexity to O(1)    
 ```
 int Num0 = 1, Num1 = 1
 for (i = 2 up to n) 
@@ -45,7 +45,41 @@ for (i = 2 up to n)
   Num0 = Num1
   Num1 = tmp
 return Num1   
-``` 
+```     
+        
+### 377. Combination Sum IV (DP)        
+_input_: an integer array with **all positive numbers and no duplicates**,         
+_output_: find the number of possible combinations that add up to a positive integer target.           
+allow duplicate sequence of different order       
+e.g. [1, 2] 4 => 1 1 1 1, 1 1 2, 1 2 1, 2 1 1, 2 2         
+**method 1**: recurion with backtracking (TLE)            
+backtrack(nums, target, result[0], List<Integer> tmpResult): iterate num: nums and num <= target        
+**method 2**: recursion relation        
+```java
+if target == 0  return 1;
+return = ∑result(target - num) for num in nums and num <= target  //result(target)                     
+```
+**method 3**: recursion with top down memoization           
+```
+use an array result[n+1]
+result[0] = 1;
+for (i = 1 up to n) 
+    for (int num : nums)
+        if (num <= i) result[i] += result[i - num]  
+return result[n]
+```   
+**follow up**: if target >> nums.size        
+sort nums, iterate i = 1 to target 
+if i < num, break to avoid larger nonvalid num           
+**follow up**:         
+What if negative numbers are allowed in the given array?
+How does it change the problem?          
+What limitation we need to add to the question to allow negative numbers?            
+The problem with negative numbers is that now the combinations could be **potentially of infinite length**.       
+e.g. [-1, 1] 1 => [unlimited time (-1, 1), 1]           
+So we should limit the length of the combination sequence, so as to give a bound to the problem.          
+
+
 ### LeetCode 338.[ Counting Bits](http://mp.weixin.qq.com/s?__biz=MzAwMDk1MTUyNw==&mid=2247484822&idx=1&sn=ec293aec713cc7ca0f956faad83a86be&chksm=9ae0501ead97d90801cdf3f1e5ca0d81b8c7ce8d9331677b2f4d2c50a715954b60603d467c9a&scene=42#wechat_redirect)       
 _input_: a non negative integer number num          
 _output_: For every numbers i in the range 0 ≤ i ≤ num calculate the number of 1's in their binary representation      
