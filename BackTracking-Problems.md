@@ -109,6 +109,7 @@ use set to check if we met a duplicate number
 only when the array is iterated once (start == nums.length), 复制元素新建list到result中                 
 no need to add and remove in the iteration            
 use set<List<Integer>> result to store lists, return new ArrayList<List<Integer>>(result)           
+[267. Palindrome Permutation II](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)
 
 ### 78. Subsets           
 _input_: a set of distinct integers, nums,          
