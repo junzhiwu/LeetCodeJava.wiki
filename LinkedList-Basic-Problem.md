@@ -546,14 +546,14 @@ else (cur node is unique) link it to the rec(cur.next) head.next = deleteDuplica
 ## copy problem                      
 question: can we change input?                 
 思路: deep copy:创建额外与之相同的链表              
-1. Primitive idea: first copy all the nodes with next nodes O(n), second copy all the random nodes
+1 Primitive idea: first copy all the nodes with next nodes O(n), second copy all the random nodes
 use HashMap to map the node to its index, then use the index to get the node          
 **trick**: how to find linked nodes in second pass?
 i. map<RandNode, index>  O(n^2) time and O(n) space, search random node O(n) time              
 ii. improvement:  map<oldNode, newNode>, avoid traversing index to find the copied node O(n) time and O(n) space                  
-2.  improvement:  iterate in one pass: next pointer 和random pointer 本质没有区别
+2 improvement:  iterate in one pass: next pointer 和random pointer 本质没有区别
 map original node to new copied node, map “next” and “random” to new copied node (if not mapped yet)          
-3.  space complexity improvement: save space (no map) to keep track of the new nodes,          
+3 space complexity improvement: save space (no map) to keep track of the new nodes,          
 make the original node with its copy node into a single linked list.
 **assumption**: can change input, or after the change then restores the input
 use pointers instead of using HashMap
@@ -566,23 +566,24 @@ each node in the input list contains an additional random pointer point to any n
 _input_: single ListNode head          
 _output_: RandomListNode, new head of the deep copied linked list            
 _corner case_: null input return null.            
-**method1**: first pass copy all the nodes with next nodes O(n), second pass copy all the random nodes        
-1 use HashMap to map the copied node to its index, then use the index to get the node O(n^2) time and O(n) space      
+**method1**: first pass copy all the nodes with next nodes O(n), second pass copy all the random nodes         
+1 use HashMap to map the copied node to its index, then use the index to get the node O(n^2) time and O(n) space           
 2 use HashMap to map copied to original node, avoid traversing index to find the copied node O(n)time and space            
-3 use HashMap to copy and map in one pass, map original node, next and random node (if not mapped yet)
+3 use HashMap to copy and map in one pass, map original node, next and random node (if not mapped yet)           
 **method2**: space complexity improvement no HashMap          
 3 iterate the original list two times, the first pass copy the next node, the second pass copy the random node         
 4 use pointers instead of HashMap: the original node's next node is its copy node in a single linked list.        
 **if the random node is not null**: copyNode.random = node.next.random = node.random.copyNode = node.random.next       
-then extract the original list and the copied list (use dummy node)        
-* assumption: can change input, or after change then restore the input        
+then extract the original list and the copied list (use dummy node)          
+**assumption** can change input, or after change then restore the input          
       
 <a name="l9" />    
 
 ## sort problems        
 ### 148. Sort List
 _input_: a head node of a single linked list     
-_output_: the head of the sorted input     
+_output_: the head of the sorted input        
+**brute force**: selection sort: each time find a minimumnode, add that after tail O(n^2)           
 **method 1**: merge sort  O(nlogn) time and O(1) space   
 dummy node + half the input (find the middle node of the linked list) + merge two sorted list        
 **method 2**: quick sort + merge sort, O(nlogn)-O(n^2) time               
