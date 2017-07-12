@@ -144,8 +144,64 @@ if the string is of length 1 and "+-*/".contains(str)
 switch the current string, pop two numbers and push the result (throw exception of divide 0)                
 if the string is not an operator (default), convert the string to its integer value and push into the stack          
 **method 3**: use an integer array with index to simulate the stack               
-
-  
+### 224. Basic Calculator             
+### 227. Basic Calculator II              
+implement a basic calculator to evaluate a simple expression string.            
+The expression string contains only non-negative integers, +, -, *, / operators and empty spaces.                
+The integer division should truncate toward zero.             
+**method 1**: two stacks for op and nums respectively.         
+```java   
+for (int i = 0, i < s.length())
+    if s[i] is white spaces: i++, continue         
+    if meet a digit, 
+        save i as b (begin index), 
+        update i until s[i] is not digit, push(s.substring(b, i) into nums          
+    else // meet a lower operator 
+        while (cur < op.peek) //isLowerPrecedence(cur, peek), isLower: - : [+, -] *: [+, -, /]; /:[+, -, *, /]            
+             calculate(op.pop, nums.pop, nums.pop) //calculate(op, v1, v2)
+             push result into nums                
+        op.offer(s[i++])
+while (op.isNotEmpty()) // do not forget the lower precedence operator  
+    nums.push(calculate(op.pop, nums.pop, nums.pop)
+return nums.pop
+```            
+**method 2**: use one stack for numbers           
+each time push the current result into result (make all pushed numbers as +number), then accumulate all numbers           
+use result, tmpNum to store result and tmpResult, op to store **last operator** to operate current number                     
+**trick**: **default sign is + for the first number**, **s.concat('x') to make the last operator is processed **            
+```java
+result = number = 0, op = '+'
+iterate current char c after string concat("x")
+if (c is digit) get the tmpNum = tmpNum * 10 + c - '0'      
+else if (c is not whitespace) 
+      switch(op) to operate tmpNum (with poped number) 
+      push result into numbers    
+      update tmpNum = 0, op = c 
+``` 
+**method 3**: use two variables without stack         
+use preResult, result, tmpNum to store result of last unit operation, updated result, tmp number                     
+use op to store the **last operator** to operate current number                  
+**trick**: **default sign is + for the first number**, **s.concat('x') to make the last operator is processed **            
+```java
+result = preResult = number = 0; op = '+'
+iterate current char c after string concat("x")
+    if (c is digit) get the tmpNum = tmpNum * 10 + c - '0'      
+    else if (c is not whitespace)  
+        switch op  
+            +: result += number, preResult = number
+            -: result -= number, preResult = -number
+            *: result += -preResult + preResult * number, preResult *= number
+            /: result += -preResult + preResult / number, preResult /= number
+        number = 0
+        op = c
+```
+**method 4** reduce update times  (only when op is + or -)                 
+same as method 3, difference in switch                 
++ or -: result += preResult, preResult = + ? number : -number         
+* : preResult *= number         
+/ : preResult /= number          
+return result + preResult          
+ 
 <a name="s3" />   
 
 ## boundary problems       
