@@ -102,8 +102,8 @@ stack.offerFirst(root);
 while (!stack.isEmpty()){
     TreeNode node = stack.pollFirst();
     if (node != null) result.add(node.val);
-    if (node.right != null) stack.offerFirst(node.val);
-    if (node.right != null) stack.offerFirst(node.val);
+    if (node.right != null) stack.offerFirst(node.right);
+    if (node.left != null) stack.offerFirst(node.left);
 }
 return result;
 ```
