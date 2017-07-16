@@ -70,6 +70,8 @@ return result;
 ```    
 O(n) time: find the predecessor for all nodes costs O(n) time        
 intuitionly, the time complexity maybe O(nlgn) because it depends on the tree depth. In a binary tree of n nodes, it has n - 1 edges, the process iterates each edge at most two times, the first pass is to locate a node, the second pass is to find the node's predecessor, thus the time complexity for predecessor is O(n).     
+### 173. Binary Search Tree Iterator           
+### 501. Find Mode in Binary Search Tree         
 
 ### 144. Binary Tree Preorder Traversal        
 _input_: a binary tree         
@@ -221,8 +223,8 @@ reverse(to, from);
 BFS: queue traversal + partition the nodes in the queue into levels (use size, separator char)       
 DFS: use helper(root, result, level), applied for problems with info for all levels       
 when level = result.size (new list for current level), else append the node to the current level (already has a list for current level)        
-
-### LeetCode 102/107. Binary Tree Level Order Traversal II                  
+### 637. Average of Levels in Binary Tree          
+### 102/107. Binary Tree Level Order Traversal II                  
 **method 1**: BFS + queue + size as separator           
 each level get a list of all node values, use size as the boundary for each level                  
 **method 2**: DFS + helper function      
