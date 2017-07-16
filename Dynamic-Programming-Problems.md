@@ -59,7 +59,8 @@ backtrack(nums, target, result[0], List<Integer> tmpResult): iterate num: nums a
 if target == 0  return 1;
 return = ∑result(target - num) for num in nums and num <= target  //result(target)                     
 ```
-**method 3**: recursion with top down memoization           
+**method 3**: recursion with top down memoization (hashMap)                   
+**method 4**: recursion with bottom up 
 ```
 use an array result[n+1]
 result[0] = 1;
