@@ -1,6 +1,6 @@
 - [conversion between different bases ](#b1)         
 - [change positions](#b2)         
-- [word pattern] (#b3) 
+- [word pattern](#b3) 
 
 <a name="b1" />        
 
