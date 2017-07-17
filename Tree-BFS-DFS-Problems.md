@@ -223,7 +223,17 @@ reverse(to, from);
 BFS: queue traversal + partition the nodes in the queue into levels (use size, separator char)       
 DFS: use helper(root, result, level), applied for problems with info for all levels       
 when level = result.size (new list for current level), else append the node to the current level (already has a list for current level)        
+ 
 ### 637. Average of Levels in Binary Tree          
+### LeetCode 515. Find Largest Value in Each Tree         
+_input_: root of a tree, _output_: a list of largest value in each row of a binary tree.      
+_corner case_: empty tree -> empty list      
+**method 1**: BFS + queue      
+each time traverse a level, get the max number and add it into the result list      
+**method 2**: DFS + helper function      
+each time check the level of the traversed node, if the node is at a new level, add it into the result list,    
+else update(set) the ith level value with the current maximum      
+
 ### 102/107. Binary Tree Level Order Traversal II                  
 **method 1**: BFS + queue + size as separator           
 each level get a list of all node values, use size as the boundary for each level                  
@@ -377,14 +387,7 @@ get the left/right = helper(node.left/right, node.val)
 return  left.depth >= right.depth? new NodeInfo(left.depth + 1, left.leftBottomVal) : new NodeInfo(right.depth + 1, right.leftBottomVal);        
 ``` 
 
-### LeetCode 515. Find Largest Value in Each Tree         
-_input_: root of a tree, _output_: a list of largest value in each row of a binary tree.      
-_corner case_: empty tree -> empty list      
-**method 1**: BFS + queue      
-each time traverse a level, get the max number and add it into the result list      
-**method 2**: DFS + helper function      
-each time check the level of the traversed node, if the node is at a new level, add it into the result list,    
-else update(set) the ith level value with the current maximum         
+   
 
 <a name="b3" />        
 
