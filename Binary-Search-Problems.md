@@ -5,27 +5,27 @@ _output_: the median of the two sorted arrays. The overall run time complexity s
 if len is even, return average of (len / 2) th and (len / 2 + 1) th largest element         
 general: return average of ((len1 + len2 + 1) / 2) th and ((len1 + len2 + 2) / 2) th largest element           
 **method 1**: merge the two sorted arrays then get the median of the new sorted array                                          
-**method 2**: binary search Kth Number in two sorted arrays + recursion          
+**method 2**: find Kth Number in two sorted arrays using divide and conquer (recursion)                    
 get midean of two arrays, if m1 < m2, the first half of array1 are not valid, skip them           
 ```java
-i. binarySearch(array1, start1, array2, start2, k)             
+i. findKthLargestElement(array1, start1, array2, start2, k)             
 //basecase:             
 if start1 > array1.len or start2 > array2.len return array[start + k - 1] of the other array         
 if k = 1, return min(array1[start1], array2[start2])   
 mid1 = array1[start1 + k / 2 - 1], mid2 = array2[start2 + k / 2 - 1] 
-if mid1 < mid2 return binarySearch(array1, start1 + k / 2, array2, start2, k - k / 2)
-else return binarySearch(array1, start1, array2, start2 + k / 2, k - k / 2)
+if mid1 < mid2 return findKthLargestElement(array1, start1 + k / 2, array2, start2, k - k / 2)
+else return findKthLargestElement(array1, start1, array2, start2 + k / 2, k - k / 2)
 
-ii. binarySearch(array1, array2, k) //find the kth largest element
-len1 > len2, return binarySearch(array2, array1, k) //shorter array is first
+ii. findKthLargestElement(array1, array2, k) //find the kth largest element
+len1 > len2, return findKthLargestElement(array2, array1, k) //shorter array is first
 if (len1 = 0) return array2[k - 1]
 if (k = 1) return min(array1[0], array2[0])
 mid1Idx = min(len1, k / 2), mid2Idx = min(len2, k / 2)
 if (array1[mid1Idx - 1] > array2[mid2Idx - 1] 
-    return binarySearch(array1, Arrays.copyOfRange(array2, mid2Idx, len2), k - mid2Idx) 
-else return binarySearch(Arrays.copyOfRange(array1, mid1Idx, len1), array2, k - mid1Idx)
+    return findKthLargestElement(array1, Arrays.copyOfRange(array2, mid2Idx, len2), k - mid2Idx) 
+else return findKthLargestElement(Arrays.copyOfRange(array1, mid1Idx, len1), array2, k - mid1Idx)
 ``` 
-**method3**: binarysearch in two arrays without another module      
+**method3**: [binary search](https://discuss.leetcode.com/topic/16797/very-concise-o-log-min-m-n-iterative-solution-with-detailed-explanation/2) in two arrays without another module      
 ```java
 if (len1 < len2) return findMedianSortedArrays(array2, array1)  //make longer array first       
 if (len2 = 0) return median of array1
