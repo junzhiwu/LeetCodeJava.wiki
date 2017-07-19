@@ -41,8 +41,25 @@ from l = len to 1 to find if there is a substring of size l that is a palindrome
 check substring of length from s.length to 0 is a palindrome              
 binary search the length of the substring and use a sliding window to check palindrome      
 **not working**: if the substring of the current length is not a palindrome, we do not know len+/-1 is, no 1/2 choice          
-**method 3**: dynamic programming O(n^2) time and O(n^2) space        
+**method 3**: Expand Around Center, O(n^2) time and O(1) space   
 ```
+private int start, maxLen;
+longestPalindrome (s)
+   if s.length < 2 return s
+   for (int i = 0; i < len - 1; i++)
+      checkPalindromeExtendFrom(s, i, i);  //assume odd length
+      checkPalindromeExtendFrom(s, i, i + 1); //assume even length.
+   return s.substring(start, start + maxLen)
+checkPalindromeExtendFrom(s, l, r) 
+   while (l > = 0 and r < s.length() and s[l] = s[r]) 
+      l--, r++
+   if maxLen < r - l - 1
+      start = l + 1
+      maxLen = r - l - 1    
+```
+**method 4**: dynamic programming O(n^2) time and O(n^2) space        
+```
+recursion formula:
 dp[i, j] = true                                   if i == j
          = s[i] == s[j]                        if j = i + 1
          = s[i] == s[j] && dp[i + 1][j - 1]    if j > i + 1 
@@ -61,22 +78,6 @@ for (len = 3 to n)
             if len > maxLen 
                  maxLen = len
                  start = i        
-```
-**method 4**: Expand Around Center, O(n^2) time and O(1) space   
-```
-private int start, maxLen;
-longestPalindrome (s)
-   if s.length < 2 return s
-   for (int i = 0; i < len - 1; i++)
-      checkPalindromeExtendFrom(s, i, i);  //assume odd length
-      checkPalindromeExtendFrom(s, i, i + 1); //assume even length.
-   return s.substring(start, start + maxLen)
-checkPalindromeExtendFrom(s, l, r) 
-   while (l > = 0 and r < s.length() and s[l] = s[r]) 
-      l--, r++
-   if maxLen < r - l - 1
-      start = l + 1
-      maxLen = r - l - 1    
 ```
 **method 5**: [Manacher’s Algorithm](http://www.geeksforgeeks.org/manachers-algorithm-linear-time-longest-palindromic-substring-part-1/) O(n) [time](https://www.quora.com/Where-can-I-find-the-easy-explanation-of-Manachers-algorithms-to-find-the-longest-palindrome-substring)               
 ```
