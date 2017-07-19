@@ -1,3 +1,24 @@
+### 4. Median of Two Sorted Arrays           
+_input_: two sorted arrays nums1 and nums2 of size m and n respectively.             
+_output_: the median of the two sorted arrays. The overall run time complexity should be O(log (m+n)).       
+**essence**: if len = len1 + len2 is odd, return (len - 1) / 2th largest element            
+if len is even, return average of (len / 2) th and (len / 2 + 1) th largest element         
+general: return average of ((len1 + len2 + 1) / 2) th and ((len1 + len2 + 2) / 2) th largest element           
+**method 1**: merge the two sorted arrays then get the median of the new sorted array                                          
+**method 2**: binary search Kth Number in two sorted arrays + recursion          
+basecase: make array1 with shorter size, if not, return binarySearch(array2, array1...)
+```java
+i. binarySearch(array1, start1, array2, start2, k)             
+//basecase:             
+if start1 > array1.len or start2 > array2.len 
+     return array[start + k - 1] of the other array         
+if k = 1, return min(array1[start1], array2[start2])   
+mid1 = array1[start1 + k / 2 - 1], mid2 = array2[start2 + k / 2 - 1] 
+if mid1 < mid2 return binarySearch(array1, start1 + k / 2, array2, start2, k - k / 2)
+else return binarySearch(array1, start1, array2, start2 + k / 2, k - k / 2)
+```        
+
+Example 1:
 ### 153. Find Minimum in Rotated Sorted Array         
 _input_: Suppose an array sorted in ascending order is rotated at some pivot unknown to you beforehand.          
 _output_: Find the minimum element.           
