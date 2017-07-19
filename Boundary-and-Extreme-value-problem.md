@@ -48,13 +48,13 @@ for each number char as the tail (from right to left), get the length of the lon
 the start index is updated as the last duplicate index       
 case 1: all the chars before the tail is unique, the length is i + 1       
 case 2: there is a duplicate (at index i) char before the tail, the maximum length of unique character is tail - i          
-**method 2**: HashSet and sliding window O(n) time and O(k) space      
+**method 2**: binary search the length O(nlogn) time and O(1) space   
+length is reduced by the scale of 2, checking substring of length costs O(n) time      
+**method 3**: HashSet and sliding window O(n) time and O(k) space      
 HashSet is used to check duplicate, (can also use charMap, an integer array that stores the character count)
 sliding window:    
 1 use queue to store the current substring of unique characters O(n) space    
 2 use two pointers to represent the start and end index of the substring O(1) space      
-**method 3**: binary search the length O(nlogn) time and O(1) space   
-length is reduced by the scale of 2, checking substring of length costs O(n) time      
 **method 4**: improve method 2: map the character to its index. keep the start index of unique char-substring                       
 We can skip the characters immediately when we found a repeated character: if s[j] have a duplicate in the range[i,j) with index j', we don't need to increase i little by little. We can skip all the elements in the range [i, j'] and let i be j' + 1 directly     
 ```
