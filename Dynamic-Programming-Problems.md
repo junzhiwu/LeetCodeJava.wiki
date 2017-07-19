@@ -1,5 +1,5 @@
 ### symbol of DP problem            
-i. optimal substructure: recursive formula                  
+i. optimal substructure: **recursive formula**                  
 the optimal solution of size n is defined by the optimal solution of size n - 1                           
 ii. overlapping subProblem: a subProblem of the same parameter is solved many times (use memoization)           
 ### solve a dynamic programming problem is a 4 step process:          
@@ -10,6 +10,7 @@ ii. overlapping subProblem: a subProblem of the same parameter is solved many ti
    iii. add a terminating condition       
 3 try memoization if a subproblem is solved multiple times, try to cache the solution (exponential2 polynomial)                
 4 try solving the bottom-up, try to eliminate recursion and redefine solution in forwarding direction starting from the most basic case. In the process, we store only those results that will be required later (optimize space)                  
+5 try optimize using greedy        
     
 ### top-down vs bottom up       
 top-down: we have an understanding of the destination initially and we develop the means required to reach there            
