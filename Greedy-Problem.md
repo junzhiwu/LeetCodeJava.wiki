@@ -79,5 +79,6 @@ _essence_: count the intersections of the intervals and the maximum number of in
 **method 1**: check if all two array that ej > si or sj < ei, if not return false O(n^2) time and O(1) space                
 
 
+### 630. Course Schedule III         
 
 
