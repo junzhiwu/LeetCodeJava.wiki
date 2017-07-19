@@ -1,9 +1,23 @@
-### Usually, solving and fully understanding a dynamic programming problem is a 4 step process:        
-> Start with the recursive backtracking solution        
-Optimize by using a memoization table (top-down dynamic programming)       
-Remove the need for recursion (bottom-up dynamic programming)        
-Apply final tricks to reduce the time/memory complexity       
-All solutions presented below produce the correct result, but they differ in run time and memory requirements.
+### symbol of DP problem            
+i. optimal substructure: recursive formula                  
+the optimal solution of size n is defined by the optimal solution of size n - 1                           
+ii. overlapping subProblem: a subProblem of the same parameter is solved many times (use memoization)           
+### solve a dynamic programming problem is a 4 step process:          
+1 check if DP is applicable: if the problem is defined in terams of smaller subproblems and suproblem overlap        
+2 define recursion: find subProblems of the similar kind -> recursion            
+   i. define the larger problem in terms of smaller problems of the same type;                      
+   ii. solve the base case (leave rest to recursion)                     
+   iii. add a terminating condition       
+3 try memoization if a subproblem is solved multiple times, try to cache the solution (exponential2 polynomial)                
+4 try solving the bottom-up, try to eliminate recursion and redefine solution in forwarding direction starting from the most basic case. In the process, we store only those results that will be required later (optimize space)                  
+    
+### top-down vs bottom up       
+top-down: we have an understanding of the destination initially and we develop the means required to reach there            
+look it from the top, we only solve the problems that are needed to get the solution of the main problem         
+bottom-up: we have all means available and we move toward the destination           
+all the subproblems are solved before getting to the main problem (we may solve more subprobles than we need)                     
+**when top-down is better**: compute only the required             
+
 
 ### 55. [Jump Game](https://leetcode.com/articles/jump-game/)          
 input: an array of non-negative integers representing your maximum jump length at that position.        
@@ -268,4 +282,7 @@ for each operator, we divide the input into two parts and recursively call the f
 base case: if the current result list is empty (no opeartor), we add the Integer value of the substring (operand)     
 **method 2**: memoization     
 
-### 629. K Inverse Pairs Array
+### 629. K Inverse Pairs Array                 
+
+## substring/subarray optimal problem
+### 5. Longest Palindromic Substring
