@@ -6,19 +6,42 @@ if len is even, return average of (len / 2) th and (len / 2 + 1) th largest elem
 general: return average of ((len1 + len2 + 1) / 2) th and ((len1 + len2 + 2) / 2) th largest element           
 **method 1**: merge the two sorted arrays then get the median of the new sorted array                                          
 **method 2**: binary search Kth Number in two sorted arrays + recursion          
-basecase: make array1 with shorter size, if not, return binarySearch(array2, array1...)
+get midean of two arrays, if m1 < m2, the first half of array1 are not valid, skip them           
 ```java
 i. binarySearch(array1, start1, array2, start2, k)             
 //basecase:             
-if start1 > array1.len or start2 > array2.len 
-     return array[start + k - 1] of the other array         
+if start1 > array1.len or start2 > array2.len return array[start + k - 1] of the other array         
 if k = 1, return min(array1[start1], array2[start2])   
 mid1 = array1[start1 + k / 2 - 1], mid2 = array2[start2 + k / 2 - 1] 
 if mid1 < mid2 return binarySearch(array1, start1 + k / 2, array2, start2, k - k / 2)
 else return binarySearch(array1, start1, array2, start2 + k / 2, k - k / 2)
-```        
 
-Example 1:
+ii. binarySearch(array1, array2, k) //find the kth largest element
+len1 > len2, return binarySearch(array2, array1, k) //shorter array is first
+if (len1 = 0) return array2[k - 1]
+if (k = 1) return min(array1[0], array2[0])
+mid1Idx = min(len1, k / 2), mid2Idx = min(len2, k / 2)
+if (array1[mid1Idx - 1] > array2[mid2Idx - 1] 
+    return binarySearch(array1, Arrays.copyOfRange(array2, mid2Idx, len2), k - mid2Idx) 
+else return binarySearch(Arrays.copyOfRange(array1, mid1Idx, len1), array2, k - mid1Idx)
+``` 
+**method3**: binarysearch in two arrays without another module      
+```java
+if (len1 < len2) return findMedianSortedArrays(array2, array1)  //make longer array first       
+if (len2 = 0) return median of array1
+left = 0, right = 2 * len2 
+while (left <= right)
+    int mid2 = (left + right) / 2;
+    int mid1 = len1 + len2 - mid2;
+    double L1 = mid1 == 0 ? Double.MIN_VALUE : nums1[(mid1 - 1) / 2];
+    double L2 = mid2 == 0 ? Double.MIN_VALUE : nums2[(mid2 - 1) / 2];
+    double R1 = mid1 == len1 * 2 ? Double.MAX_VALUE : nums1[mid1 / 2];
+    double R2 = mid2 == len2 * 2 ? Double.MAX_VALUE : nums2[mid2 / 2];
+    if (L1 > R2) left = mid2 + 1;
+    else if (L2 > R1) right = mid2 - 1;
+    else return (Math.max(L1, L2) + Math.min(R1, R2)) / 2;
+return -1
+```
 ### 153. Find Minimum in Rotated Sorted Array         
 _input_: Suppose an array sorted in ascending order is rotated at some pivot unknown to you beforehand.          
 _output_: Find the minimum element.           
