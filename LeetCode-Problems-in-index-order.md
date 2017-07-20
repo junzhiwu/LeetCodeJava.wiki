@@ -587,7 +587,7 @@ source: http://vlsi1217.github.io/2015/01/15/Leetcode/LeetcodeBlogs/
 | [7](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems#b2) | `Reverse Integer` | Easy |
 | [6](https://github.com/junzhiwu/LeetCodeJava/wiki/Conversion-and-Encode-Decode-Problems#b2) | `ZigZag Conversion` | Easy |
 | [5](https://github.com/junzhiwu/LeetCodeJava/wiki/Anagram-and-Palindrome-Problems)| `Longest Palindromic Substring` | Medium |
-| `4` | `Median of Two Sorted Arrays` | Hard |
+| [4](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Search-Problems) | `Median of Two Sorted Arrays` | Hard |
 | [3](https://github.com/junzhiwu/LeetCodeJava/wiki/Boundary-and-Extreme-value-problem) | `Longest Substring Without Repeating Characters` | Medium |
 | [2](https://github.com/junzhiwu/LeetCodeJava/wiki/Math-Problems) | `Add Two Numbers` | Medium |
 | [1](https://github.com/junzhiwu/LeetCodeJava/wiki/K-Sum-Problem) | `Two Sum` | Medium 
