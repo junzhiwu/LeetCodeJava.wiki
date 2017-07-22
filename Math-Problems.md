@@ -203,6 +203,8 @@ ii. Starting with an odd prime-candidate above 2 (3), increment by to skip evens
 iii. i * i is composite, i * i + i is still composite since it has common factor of i,          
 iv. i is a odd, i * i + odd * i = even, which is already removed, so we just consider i * i + even * i          
  
+### 65. Valid Number          
+
 <a name="m2" />
 
 # Find the rule          
