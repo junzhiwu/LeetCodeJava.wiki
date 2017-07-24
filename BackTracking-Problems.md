@@ -171,8 +171,10 @@ for int i = start to nums.len
     // while (i < len - 1 && nums[i] == nums[i + 1]) i++;
 ```
 
-        
-              
+### 491 increasing sequences                   
+cannot sort the input, 
+use set to check duplicate       
+add to result cannot return immediately                        
 
 
 ### 89 Gray Code:
