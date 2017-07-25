@@ -23,7 +23,7 @@ Test ith bit (A & 1 << i) != 0
 Extract LSB bit A & -A or A & ~(A-1) or x ^ (x & (x-1)): 260 method2       
 Remove LSB bit A & (A-1)         
 Get all 1-bits ~0         
- 
+only keep msb set: N = 31 if ((m & (1<<N)) == 0) N--
 **^ tricks**        
 Use ^ to remove number that appears even number times.               
 Use ^ and & to add two integers        
