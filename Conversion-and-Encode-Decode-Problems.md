@@ -205,6 +205,8 @@ _Note_: Each term of the sequence of integers will be represented as a string.
 **method**: repeat n times, the current result depends on the last result
 for each digit, count the consecutive number and write count + digit for next iteration         
 
+### 271 Encode and Decode Strings           
+encode add split char and string information (length)         
 
 <a name="b3" />        
 
