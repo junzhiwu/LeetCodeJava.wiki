@@ -1,4 +1,7 @@
 ## Welcome to the LeetCode (Java) wiki!
+* [Basics]()
+* [Concept]()
+* [DataStructure]()
 * [All Problems in number order](https://github.com/junzhiwu/LeetCodeJava/wiki/LeetCode-Problems-in-index-order)         
 * [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/Concepts:-data-structure-and-time-analysis)     
 * [Design Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Problems)          
