@@ -3,11 +3,12 @@
 * [Concept](https://github.com/junzhiwu/LeetCodeJava/wiki/Concept)
 * [DataStructure](https://github.com/junzhiwu/LeetCodeJava/wiki/DataStructure)
 * [Design](https://github.com/junzhiwu/LeetCodeJava/wiki/Desgin)
-* [DesignPattern](https://github.com/junzhiwu/LeetCodeJava/wiki/DesginPattern)
+* [DesignPattern](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Pattern)
 * [All Problems in number order](https://github.com/junzhiwu/LeetCodeJava/wiki/LeetCode-Problems-in-index-order)         
 * [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/Concepts:-data-structure-and-time-analysis)     
 * [Design Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Problems)          
-
+* [Java Concepts](https://github.com/junzhiwu/LeetCodeJava/wiki/JavaConcepts)
+* [Sortings](https://github.com/junzhiwu/LeetCodeJava/wiki/Sorting)
 **Primitive Problems**
 * [Primitive Type Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Primitive-Types-Basics)      
 * [Bit Manipulation Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem)        
