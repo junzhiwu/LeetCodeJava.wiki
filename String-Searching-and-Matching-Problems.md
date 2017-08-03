@@ -23,6 +23,33 @@ int RabinKarp(String s, String t, n, m) {
 **KMP**:
 **Boyer-Moore**:          
 
+**substring problem**            
+For most substring problem, we are given a string and need to find a substring of it which satisfy some restrictions. A general way is to use a hashmap assisted with two pointers.            
+if the substring is of fix length, we can just iterate in one pass, otherwise we use a for loop        
+```java
+int findSubstring(string s){
+        int[] map = new int[128];
+        int remainCount = e.g. target.length(); // check whether the substring is valid (remainCount = 0)
+        int left=0, right=0; //two pointers, one point to tail and one  head
+        int len; //the length of substring
+
+        for(char c: target) { /* initialize the hash map here */ }
+        while(right<s.length()){
+            if(map[s[right++]]-- ?){  /* modify counter here */ }
+            while(/* counter condition */){  
+                 /* update len here if finding minimum/maxmum*/
+                //increase left to make it invalid/valid again
+                if(map[s[left++]]++ ?){ /*modify remainCount here*/ }
+            }  
+            /* update len here if finding maximum*/
+        }
+        return len;
+}
+```
+One thing needs to be mentioned is that when asked to find maximum substring, we should update maximum after the inner while loop to guarantee that the substring is valid. On the other hand, when asked to find minimum substring, we should update minimum inside the inner while loop.
+
+76
+438 
 ### 299. Bulls and Cows          
 _input_: given two strings secret and guess         
 _output_: return bullNum and cowNum in forsmat bullNum + "A" + cowNum + "B"       
