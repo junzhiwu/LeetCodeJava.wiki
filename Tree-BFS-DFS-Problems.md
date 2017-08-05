@@ -71,7 +71,8 @@ return result;
 O(n) time: find the predecessor for all nodes costs O(n) time        
 intuitionly, the time complexity maybe O(nlgn) because it depends on the tree depth. In a binary tree of n nodes, it has n - 1 edges, the process iterates each edge at most two times, the first pass is to locate a node, the second pass is to find the node's predecessor, thus the time complexity for predecessor is O(n).     
 ### 173. Binary Search Tree Iterator           
-### 501. Find Mode in Binary Search Tree         
+### 501. Find Mode in Binary Search Tree   
+### 98. Validate Binary Search Tree      
 
 ### 144. Binary Tree Preorder Traversal        
 _input_: a binary tree         
