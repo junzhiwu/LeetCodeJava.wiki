@@ -46,8 +46,11 @@ for (int i = 1; i < 50; i += 2)
 [ Integer Pool ](http://www.devx.com/tips/Tip/42276)       
 
 **Java methods (library)**         
-_utility methods for primitive types in Math_       
-min(a,b), max(a,b), floor(a), ceil(b), pow(a,b), sqrt(a), abs(a)       
+_utility methods for primitive types in [Math](https://docs.oracle.com/javase/7/docs/api/java/lang/Math.html)_         
+return double: floor(a), ceil(b), pow(a, b), sqrt(a), log(a), log10(a), log1p(a) //log(a + 1)           
+return the type of intput: min(a,b), max(a,b), abs(a)             
+round(double) -> long, round(float) -> int          
+      
 **_factories_**        
 valueOf(String s) − This returns an object holding the value of the specified string representation.     
 Float a = Float.valueOf("80");    
