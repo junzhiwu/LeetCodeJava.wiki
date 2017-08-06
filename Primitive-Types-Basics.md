@@ -30,6 +30,8 @@ Double.compare(x,1.23) instead of x == 1.23 -- more resilent to floating point v
    
 **limit of auto-boxing**       
 why [Character](https://docs.oracle.com/javase/tutorial/java/data/characters.html)[] c = new char[]{'a', 'b'} will [not compile](https://stackoverflow.com/questions/24823420/what-is-the-difference-between-char-and-character-in-java)  
+
+All of the java.lang package wrapper classes are [**immutable**](http://www.javaranch.com/journal/2003/04/immutable.htm): Boolean, Byte, Character, Double, Float, Integer, Long, Short, String.
      
 ```
 List<Integer> li = new ArrayList<>();
