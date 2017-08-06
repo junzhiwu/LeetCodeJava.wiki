@@ -29,7 +29,8 @@ Assigned to a variable of the corresponding wrapper class.
 Double.compare(x,1.23) instead of x == 1.23 -- more resilent to floating point value like infinity, NAN
    
 **limit of auto-boxing**       
-why Character[] c = new char[]{'a', 'b'} will not compile       
+why [Character](https://docs.oracle.com/javase/tutorial/java/data/characters.html)[] c = new char[]{'a', 'b'} will [not compile](https://stackoverflow.com/questions/24823420/what-is-the-difference-between-char-and-character-in-java)  
+     
 ```
 List<Integer> li = new ArrayList<>();
 for (int i = 1; i < 50; i += 2)
