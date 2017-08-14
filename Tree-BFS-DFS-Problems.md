@@ -669,8 +669,8 @@ return Math.max(left, right) + root.val;
 _input_: root of a binary tree       
 _output_: maximum path sum.                
 _corner case_: empty tree -> 0      
-**assumption**:  a path is defined as any sequence of nodes from some starting node to any node in the tree along the parent-child connections. The path must contain at least one node and does not need to go through the root.
-**method 1**: recursion with global max or int[] max as a parameter        
+**assumption**:  a path is defined as any sequence of nodes from some starting node to any node in the tree along the parent-child connections. The path must contain at least one node and does not need to go through the root.          
+**method 1**: recursion with global max or int[] max as a parameter              
 computes the maximum path sum with current node as LCA, update maximum if necessary         
 returns the maximum sum of the path that can be extended to input node's parent.       
 ```java
