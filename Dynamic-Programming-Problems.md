@@ -3,6 +3,7 @@ i. optimal substructure: **recursive formula**
 the optimal solution of size n is defined by the optimal solution of size n - 1                           
 ii. overlapping subProblem: a subProblem of the same parameter is solved many times (use memoization)           
 ### solve a dynamic programming problem is a 4 step process:          
+0. physical meaning of min/max[i] + induction rule          
 1 check if DP is applicable: if the problem is defined in terams of smaller subproblems and suproblem overlap        
 2 define recursion: find subProblems of the similar kind -> recursion            
    i. define the larger problem in terms of smaller problems of the same type;                      
@@ -19,6 +20,11 @@ bottom-up: we have all means available and we move toward the destination
 all the subproblems are solved before getting to the main problem (we may solve more subprobles than we need)                     
 **when top-down is better**: compute only the required             
 
+**steps to get the induction rule**
+draw the solution graph (strategy graph)
+memorized search (优化时间复杂度, top down)
+dynamic programming (bottom up)
+greedy
 
 ### 55. [Jump Game](https://leetcode.com/articles/jump-game/)          
 input: an array of non-negative integers representing your maximum jump length at that position.        
