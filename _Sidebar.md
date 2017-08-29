@@ -1,7 +1,7 @@
 * [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/Concepts:-data-structure-and-time-analysis)     
 * [Design Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Problems)          
 * [Advanced Algorithms](https://github.com/junzhiwu/LeetCodeJava/wiki/Advanced-Algorithms)         
-
+* [clean code](https://github.com/junzhiwu/LeetCodeJava/wiki/clean-code)
 **Primitive Problems**
 * [Primitive Type Knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Primitive-Types-Basics)      
 * [Bit Manipulation Problem](https://github.com/junzhiwu/LeetCodeJava/wiki/Bit-Manipulation-Problem)        
