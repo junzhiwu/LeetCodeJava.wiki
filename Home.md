@@ -1,10 +1,16 @@
-## Welcome to the LeetCode (Java) wiki!
-* [Gsteps](https://github.com/junzhiwu/LeetCodeJava/wiki/Coding-Interview-University)
+## Welcome to the LeetCode (Java) wiki! 
+**Coding interview resources**         
+* [Gsteps](https://github.com/junzhiwu/LeetCodeJava/wiki/Coding-Interview-University)         
+
+**Java basics**         
 * [Basics](https://github.com/junzhiwu/LeetCodeJava/wiki/Basic)
 * [Concept](https://github.com/junzhiwu/LeetCodeJava/wiki/Concept)
 * [DataStructure](https://github.com/junzhiwu/LeetCodeJava/wiki/DataStructure)
 * [Design](https://github.com/junzhiwu/LeetCodeJava/wiki/Desgin)
-* [DesignPattern](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Pattern)
+* [DesignPattern](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Pattern)    
+* [clean code](https://github.com/junzhiwu/LeetCodeJava/wiki/clean-code)              
+
+**LeetCode problems and related knowledge**           
 * [All Problems in number order](https://github.com/junzhiwu/LeetCodeJava/wiki/LeetCode-Problems-in-index-order)         
 * [Data Structure](https://github.com/junzhiwu/LeetCodeJava/wiki/Concepts:-data-structure-and-time-analysis)     
 * [Design Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Design-Problems)          
