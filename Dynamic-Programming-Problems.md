@@ -26,6 +26,12 @@ memorized search (优化时间复杂度, top down)
 dynamic programming (bottom up)
 greedy
 
+**important two steps**
+physical meaning of dp array(optimal subproblem)          
+induction rule, where does the induction rule come from          
+initial status (初始化状态)           
+solution graph (top down)=> memorized search => dynamic programming(bottom up) => greedy            
+
 ### 55. [Jump Game](https://leetcode.com/articles/jump-game/)          
 input: an array of non-negative integers representing your maximum jump length at that position.        
 output: Determine if you are able to reach the last index.         
