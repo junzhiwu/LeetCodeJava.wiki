@@ -4,6 +4,7 @@
 
 **Java basics**         
 * [Basics](https://github.com/junzhiwu/LeetCodeJava/wiki/Basic)
+* [JavaBasics](https://github.com/junzhiwu/LeetCodeJava/wiki/JavaBasics)
 * [Concept](https://github.com/junzhiwu/LeetCodeJava/wiki/Concept)
 * [DataStructure](https://github.com/junzhiwu/LeetCodeJava/wiki/DataStructure)
 * [Design](https://github.com/junzhiwu/LeetCodeJava/wiki/Desgin)
