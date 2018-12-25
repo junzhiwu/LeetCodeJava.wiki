@@ -43,7 +43,7 @@ while cur != null //cur -> right
 ```
 ### Modify Morris traversal for post-order traverse    
 ``` 
-post-order: left-right-cur => reverse(cur-right-left)      
+post-order: left-right-cur => reverse(cur-right-left) which is inversed pre-order(cur-left-right)      
 Morris traversal but check right child branch first   
 ``` 
 #### only apply to (get the sequence, not process on the fly)     
@@ -53,15 +53,15 @@ while cur != null //cur -> right
         add cur.val into sequence
         cur = cur.left
     else 
-        reverseInorderSuccessor = cur.right 
-        while reverseInorderSuccessor.left != null and reverseInorderSuccessor.left!= cur
-            reverseInorderSuccessor = reverseInorderSuccessor.left 
-        if reverseInorderSuccessor.left == null //link
-            reverseInorderSuccessor.left = cur
-            cur = cur.right
-        else // process and unlink
+        inversedInorderSuccessor = cur.right 
+        while inversedInorderSuccessor.left != null and inversedInorderSuccessor.left!= cur
+            inversedInorderSuccessor = inversedInorderSuccessor.left 
+        if inversedInorderSuccessor.left == null // process and link
             add cur.val into sequence
-            reverseInorderSuccessor.left = null
+            inversedInorderSuccessor.left = cur
+            cur = cur.right
+        else // unlink
+            inversedInorderSuccessor.left = null
             cur = cur.left
 reverse sequence
 ```
