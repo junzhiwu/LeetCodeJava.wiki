@@ -53,7 +53,8 @@
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
 * [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems)     
 * [Topological Sort Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Topological-Sort-Problems)     
-* [Union Find Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Union-Find-Problems)     
+* [Union Find Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Union-Find-Problems) 
+* [Morris Algorithm](https://github.com/junzhiwu/LeetCodeJava/wiki/Morris-Algorithm)         
 * [Trier Problems]()     
 * [Segment Tree Problems]()     
    
