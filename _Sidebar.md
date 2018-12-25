@@ -38,7 +38,8 @@
 **Tree Problems**
 * [Tree Background knowledge](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-Background-Knoledge)
 * [Binary Tree Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Binary-Tree-Problem)
-* [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems)     
+* [BFS-DFS Problems](https://github.com/junzhiwu/LeetCodeJava/wiki/Tree-BFS-DFS-Problems) 
+* [Morris algorithm](https://github.com/junzhiwu/LeetCodeJava/wiki/Morris-Algorithm)    
 * [Trier Problems]()     
 * [Segment Tree Problems]()     
    
