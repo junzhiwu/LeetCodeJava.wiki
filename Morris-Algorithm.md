@@ -1,9 +1,10 @@
-Morris Algorithm: traverse the tree without using stack and recursion
-Idea: find in-order predecessor and link it to in order successor, then modify back to the original tree
-key: when to process node (link or unlink)
+## Morris Algorithm: traverse the tree without using stack and recursion
+```Idea```: find in-order predecessor and link it to in order successor, then modify back to the original tree     
+```key```: when to process node (link or unlink)
 
-Inorder traverse: left -> cur -> right
-process during unlink(modify back)
+### Inorder traverse: left -> cur -> right  
+#### process during unlink(modify back)
+```
 while cur != null //cur -> right
     if cur.left == null
         process cur node
@@ -19,9 +20,11 @@ while cur != null //cur -> right
             process cur node
             inorderSuccessor.right = null
             cur = cur.right
+```
 
-Preorder tarverse: cur -> left -> right
-process when link 
+### Preorder tarverse: cur -> left -> right    
+#### process when link    
+```
 while cur != null //cur -> right
     if cur.left == null
         process cur node
@@ -37,12 +40,15 @@ while cur != null //cur -> right
         else //unlink
             inorderSuccessor.right = null
             cur = cur.right 
-
-Modify Morris traversal for post-order traverse
-post-order: left-right-cur => reverse(cur-right-left)
-Morris traversal but check right child branch first
-only apply to (get the sequence, not process on the fly)
-while cur != null //cur -> right
+```
+### Modify Morris traversal for post-order traverse    
+``` 
+post-order: left-right-cur => reverse(cur-right-left)      
+Morris traversal but check right child branch first   
+``` 
+#### only apply to (get the sequence, not process on the fly)     
+```
+while cur != null //cur -> right    
     if cur.right == null
         add cur.val into sequence
         cur = cur.left
@@ -58,3 +64,4 @@ while cur != null //cur -> right
             reverseInorderSuccessor.left = null
             cur = cur.left
 reverse sequence
+```
