@@ -1,6 +1,4 @@
-## Welcome to the LeetCode (Java) wiki! 
-**Coding interview resources**         
-* [Gsteps](https://github.com/junzhiwu/LeetCodeJava/wiki/Coding-Interview-University)         
+## Welcome to the LeetCode (Java) wiki!       
 
 **Java basics**         
 * [Basics](https://github.com/junzhiwu/LeetCodeJava/wiki/Basic)
